@@ -264,6 +264,23 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
   .buy{height:34px}
   .page{padding-bottom:8px}
 }
+
+/* paid plan points */
+.plan ul.why{display:block;margin:14px 0 16px;font-size:.82rem;line-height:1.5}
+.why li{margin-bottom:9px}
+@media (prefers-reduced-motion:no-preference){
+  .anim .why li{opacity:0;transform:translateX(-14px);transition:opacity .35s ease,transform .35s ease}
+  .anim.play .why li{opacity:1;transform:none}
+  .anim.play .why li:nth-child(1){transition-delay:1.9s}
+  .anim.play .why li:nth-child(2){transition-delay:2.2s}
+  .anim.play .why li:nth-child(3){transition-delay:2.5s}
+  .anim.play .why li:nth-child(4){transition-delay:2.8s}
+  .anim.play .why li:nth-child(5){transition-delay:3.1s}
+}
+@media (min-width:861px) and (max-height:700px){
+  .plan ul.why{margin:8px 0 10px;font-size:.74rem;line-height:1.4}
+  .why li{margin-bottom:5px}
+}
 </style>
 </head>
 <body>
@@ -432,7 +449,7 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
         <p class="after now">For your first semester</p>
       </div>
       <p class="muted">Then 399 Tk per semester</p>
-      <ul><li>Everything in Free</li><li>AI Reminders</li><li>Changeable Pinned section</li><li>PDF section</li><li>Presentation Upload</li><li>Routines</li><li>Google Classroom codes</li><li>Faculty section</li><li>All 66Games</li><li>Your section name on the site</li><li>Announcement bar</li><li>Exam routine with Add to Calendar</li><li>WhatsApp and Messenger buttons</li></ul>
+      <ul class="why"><li>PDFs Shob Shomoy Thakbe Organized !</li><li>Class Routine Mone Korabe AI !</li><li>DEAD line miss hobe Nah bcz events e Shob thakchei!</li><li>Slide er jonno ar pendrive ba onno jhamela hobe nah!</li><li>Faculty Room, Hours, Number kicu niyei khete hobe nah pera!</li></ul>
       <a class="submit buy" href="https://m.me/66notesio" target="_blank" rel="noopener">Contact Now</a>
     </article>
   </div>
