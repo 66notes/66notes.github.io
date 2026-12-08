@@ -1,388 +1,611 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="google-site-verification" content="DUhSlZZlkWLDp04O71VciiUsekAN75p1lpoH8JjM1LA" />
-    <title>66notes bubt - Student Dashboard</title>
-    <meta name="description" content="66Notes BUBT student dashboard for BUBT Intake66." />
-    <link rel="canonical" href="https://66notes.github.io/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=description&display=block" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=description&display=block" rel="stylesheet" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    </noscript>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fc">
+<meta name="google-site-verification" content="DUhSlZZlkWLDp04O71VciiUsekAN75p1lpoH8JjM1LA">
+<title>66notes bubt - Student Dashboard</title>
+<meta name="description" content="66Notes BUBT student dashboard for BUBT Intake66.">
+<link rel="canonical" href="https://66notes.github.io/">
+<script>
+try { if (localStorage.getItem('66notes_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--border:#e0e5ec;--text:#1e2a3e;--muted:#6b7280;--navy:#0d2b4e;--accent:#123cf3;--button:#123cf3}
+:root[data-theme="dark"]{--bg:#0f0f10;--surface:#1a1a1c;--border:#333338;--text:#eaeaea;--muted:#a0a0a3;--navy:#eaeaea;--accent:#7bb0ff;--button:#2563eb}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{text-decoration:none;color:inherit}
+button,select{font-family:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
-    <style>
-        :root {
-            --bg: #f4f7fc; --surface: #ffffff; --border: #eef2f6; --border-strong: #e0e5ec;
-            --text: #1e2a3e; --text-secondary: #6b7280; --text-muted: #9ca3af;
-            --navy: #0d2b4e; --accent: #123cf3; --accent-light: #eef2ff;
-            --radius: 14px; --radius-lg: 18px; --radius-xl: 20px;
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
-            --shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.07);
-            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { font-size: 16px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-        body { 
-            font-family: 'Poppins', sans-serif; 
-            background: var(--bg); 
-            color: var(--text); 
-            -webkit-font-smoothing: antialiased; 
-            min-height: 100vh; 
-            min-height: 100dvh;
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: center; 
-            line-height: 1.5;
-            padding: 20px;
-        }
+.screen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 20px 16px}
+header{display:flex;align-items:center;justify-content:space-between;height:60px;flex-shrink:0}
+.logo{font-size:1.2rem;font-weight:700;color:var(--navy)}
+.logo span,h1 span{color:var(--accent)}
+.actions{display:flex;gap:8px}
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:30px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:.75rem;font-weight:600;cursor:pointer}
+.primary{background:var(--button);border-color:var(--button);color:#fff}
+.dot{position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:2px solid var(--bg)}
+.moon{display:block}
+.sun,:root[data-theme="dark"] .moon{display:none}
+:root[data-theme="dark"] .sun{display:block}
+.top-notices{display:none}
 
-        .material-symbols-rounded { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; font-size: 24px; line-height: 1; }
+main{flex:1;display:grid;grid-template-columns:1fr minmax(0,400px) 1fr;grid-template-areas:"new card side";align-items:center;gap:24px;width:100%;max-width:1100px;margin:0 auto;padding:8px 0 16px}
+.card{grid-area:card;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px}
+h1{text-align:center;font-size:1.8rem;color:var(--navy);line-height:1.3}
+.card p{text-align:center;font-size:.83rem;color:var(--muted);margin:4px 0 20px}
+label{display:block;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
+.field{position:relative;margin-bottom:14px}
+.field::after{content:"";position:absolute;right:18px;bottom:20px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+select{width:100%;height:48px;padding:0 40px 0 14px;font-size:.9rem;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:14px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.submit{width:100%;height:50px;margin-top:8px;border:0;border-radius:14px;background:var(--button);color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
 
-        /* Top Bar */
-        .top-app-bar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 14px; }
-        .top-app-bar__title { font-size: 1.15rem; font-weight: 700; color: var(--navy); letter-spacing: -0.3px; }
-        .top-app-bar__title span { color: var(--accent); }
-        
-        .app-bar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-        
-        .theme-toggle-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--accent); font-size: 0.85rem; cursor: pointer; transition: background var(--transition), transform 0.15s, color var(--transition); box-shadow: var(--shadow-sm); }
-        .theme-toggle-btn:active { transform: scale(0.92); }
-        .theme-toggle-btn i { pointer-events: none; }
+.new{grid-area:new;align-self:end;justify-self:center;width:100%;max-width:240px;margin-bottom:24px;padding:18px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:18px}
+.new strong{display:block;margin-bottom:10px;color:var(--navy)}
+.side{grid-area:side;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:32px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--navy);text-align:center}
+.circle{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--accent)}
+.circle svg{width:28px;height:28px}
+.side .pill{height:48px;padding:0 32px;font-size:.9rem}
+.new-mobile{display:none}
 
-        .wifi-top-btn { 
-            display: inline-flex; 
-            align-items: center; 
-            justify-content: center; 
-            width: 34px; 
-            height: 34px; 
-            border-radius: 50%; 
-            background: var(--surface); 
-            border: 1px solid var(--border); 
-            color: var(--accent); 
-            font-size: 0.85rem; 
-            cursor: pointer; 
-            text-decoration: none;
-            transition: background var(--transition), transform 0.15s;
-            box-shadow: var(--shadow-sm);
-        }
-        .wifi-top-btn:active { transform: scale(0.92); }
-        .wifi-top-btn i { pointer-events: none; }
+.scroll{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:1000px;margin:0 auto;height:46px;flex-shrink:0;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--accent);font-size:.85rem;font-weight:600}
 
-        .notices-btn { 
-            position: relative;
-            display: inline-flex; 
-            align-items: center; 
-            gap: 5px; 
-            padding: 7px 15px; 
-            border-radius: 30px; 
-            background: var(--accent);
-            color: #ffffff; 
-            font-size: 0.7rem; 
-            font-weight: 600; 
-            text-decoration: none; 
-            border: none;
-            transition: background var(--transition), transform 0.15s; 
-            min-height: 34px; 
-            white-space: nowrap; 
-            cursor: pointer; 
-            box-shadow: 0 2px 6px rgba(18, 60, 243, 0.3);
-        }
-        .notices-btn:active { transform: scale(0.96); background: #1032d9; }
-        .notices-btn .material-symbols-rounded { font-size: 16px; width: 16px; height: 16px; display: inline-block; }
-        
-        .notification-dot {
-            position: absolute;
-            top: -2px;
-            right: -2px;
-            width: 9px;
-            height: 9px;
-            background: #ef4444;
-            border-radius: 50%;
-            border: 2px solid var(--surface);
-            animation: pulse-dot 2s infinite;
-        }
-        @keyframes pulse-dot {
-            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-            70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-        }
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:0 20px 16px;border-top:1px solid var(--border)}
+.brand{align-self:flex-start;height:56px;line-height:56px;flex-shrink:0}
+h2{font-size:1.5rem;color:var(--navy);text-align:center}
+h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
+.inner{margin:auto;width:100%;max-width:1100px;padding:12px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:18px}
+.preview{padding:14px;min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--bg);font-size:.8rem}
+.row span{margin-left:auto;color:var(--muted);font-size:.7rem;text-align:right}
+.row svg{color:var(--accent)}
+.big{text-align:center;font-size:1.05rem}
+.muted{color:var(--muted);font-size:.8rem;text-align:center}
+.desc{color:var(--muted);font-size:.85rem;text-align:center;margin-top:12px}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 10px;gap:6px}
+.feat i{color:var(--accent)}
+.feat i svg{width:30px;height:30px}
+.feat b{font-size:.85rem;color:var(--navy);line-height:1.3}
+.feat small{font-size:.75rem;color:var(--muted)}
+.feat em{position:absolute;top:8px;right:8px;font-style:normal;font-size:.62rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:0 7px}
+.plans{max-width:940px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:16px}
+.best{border:2px solid var(--accent)}
+.price{text-align:center;font-size:1.7rem;font-weight:700;color:var(--navy)}
+.after{text-align:center;font-size:.75rem;font-weight:600;color:var(--accent)}
+.plan ul{list-style:none;margin:10px 0 12px;font-size:.76rem;line-height:1.55}
+.plan li{position:relative;padding-left:16px}
+.plan li::before{content:"";position:absolute;left:1px;top:.4em;width:4px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.buy{display:flex;align-items:center;justify-content:center;margin-top:auto;height:42px;flex-shrink:0;font-size:.9rem}
+.note{font-size:.78rem;color:var(--muted);text-align:center;padding:0 48px}
+.next{flex-shrink:0;padding:0 28px}
+.up{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--button);color:#fff}
+.up[hidden]{display:none}
+.swipe{display:none;font-size:.7rem;color:var(--muted);margin-top:4px}
+.pill:active,.submit:active,.tool:active,.scroll:active{opacity:.8}
 
-        /* Login Card */
-        .login-container {
-            width: 100%;
-            max-width: 420px;
-            background: var(--surface);
-            border-radius: var(--radius-xl);
-            padding: 2.5rem 2rem;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-lg);
-            animation: fade-in 0.4s ease;
-            margin-top: 40px;
-        }
+/* ===== dashboard demo cards ===== */
+#daily .three{align-items:stretch}
+#daily .col{display:flex;flex-direction:column}
+#daily .box.demo{flex:1}
 
-        @keyframes fade-in {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+.demo{display:flex;flex-direction:column;gap:12px;padding:16px;min-height:225px}
+.demo-head{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+.demo-head i{font-size:.85rem}
+.demo-head svg{width:16px;height:16px;color:var(--accent)}
+.demo-clock{margin-left:auto;font-size:.68rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);font-variant-numeric:tabular-nums}
 
-        .login-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
+.live-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex-shrink:0;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:livePulse 1.8s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
-        .login-header h2 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--navy);
-            margin-bottom: 0.4rem;
-            letter-spacing: -0.5px;
-        }
+.msg-box{position:relative;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px}
+.msg-line{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 4px;opacity:0;transform:translateX(10px);transition:opacity .45s ease,transform .45s ease;font-size:.92rem;line-height:1.45;color:var(--text);pointer-events:none}
+.msg-line.active{opacity:1;transform:none;pointer-events:auto}
+.msg-line b{color:var(--accent);font-weight:600}
 
-        .login-header h2 span { color: var(--accent); }
+.status-bar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:.7rem;font-weight:500;color:var(--muted);text-align:center;line-height:1.35}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#3b82f6;flex-shrink:0}
+.status-label{font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 
-        .login-header p {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
+.ev-list{display:flex;flex-direction:column;gap:8px;flex:1}
+.ev-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--border)}
+.ev-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,#0d2b4e,#1b4675);color:#fff}
+.ev-date .d{font-size:.98rem;font-weight:700;line-height:1}
+.ev-date .m{font-size:.46rem;font-weight:700;letter-spacing:.08em;margin-top:2px;opacity:.85}
+.ev-body{flex:1;min-width:0}
+.ev-title{font-size:.78rem;font-weight:600;color:var(--navy);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.ev-tag{font-size:.56rem;font-weight:600;padding:1px 7px;border-radius:20px;background:#dbeafe;color:#1e40af;white-space:nowrap;line-height:1.5}
+.ev-tag.t2{background:#ede9fe;color:#5b21b6}
 
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
+.drive-list{display:flex;flex-direction:column;gap:6px;flex:1}
+.drive-row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;background:var(--bg);border:1px solid var(--border);font-size:.77rem;font-weight:600;color:var(--navy);min-width:0}
+.drive-row i{font-size:.9rem;width:16px;text-align:center;flex-shrink:0}
+.drive-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drive-row .meta{margin-left:auto;font-size:.64rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.drive-open{display:flex;align-items:center;justify-content:center;gap:7px;height:38px;border-radius:12px;background:var(--button);color:#fff;font-size:.8rem;font-weight:600}
+.drive-open i{font-size:.72rem}
 
-        .form-group label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 0.4rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
+.ic-gold{color:#f59e0b}
+.ic-blue{color:#3b82f6}
+.ic-green{color:#22c55e}
+.ic-pdf{color:#ef4444}
+.ic-ppt{color:#f97316}
+.ic-drive{background:linear-gradient(135deg,#0f9d58,#4285f4,#fbbc04);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-        .form-control {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text);
-            background: var(--bg);
-            border: 1.5px solid var(--border-strong);
-            border-radius: var(--radius);
-            outline: none;
-            transition: border-color var(--transition), background var(--transition);
-            appearance: none;
-            -webkit-appearance: none;
-            cursor: pointer;
-        }
+:root[data-theme="dark"] .ev-tag{background:#1e2638;color:#93c5fd}
+:root[data-theme="dark"] .ev-tag.t2{background:#2a2140;color:#c4b5fd}
+:root[data-theme="dark"] .ev-date{background:linear-gradient(135deg,#1b4675,#2563eb)}
+:root[data-theme="dark"] .status-dot{background:#60a5fa}
 
-        .form-control:focus {
-            border-color: var(--accent);
-            background: var(--surface);
-        }
+/* faculty preview */
+.fac{padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:.7rem}
+.fac-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.fac-row>b{font-size:.86rem;color:var(--navy)}
+.fac em{font-style:normal;font-size:.62rem;color:var(--accent);border:1px solid var(--border);border-radius:4px;padding:1px 5px;background:var(--surface)}
+.fac-num{font-weight:600;color:var(--accent)}
+.fac-dept{color:var(--muted);margin:2px 0 8px}
+.fac-actions{display:flex;gap:6px;margin-bottom:8px}
+.fac-actions span{flex:1;text-align:center;padding:6px 0;border-radius:30px;background:var(--button);color:#fff;font-weight:600}
+.fac-actions .wa{background:#25d366}
+.fac-info{border-top:1px dashed var(--border);padding-top:6px;color:var(--muted)}
+.fac-hours{margin-top:6px;padding:7px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--accent)}
+.drive-row svg{width:16px;height:16px}
+.live-dot{animation:none}
 
-        /* Custom Select Arrow */
-        .select-wrapper {
-            position: relative;
-        }
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:660px}
+.deal{text-align:center}
+.was{display:inline-block;position:relative;text-decoration:none;font-size:1rem;font-weight:600;color:var(--muted)}
+.was::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;background:#ef4444;transform-origin:left}
+.deal .price{line-height:1.2}
 
-        .select-wrapper::after {
-            content: '\f107';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            position: absolute;
-            right: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            pointer-events: none;
-        }
+/* light animations, only transform and opacity */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}
+  .rv.in{opacity:1;transform:none}
+  .anim .was{transform:translateY(22px) scale(1.7);transition:transform .4s ease 1.3s}
+  .anim .was::after{transform:scaleX(0);transition:transform .35s ease .8s}
+  .anim .now{opacity:0;transform:translateY(8px);transition:opacity .35s ease 1.65s,transform .35s ease 1.65s}
+  .anim.play .was,.anim.play .now{opacity:1;transform:none}
+  .anim.play .was::after{transform:scaleX(1)}
+}
 
-        .btn-submit {
-            width: 100%;
-            padding: 0.9rem;
-            margin-top: 1rem;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #fff;
-            background: var(--accent);
-            border: none;
-            border-radius: var(--radius);
-            cursor: pointer;
-            transition: background var(--transition), transform 0.15s;
-            box-shadow: 0 4px 12px rgba(18, 60, 243, 0.2);
-        }
+@media (max-width:860px){
+  .screen{padding:0 14px 14px}
+  header{height:56px}
+  .top-notices{display:inline-flex}
+  .theme{width:36px;padding:0}
+  .theme .text{display:none}
+  main{display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:420px}
+  .card{width:100%;padding:24px 20px}
+  .new,.scroll,.side .pill,.pdf{display:none}
+  .side{flex-direction:row;justify-content:center;align-items:flex-start;gap:0;width:100%}
+  .tool{flex:1;font-size:.75rem}
+  .circle{width:58px;height:58px}
+  .circle svg{width:24px;height:24px}
+  .new-mobile{display:flex;order:-1}
+}
+@media (max-height:700px){
+  .card{padding-top:16px;padding-bottom:18px}
+  h1{font-size:1.45rem}
+  .card p{margin-bottom:10px}
+  .field{margin-bottom:8px}
+  select{height:42px}
+  .field::after{bottom:17px}
+  .submit{height:44px;margin-top:4px}
+  main{gap:12px}
+  .circle{width:52px;height:52px}
+}
 
-        .btn-submit:active {
-            transform: scale(0.98);
-            background: #1032d9;
-        }
+/* Phone and small tablet: short version, no previews */
+@media (max-width:860px){
+  .page{min-height:0;padding:24px 14px}
+  .brand,.next,.preview .big,.preview .muted,.preview .row,.feat small{display:none}
+  h2{font-size:1.15rem}
+  .inner{max-width:420px;padding:12px 0 0}
+  .three{gap:10px}
+  #daily .three{grid-template-columns:1fr}
+  #daily .col{display:grid;gap:2px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+  #daily .preview{display:none}
+  #daily h3{text-align:left;margin:0}
+  #daily .desc{text-align:left;margin:0;font-size:.76rem}
+  #extra{border-top:0;padding-top:0}
+  .split{display:block}
+  .grid{gap:8px}
+  .feat{padding:14px 4px 10px}
+  .feat b{font-size:.7rem}
+  .feat i svg{width:24px;height:24px}
+  .feat em{top:4px;right:4px;font-size:.55rem;padding:0 5px}
+  .plans{grid-template-columns:1fr}
+  .plan ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:.72rem;line-height:1.4}
+  .note{padding:10px 0 40px}
+  .page{padding-top:16px;padding-bottom:16px}
+  #extra{padding-top:0}
+  .plan{padding:10px 14px}
+  .price{font-size:1.4rem}
+  .plan ul{margin:8px 0}
 
-        /* Dark Mode */
-        :root[data-theme="dark"] {
-            --bg: #0f0f10; --surface: #1a1a1c; --border: #2a2a2d; --border-strong: #3a3a3e;
-            --text: #eaeaea; --text-secondary: #a0a0a3; --text-muted: #6e6e72;
-            --navy: #e4e4e6; --accent: #7bb0ff; --accent-light: #242428;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
-            --shadow: 0 6px 20px rgba(0,0,0,0.5);
-            --shadow-lg: 0 10px 30px rgba(0,0,0,0.6);
-        }
-        
-        :root[data-theme="dark"] body { background: var(--bg); color: var(--text); }
-        :root[data-theme="dark"] .login-container { background: var(--surface); border-color: var(--border); }
-        :root[data-theme="dark"] .login-header h2 { color: #eaeaea; }
-        :root[data-theme="dark"] .form-control { background: #161618; border-color: #333338; color: #eaeaea; }
-        :root[data-theme="dark"] .form-control:focus { border-color: #7bb0ff; }
-        :root[data-theme="dark"] .btn-submit { background: #2563eb; color: #fff; box-shadow: none; }
-        :root[data-theme="dark"] .btn-submit:active { background: #1d4ed8; }
-        :root[data-theme="dark"] .theme-toggle-btn { background: #1a1a1c; border-color: #2a2a2d; color: #fbbf24; }
-        :root[data-theme="dark"] .wifi-top-btn { background: #1a1a1c; border-color: #2a2a2d; color: #7bb0ff; }
-        :root[data-theme="dark"] .notices-btn { background: #2563eb; color: #fff; box-shadow: none; }
-        :root[data-theme="dark"] .notices-btn:active { background: #1d4ed8; }
-        :root[data-theme="dark"] .notification-dot { border-color: var(--surface); }
-
-        @media (max-width: 480px) {
-            .notices-btn { font-size: 0.6rem; padding: 5px 10px; min-height: 28px; }
-            .theme-toggle-btn, .wifi-top-btn { width: 30px; height: 30px; font-size: 0.75rem; }
-            .login-container { padding: 2rem 1.5rem; margin-top: 50px; }
-        }
-    </style>
+  /* demo cards on mobile */
+  #daily .three{gap:16px}
+  #daily .col{display:flex;flex-direction:column;gap:0;padding:0;background:none;border:0;border-radius:0}
+  #daily .desc{text-align:left;margin:6px 0 0;font-size:.76rem}
+  .demo{min-height:0;padding:14px}
+  .msg-box{min-height:52px}
+  .msg-line{font-size:.86rem}
+  /* phone: previews swipe sideways so the page stays short */
+  #about:empty{min-height:60vh}
+  #daily .three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:stretch;padding-bottom:6px;gap:12px}
+  #daily .col,#daily .faculty{display:flex;flex:0 0 84%;scroll-snap-align:center}
+  .demo{flex:1}
+  .swipe{display:block}
+  .plans{grid-template-columns:1fr;gap:10px}
+}
+@media (min-width:861px) and (max-height:700px){
+  .brand{height:44px;line-height:44px}
+  h2{font-size:1.2rem}
+  .inner{padding:6px 0}
+  .plan{padding:10px 14px}
+  .price{font-size:1.35rem}
+  .plan ul{margin:4px 0 6px;font-size:.7rem;line-height:1.45}
+  .buy{height:34px}
+  .page{padding-bottom:8px}
+}
+</style>
 </head>
 <body>
 
-    <header class="top-app-bar">
-        <div class="top-app-bar__title">66<span>Notes</span></div>
-        <div class="app-bar-actions">
-            <a href="wifi.html" class="wifi-top-btn" aria-label="WiFi Pass Collection">
-                <i class="fas fa-wifi"></i>
-            </a>
-            <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Switch to dark mode">
-                <i class="fas fa-moon"></i>
-            </button>
-            <a href="https://bubt.edu.bd/notice" target="_blank" class="notices-btn" rel="noopener" aria-label="View BUBT Notices">
-                <span class="material-symbols-rounded">description</span> Notices
-                <span class="notification-dot"></span>
-            </a>
+<div class="screen" id="top">
+  <header>
+    <div class="logo">66<span>Notes</span></div>
+    <div class="actions">
+      <button class="pill theme" id="theme" type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+        <span class="text" id="themeText">Dark mode</span>
+      </button>
+      <a class="pill primary top-notices" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Notices<span class="dot"></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>Welcome<span>.</span></h1>
+      <p>Choose your intake and section, then tap Continue.</p>
+      <form id="form">
+        <label for="institute">Institute</label>
+        <div class="field"><select id="institute"><option value="DEFAULT">DEFAULT</option></select></div>
+        <label for="intake">Intake</label>
+        <div class="field"><select id="intake"><option value="66">66</option></select></div>
+        <label for="section">Section</label>
+        <div class="field"><select id="section"><option value="4">4</option><option value="DEMO">DEMO</option></select></div>
+        <button class="submit" type="submit">Continue &gt;</button>
+      </form>
+    </section>
+
+    <div class="new">
+      <strong>New to 66Notes?</strong>
+      <a class="pill primary" href="#about">Know More &gt;</a>
+    </div>
+
+    <nav class="side">
+      <a class="tool pdf" href="https://66notes.github.io/pdfslide">
+        <span class="circle"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 21h8M10 7.5l5 2.5-5 2.5z"/></svg></span>
+        PDF Slide Show
+      </a>
+      <a class="tool" href="wifi.html">
+        <span class="circle"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></span>
+        WiFi Pass
+      </a>
+      <a class="tool new-mobile" href="#about">
+        <span class="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+        New to 66Notes?
+      </a>
+      <a class="pill primary" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">Notices &gt;&gt;<span class="dot"></span></a>
+    </nav>
+  </main>
+
+  <a class="scroll" href="#about">Scroll down to know more
+    <svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg>
+  </a>
+</div>
+
+<div id="about"></div>
+<template id="more">
+
+<section class="page" id="daily">
+  <div class="brand logo">66<span>Notes</span></div>
+  <h2>Your class, in one place</h2>
+  <p class="swipe">Swipe to see more</p>
+  <div class="inner three">
+
+    <article class="col">
+      <div class="box demo">
+        <div class="demo-head">
+          <span class="live-dot"></span>
+          <span>AI Reminder</span>
+          <span class="demo-clock" id="demoClock">--:--</span>
         </div>
-    </header>
-
-    <main class="login-container">
-        <div class="login-header">
-            <h2>Welcome<span>.</span></h2>
-            <p>Select Section & Intake and Press "Continue" if already Selected.</p>
+        <div class="msg-box" id="msgBox">
+          <p class="msg-line"><span>Your <b>Math</b> class is at <b>8:15 AM</b></span></p>
+          <p class="msg-line"><span>Room <b>905</b> &middot; 8:15 &ndash; 9:30 AM</span></p>
         </div>
+        <div class="status-bar">
+          <span class="status-dot"></span>
+          <span class="status-label">Next</span>
+          <span>Math &middot; Room 905</span>
+        </div>
+      </div>
+      <p class="desc">Shows your running or next class automatically.</p>
+    </article>
 
-        <form id="loginForm" action="https://66notes.github.io/4" method="GET">
-            <!-- Institute -->
-            <div class="form-group">
-                <label for="institute">Institute</label>
-                <div class="select-wrapper">
-                    <select class="form-control" id="institute" name="institute" required>
-                        <option value="DEFAULT" selected>DEFAULT</option>
-                    </select>
-                </div>
-            </div>
+    <article class="col">
+      <div class="box demo">
+        <div class="demo-head">
+          <svg class="ic-gold" viewBox="0 0 24 24"><path d="M8 3h8l-1 7 3 3H6l3-3zM12 13v8"/></svg>
+          <span>Pinned Events</span>
+        </div>
+        <div class="ev-list" id="demoEvents"></div>
+      </div>
+      <p class="desc">Important dates stay on top. Change them any time.</p>
+    </article>
 
-            <!-- Intake -->
-            <div class="form-group">
-                <label for="intake">Intake</label>
-                <div class="select-wrapper">
-                    <select class="form-control" id="intake" name="intake" required>
-                        <option value="66" selected>66</option>
-                    </select>
-                </div>
-            </div>
+    <article class="col">
+      <div class="box demo">
+        <div class="demo-head">
+          <svg viewBox="0 0 24 24"><path d="M9 3h6l7 12-3 6H5l-3-6zM9 3l7 12M15 3L5 21M2 15h20"/></svg>
+          <span>Google Drive</span>
+        </div>
+        <div class="drive-list">
+          <div class="drive-row"><svg class="ic-gold" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Lecture Slides</span><span class="meta">12 files</span></div>
+          <div class="drive-row"><svg class="ic-blue" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Class Notes</span><span class="meta">8 files</span></div>
+          <div class="drive-row"><svg class="ic-green" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Past Questions</span><span class="meta">5 files</span></div>
+          <div class="drive-row"><svg class="ic-pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg><span class="nm">Chapter 1 &middot; Math</span><span class="meta">1.2 MB</span></div>
+          <div class="drive-row"><svg class="ic-ppt" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg><span class="nm">Physics Slides</span><span class="meta">3.4 MB</span></div>
+        </div>
+        <span class="drive-open">Open Drive</span>
+      </div>
+      <p class="desc">All PDFs and notes, sorted in Google Drive.</p>
+    </article>
 
-            <!-- Section -->
-            <div class="form-group">
-                <label for="section">Section</label>
-                <div class="select-wrapper">
-                    <select class="form-control" id="section" name="section" required>
-                        <option value="4" selected>4</option>
-                        <option value="DEMO">DEMO</option>
-                    </select>
-                </div>
-            </div>
+  </div>
+  <a class="next pill primary" href="#extra">Next <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></a>
+</section>
 
-            <button type="submit" class="btn-submit">Continue ></button>
-        </form>
-    </main>
+<section class="page" id="extra">
+  <div class="brand logo">66<span>Notes</span></div>
+  <h2>Extra features</h2>
+  <div class="inner split">
+    <div class="grid">
+<a class="box feat" href="https://66notes.github.io/pdfslide"><em>Free</em><i><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 21h8"/></svg></i><b>PDF Slide Show</b><small>Present PDFs on the classroom screen.</small></a>
+<a class="box feat" href="wifi.html"><em>Free</em><i><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></i><b>WiFi Pass</b><small>Campus WiFi passwords in one place.</small></a>
+<div class="box feat"><i><svg viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg></i><b>Presentation Upload</b><small>Submit slides to one shared folder.</small></div>
+<div class="box feat"><i><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></i><b>Routines</b><small>Class and exam routine, with calendar.</small></div>
+<div class="box feat"><i><svg viewBox="0 0 24 24"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/></svg></i><b>Classroom Codes</b><small>Copy or join Google Classroom fast.</small></div>
+<div class="box feat"><i><svg viewBox="0 0 24 24"><path d="M3 8h18v10H3zM7 11v4M5 13h4M15 12h.01M18 14h.01"/></svg></i><b>66Games</b><small>Split-screen games for you and a friend.</small></div>
+    </div>
+    <article class="col faculty">
+      <div class="box demo">
+        <div class="demo-head"><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Faculty</span></div>
+        <div class="fac">
+          <div class="fac-row"><b>Amin Hannan <em>TEX 101</em></b><span class="fac-num">018XXXXXXXX</span></div>
+          <p class="fac-dept">Dept. of Textile</p>
+          <div class="fac-actions"><span>Call</span><span class="wa">WhatsApp</span><span>Email</span></div>
+          <p class="fac-info"><b>Room:</b> 000<br><b>Email:</b> teacher@example.com</p>
+          <div class="fac-hours"><b>Counseling Hours</b><br>Sunday: 11:00 AM - 12:00 PM<br>Tuesday: 2:00 - 3:00 PM</div>
+        </div>
+      </div>
+      <p class="desc">Contacts, rooms and counseling hours.</p>
+    </article>
+  </div>
+  <a class="next pill primary" href="#plans">Next <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></a>
+</section>
 
-    <script>
-    (function () {
-        'use strict';
+<section class="page" id="plans">
+  <div class="brand logo">66<span>Notes</span></div>
+  <h2>Plans</h2>
+  <div class="inner plans">
+    <article class="box plan">
+      <div class="price">Free</div>
+      <p class="muted">For everyone</p>
+      <ul><li>PDF Slide Show</li><li>Notices</li><li>WiFi Passwords</li><li>Some free 66Games (coming soon)</li></ul>
+    </article>
+    <article class="box plan best">
+      <div class="deal" aria-label="Was 399 Taka, now 280 Taka for the first semester">
+        <s class="was">399 Tk</s>
+        <div class="price now">280 Tk</div>
+        <p class="after now">For your first semester</p>
+      </div>
+      <p class="muted">Then 399 Tk per semester</p>
+      <ul><li>Everything in Free</li><li>AI Reminders</li><li>Changeable Pinned section</li><li>PDF section</li><li>Presentation Upload</li><li>Routines</li><li>Google Classroom codes</li><li>Faculty section</li><li>All 66Games</li><li>Your section name on the site</li><li>Announcement bar</li><li>Exam routine with Add to Calendar</li><li>WhatsApp and Messenger buttons</li></ul>
+      <a class="submit buy" href="https://www.facebook.com/profile.php?id=61594792364808" target="_blank" rel="noopener">Contact Now</a>
+    </article>
+  </div>
+  <p class="note">1 semester = 4 months. Price is per class or section, not per student.</p>
+</section>
+</template>
 
-        /* ═══════════════ THEME TOGGLE ═══════════════ */
-        const themeBtn = document.getElementById('themeToggle');
-        
-        function applyTheme(dark) {
-            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-            themeBtn.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-            themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-            const meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', dark ? '#0f0f10' : '#ffffff');
-        }
+<a class="up" id="up" href="#top" aria-label="Scroll to top" hidden><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></a>
 
-        applyTheme(false); // Default light mode
 
-        themeBtn.addEventListener('click', () => {
-            applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
-        });
+<script>
+(function () {
+function initDemo() {
 
-        /* ═══════════════ PREFERENCES & REDIRECT LOGIC ═══════════════ */
-        const instSelect = document.getElementById('institute');
-        const intakeSelect = document.getElementById('intake');
-        const secSelect = document.getElementById('section');
-        const loginForm = document.getElementById('loginForm');
+  /* live Dhaka clock */
+  var clockEl = document.getElementById('demoClock');
+  function tick() {
+    if (!clockEl) return;
+    var d = new Date(Date.now() + 6 * 3600000);
+    var h = d.getUTCHours(), m = d.getUTCMinutes();
+    var ap = h >= 12 ? 'PM' : 'AM';
+    var hh = h % 12 || 12;
+    clockEl.textContent = (hh < 10 ? '0' : '') + hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+  if (clockEl) { tick(); setInterval(tick, 30000); }
 
-        const PREF_KEY = '66notes_login_prefs';
+  /* rotating reminder lines */
+  var box = document.getElementById('msgBox');
+  if (box) {
+    var lines = box.querySelectorAll('.msg-line');
+    if (lines.length) {
+      lines[0].classList.add('active');
+      if (lines.length > 1) {
+        var i = 0;
+        setInterval(function () {
+          if (document.hidden) return;
+          lines[i].classList.remove('active');
+          i = (i + 1) % lines.length;
+          lines[i].classList.add('active');
+        }, 4000);
+      }
+    }
+  }
 
-        // Load saved preferences
-        try {
-            const saved = JSON.parse(localStorage.getItem(PREF_KEY));
-            if (saved) {
-                if (saved.institute) instSelect.value = saved.institute;
-                if (saved.intake) intakeSelect.value = saved.intake;
-                if (saved.section) secSelect.value = saved.section;
-            }
-        } catch (e) {
-            console.warn('Could not load preferences');
-        }
+  /* pinned events with randomized demo dates */
+  var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  var DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-        // Handle form submission
-        loginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+  var items = [
+    { title: 'Assignment 1', course: 'Math', time: '11:59 PM' },
+    { title: 'Class Test 2', course: 'Physics', time: '10:00 AM' },
+    { title: 'Presentation', course: 'English', time: '1:30 PM' }
+  ];
 
-            const prefs = {
-                institute: instSelect.value,
-                intake: intakeSelect.value,
-                section: secSelect.value
-            };
-            
-            localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+  var base = Date.now() + 6 * 3600000;
+  items = items.map(function (it) {
+    var off = 2 + Math.floor(Math.random() * 10); /* 2 - 11 days ahead */
+    var d = new Date(base + off * 86400000);
+    it.day = d.getUTCDate();
+    it.mon = MON[d.getUTCMonth()];
+    it.dow = DOW[d.getUTCDay()];
+    it.ts = d.getTime();
+    return it;
+  }).sort(function (a, b) { return a.ts - b.ts; });
 
-            let targetUrl = 'https://66notes.github.io/4';
-            
-            if (prefs.section === 'DEMO') {
-                targetUrl = 'https://66notes.github.io/demo';
-            }
+  var list = document.getElementById('demoEvents');
+  if (list) {
+    list.innerHTML = items.map(function (it) {
+      return '<div class="ev-item">' +
+        '<div class="ev-date"><span class="d">' + it.day + '</span><span class="m">' + it.mon + '</span></div>' +
+        '<div class="ev-body">' +
+          '<div class="ev-title">' + it.title + ' &middot; ' + it.course + '</div>' +
+          '<div class="ev-tags">' +
+            '<span class="ev-tag">' + it.time + '</span>' +
+            '<span class="ev-tag t2">' + it.dow + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+}
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme');
+  var themeText = document.getElementById('themeText');
+  var meta = document.querySelector('meta[name="theme-color"]');
 
-            window.location.href = targetUrl;
-        });
-    })();
-    </script>
+  function showTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeText.textContent = dark ? 'Light mode' : 'Dark mode';
+    meta.content = dark ? '#0f0f10' : '#f4f7fc';
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('66notes_theme', next); } catch (e) {}
+    showTheme();
+  });
+  showTheme();
+
+
+  var about = document.getElementById('about');
+  var phone = window.matchMedia('(max-width: 860px)');
+  var loaded = false;
+
+  function arrange() {
+    var fac = about.querySelector('.faculty');
+    if (fac) about.querySelector(phone.matches ? '#daily .three' : '#extra .split').appendChild(fac);
+  }
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    about.appendChild(document.getElementById('more').content.cloneNode(true));
+    arrange();
+    initDemo();
+    animate();
+  }
+  function animate() {
+    if (!('IntersectionObserver' in window)) return;
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add(e.target.classList.contains('anim') ? 'play' : 'in');
+        seen.unobserve(e.target);
+      });
+    }, { threshold: 0.2 });
+    var items = about.querySelectorAll(phone.matches ? 'h2, .plan:not(.best)' : 'h2, .col, .feat, .plan:not(.best)');
+    Array.prototype.forEach.call(items, function (el) { el.classList.add('rv'); seen.observe(el); });
+    var deal = about.querySelector('.best');
+    deal.classList.add('anim');
+    seen.observe(deal);
+  }
+
+  /* all "Know More", "Next" and arrow buttons */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    e.preventDefault();
+    var id = link.getAttribute('href').slice(1);
+    if (id !== 'top') load();
+    var target = document.getElementById(id === 'about' ? 'daily' : id);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  var up = document.getElementById('up');
+  function onScroll() {
+    up.hidden = window.pageYOffset < 200;
+    if (window.pageYOffset > 20) load();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  function onSize() { if (loaded) arrange(); else if (!phone.matches) load(); }
+  if (phone.addEventListener) phone.addEventListener('change', onSize);
+  if (!phone.matches) load();
+  onScroll();
+
+  var KEY = '66notes_login_prefs';
+  var fields = ['institute', 'intake', 'section'];
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    fields.forEach(function (id) {
+      var el = document.getElementById(id);
+      var found = Array.prototype.some.call(el.options, function (o) { return o.value === saved[id]; });
+      if (found) el.value = saved[id];
+    });
+  } catch (e) {}
+
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var prefs = {};
+    fields.forEach(function (id) { prefs[id] = document.getElementById(id).value; });
+    try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (err) {}
+    location.href = prefs.section === 'DEMO' ? 'https://66notes.github.io/demo' : 'https://66notes.github.io/4';
+  });
+})();
+</script>
 </body>
 </html>
