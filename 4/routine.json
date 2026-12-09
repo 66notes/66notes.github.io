@@ -1,18 +1,103 @@
 {
   "examSchedule": [
-    { "course": "Supple Mid Exam", "day": "09", "month": "Nov", "dow": "Monday", "time": "TBA", "room": "TBA" }
+    {
+      "course": "MGT 1101",
+      "day": "18",
+      "month": "Dec",
+      "dow": "Friday",
+      "time": "08:45 AM – 10:45 AM",
+      "room": "4705 & 4703",
+      "start": "2026-12-18T08:45:00+06:00",
+      "end": "2026-12-18T10:45:00+06:00"
+    },
+    {
+      "course": "QUA 1101",
+      "day": "21",
+      "month": "Dec",
+      "dow": "Monday",
+      "time": "03:00 PM – 05:00 PM",
+      "room": "4701",
+      "start": "2026-12-21T15:00:00+06:00",
+      "end": "2026-12-21T17:00:00+06:00"
+    },
+    {
+      "course": "ECO 1101",
+      "day": "23",
+      "month": "Dec",
+      "dow": "Wednesday",
+      "time": "09:30 AM – 11:30 AM",
+      "room": "4505 & 4504",
+      "start": "2026-12-23T09:30:00+06:00",
+      "end": "2026-12-23T11:30:00+06:00"
+    }
   ],
   "classes": [
-    { "day": 0, "start": "14:45", "end": "16:15", "course": "MGT 1101", "room": "4905", "fac": "JI" },
-    { "day": 0, "start": "16:15", "end": "17:45", "course": "QUA 1101", "room": "4905", "fac": "TKA" },
-    { "day": 1, "start": "11:15", "end": "12:45", "course": "ECO 1101", "room": "4304", "fac": "KMR" },
-    { "day": 1, "start": "13:15", "end": "14:45", "course": "QUA 1101", "room": "4304", "fac": "TKA" },
-    { "day": 3, "start": "08:15", "end": "09:45", "course": "ECO 1101", "room": "4905", "fac": "KMR" },
-    { "day": 3, "start": "09:45", "end": "11:15", "course": "MGT 1101", "room": "4905", "fac": "JI" }
+    {
+      "day": 0,
+      "start": "14:45",
+      "end": "16:15",
+      "course": "MGT 1101",
+      "room": "4905",
+      "fac": "JI"
+    },
+    {
+      "day": 0,
+      "start": "16:15",
+      "end": "17:45",
+      "course": "QUA 1101",
+      "room": "4905",
+      "fac": "TKA"
+    },
+    {
+      "day": 1,
+      "start": "11:15",
+      "end": "12:45",
+      "course": "ECO 1101",
+      "room": "4304",
+      "fac": "KMR"
+    },
+    {
+      "day": 1,
+      "start": "13:15",
+      "end": "14:45",
+      "course": "QUA 1101",
+      "room": "4304",
+      "fac": "TKA"
+    },
+    {
+      "day": 3,
+      "start": "08:15",
+      "end": "09:45",
+      "course": "ECO 1101",
+      "room": "4905",
+      "fac": "KMR"
+    },
+    {
+      "day": 3,
+      "start": "09:45",
+      "end": "11:15",
+      "course": "MGT 1101",
+      "room": "4905",
+      "fac": "JI"
+    }
   ],
   "codes": [
-    { "subject": "ECO 1101", "dot": "eco", "code": "snycxehv", "url": "https://classroom.google.com/c/ODc4MDQ1OTQ2MDQw?cjc=snycxehv" },
-    { "subject": "MGT 1101", "dot": "mgt", "code": "im2z2sar" },
-    { "subject": "QUA 1101", "dot": "qua", "code": "oz3bz3af", "url": "https://classroom.google.com/c/ODcyNzk1MzM5Nzgy?cjc=oz3bz3af" }
+    {
+      "subject": "ECO 1101",
+      "dot": "eco",
+      "code": "snycxehv",
+      "url": "https://classroom.google.com/c/ODc4MDQ1OTQ2MDQw?cjc=snycxehv"
+    },
+    {
+      "subject": "MGT 1101",
+      "dot": "mgt",
+      "code": "im2z2sar"
+    },
+    {
+      "subject": "QUA 1101",
+      "dot": "qua",
+      "code": "oz3bz3af",
+      "url": "https://classroom.google.com/c/ODcyNzk1MzM5Nzgy?cjc=oz3bz3af"
+    }
   ]
 }
