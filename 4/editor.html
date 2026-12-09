@@ -1,954 +1,484 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>66Notes Editor</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=campaign,code,description,folder,open_in_new&display=block" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    
-    <style>
-        :root {
-            --bg: #f4f7fc; --surface: #ffffff; --border: #eef2f6; --border-strong: #e0e5ec;
-            --text: #1e2a3e; --text-secondary: #6b7280; --text-muted: #9ca3af;
-            --navy: #0d2b4e; --accent: #123cf3; --accent-light: #eef2ff;
-            --green: #22c55e; --amber: #f59e0b; --orange: #f97316; --purple: #8b5cf6;
-            --radius-sm: 10px; --radius: 14px; --radius-lg: 18px; --radius-xl: 20px;
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
-            --shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        [data-theme="dark"] {
-            --bg: #0b0e14; --surface: #151a22; --border: #222a35; --border-strong: #313b4c;
-            --text: #f0f4f8; --text-secondary: #8b98a5; --text-muted: #5c6a7a;
-            --navy: #e2e8f0; --accent: #3b6cff; --accent-light: #1e2638;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; height: 100vh; height: 100dvh; line-height: 1.5; overflow: hidden; }
-        
-        /* ══════════ EDITOR HEADER ══════════ */
-        .editor-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
-        .editor-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); letter-spacing: -0.3px; display: flex; align-items: center; gap: 10px; }
-        .editor-title span { color: var(--accent); }
-        .section-tag { font-size: 0.7rem; font-weight: 600; background: var(--accent-light); color: var(--accent); padding: 4px 12px; border-radius: 20px; border: 1px solid #dbeafe; display: none; }
-        @media (min-width: 600px) { .section-tag { display: block; } }
-        .header-actions { display: flex; gap: 10px; align-items: center; }
-        .btn-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-light); border: 1px solid #dbeafe; color: var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); font-size: 1rem; }
-        .btn-icon:active { transform: scale(0.92); }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<title>66Notes Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--border:#eef2f6;--border-strong:#e0e5ec;--text:#1e2a3e;--text-2:#6b7280;--text-3:#9ca3af;--navy:#0d2b4e;--accent:#123cf3;--accent-light:#eef2ff;--green:#166534;--green-bg:#dcfce7;--amber:#92400e;--amber-bg:#fef3c7;--red:#991b1b}
+[data-theme="dark"]{--bg:#0b0e14;--surface:#151a22;--border:#222a35;--border-strong:#313b4c;--text:#f0f4f8;--text-2:#8b98a5;--text-3:#5c6a7a;--navy:#e2e8f0;--accent:#3b6cff;--accent-light:#1e2638;--green:#bbf7d0;--green-bg:#14532d;--amber:#fcd34d;--amber-bg:#422006}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--border)}
+.bar-title{font-size:1.05rem;font-weight:700;color:var(--navy)}.bar-title span{color:var(--accent)}
+.bar-right{display:flex;align-items:center;gap:10px}
+.save-state{font-size:.68rem;font-weight:600;color:var(--text-2)}
+.save-state.ok{color:var(--green)}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-strong);background:var(--accent-light);color:var(--accent);cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.info{display:flex;gap:8px;align-items:flex-start;background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:10px 12px;font-size:.7rem;font-weight:500;margin-bottom:12px}
+.info i{margin-top:3px}
+.top-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.seg{display:flex;flex:1;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:3px}
+.seg button{flex:1;border:none;background:none;padding:6px 4px;border-radius:9px;font-size:.72rem;font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:40px;border:none;background:var(--accent);color:#fff;font-weight:600;font-size:.78rem;cursor:pointer}
+.btn.ghost{background:var(--accent-light);color:var(--accent)}
+.btn.full{width:100%}
+.btn.danger{background:#fee2e2;color:#991b1b}
+.btn:active{opacity:.85}
+.list{display:flex;flex-direction:column;gap:8px}
+.empty{text-align:center;padding:28px 10px;font-size:.78rem;color:var(--text-3)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px}
+.card-row{display:flex;gap:10px;align-items:center}
+.dbox{flex-shrink:0;width:46px;height:46px;border-radius:10px;background:#0d2b4e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dbox b{font-size:1rem;line-height:1}.dbox small{font-size:.44rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;opacity:.85}
+.card-body{flex:1;min-width:0}
+.card-title{font-size:.8rem;font-weight:700;line-height:1.3;word-break:break-word}
+.card-sub{font-size:.62rem;color:var(--text-2);margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:20px;margin-top:4px}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.live{background:var(--green-bg);color:var(--green)}
+.badge.notlive{background:var(--amber-bg);color:var(--amber)}
+.badge.ended{background:var(--border);color:var(--text-2);margin-left:4px}
+.card-actions{display:flex;gap:6px;margin-top:10px}
+.card-actions .btn{flex:1;min-height:34px;font-size:.7rem}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:14px}
+.section h3{font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.section p{font-size:.7rem;color:var(--text-2);margin-bottom:10px}
+.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.66rem;line-height:1.5;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.row2{display:flex;gap:8px;margin-top:10px}
+.row2 .btn{flex:1}
+.msgr{margin-top:10px;background:#0084ff}
+.link-btn{display:block;text-align:center;margin-top:12px;font-size:.68rem;color:var(--text-2);background:none;border:none;text-decoration:underline;cursor:pointer;width:100%}
 
-        /* ══════════ DESKTOP LAYOUT ══════════ */
-        .layout { display: grid; grid-template-columns: 1fr; height: 100vh; height: 100dvh; padding-top: 60px; overflow: hidden; }
-        @media (min-width: 900px) {
-            .layout { grid-template-columns: 400px 1fr; }
-        }
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
+.sheet.open{display:flex}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+.sheet-head h2{font-size:.95rem;font-weight:700;color:var(--navy)}
+.sheet-body{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.sheet-in{max-width:640px;margin:0 auto}
+.sheet-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
+.sheet-foot .in{max-width:640px;margin:0 auto}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.68rem;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.inp{width:100%;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:10px 12px;font-size:.85rem;outline:none}
+.inp:focus{border-color:var(--accent)}
+textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
+.pick{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:10px 12px;font-size:.85rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.pick span.ph{color:var(--text-3)}
+.pick i{color:var(--text-3);font-size:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border-strong);background:var(--surface);border-radius:20px;padding:5px 12px;font-size:.7rem;font-weight:600;color:var(--text-2);cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.swatch.on{border-color:var(--text)}
+.hint{font-size:.62rem;color:var(--text-3);margin-top:4px}
 
-        /* ══════════ APP PREVIEW (LEFT SIDE) ══════════ */
-        .preview-pane { display: flex; justify-content: center; background: var(--bg); border-right: 1px solid var(--border); height: 100%; overflow: hidden; position: relative; }
-        
-        .mobile-frame { width: 100%; height: 100%; background: var(--surface); display: flex; flex-direction: column; position: relative; }
-        @media (min-width: 900px) {
-            .preview-pane { padding: 20px; align-items: center; }
-            .mobile-frame { max-width: 380px; height: 750px; border-radius: 30px; border: 8px solid #e2e8f0; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
-            [data-theme="dark"] .mobile-frame { border-color: #1e293b; }
-        }
-        
-        /* Sticky App Header */
-        .preview-header { position: sticky; top: 0; z-index: 10; height: 50px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; padding: 0 15px; border-bottom: 1px solid var(--border); }
-        .preview-title { font-size: 1rem; font-weight: 700; color: var(--navy); }
-        
-        /* Scrollable Content */
-        .preview-content { flex: 1; overflow-y: auto; padding: 15px; background: var(--bg); overscroll-behavior: contain; }
-        
-        /* Dashboard UI Elements inside preview */
-        .p-announcement { background: #fff7ed; border: 1px solid #fed7aa; border-radius: var(--radius); padding: 8px 12px; margin-bottom: 15px; font-size: 0.75rem; color: #7c2d12; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-        .p-card { background: var(--surface); border-radius: var(--radius); padding: 15px; margin-bottom: 15px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-        .p-card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 10px; }
-        .p-card-title { font-size: 0.85rem; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 6px; }
-        
-        /* App Edit Buttons */
-        .btn-edit-app { background: var(--accent-light); color: var(--accent); border: 1px solid #dbeafe; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; }
-        
-        /* Preview Events */
-        .p-event-item { display: flex; gap: 10px; padding: 10px; background: #fafbfc; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; align-items: center; }
-        [data-theme="dark"] .p-event-item { background: #0f131a; }
-        .p-event-date { width: 40px; height: 40px; background: var(--navy); color: white; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
-        .p-event-date .day { font-size: 0.9rem; font-weight: 700; line-height: 1; }
-        .p-event-date .month { font-size: 0.5rem; text-transform: uppercase; }
-        .p-event-info { flex: 1; min-width: 0; }
-        .p-event-title { font-size: 0.75rem; font-weight: 700; margin-bottom: 2px; }
-        .p-event-tags { font-size: 0.6rem; color: var(--text-muted); }
-        
-        .p-action-row { display: flex; gap: 5px; }
-        .p-btn { padding: 4px 8px; border-radius: 6px; font-size: 0.65rem; font-weight: 600; border: none; cursor: pointer; }
-        .p-btn-edit { background: var(--accent-light); color: var(--accent); }
-        .p-btn-del { background: #fee2e2; color: #991b1b; }
-
-        /* Preview Faculty */
-        .p-fac-item { background: #f9fafb; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; margin-bottom: 10px; position: relative; }
-        [data-theme="dark"] .p-fac-item { background: #0f131a; }
-        .p-fac-name { font-size: 0.8rem; font-weight: 700; color: var(--navy); }
-        .p-fac-sub { font-size: 0.65rem; color: var(--text-secondary); margin-bottom: 5px; }
-        .p-fac-warn { font-size: 0.6rem; color: #b45309; background: #fef3c7; padding: 4px 8px; border-radius: 4px; margin-top: 4px; }
-        .p-fac-actions { position: absolute; top: 10px; right: 10px; }
-
-        /* Sticky Bottom Nav Preview */
-        .preview-nav { 
-            position: sticky; bottom: 0; z-index: 10; 
-            height: calc(60px + env(safe-area-inset-bottom, 0px)); 
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            background: var(--surface); border-top: 1px solid var(--border); 
-            display: flex; justify-content: space-around; align-items: center; 
-        }
-        .p-nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text-muted); font-size: 0.55rem; font-weight: 600; cursor: pointer; padding: 5px 10px; }
-        .p-nav-item.active { color: var(--accent); }
-        .p-nav-item i { font-size: 1.1rem; }
-
-        /* ══════════ EDITOR PANE ══════════ */
-        .editor-pane { 
-            position: fixed; top: 60px; left: 0; right: 0; bottom: 0; 
-            background: var(--bg); z-index: 500; 
-            transform: translateY(100%); 
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            will-change: transform;
-            display: flex; flex-direction: column;
-        }
-        .editor-pane.active { transform: translateY(0); }
-        
-        @media (min-width: 900px) {
-            .editor-pane { position: static; transform: none; background: var(--bg); border-left: none; overflow-y: auto; }
-        }
-        
-        .editor-scroll-area { flex: 1; overflow-y: auto; padding: 20px; }
-        
-        .editor-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); max-width: 700px; margin: 0 auto; }
-        .editor-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
-        .editor-box-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
-        .btn-close-editor { background: #f3f4f6; border: none; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
-        @media (min-width: 900px) { .btn-close-editor { display: none; } }
-
-        /* Forms */
-        .form-group { margin-bottom: 15px; }
-        .form-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-        .form-control { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.85rem; background: var(--bg); color: var(--text); transition: var(--transition); }
-        .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(18, 60, 243, 0.1); }
-        textarea.form-control { resize: vertical; min-height: 80px; }
-        
-        .row { display: flex; gap: 10px; }
-        .col { flex: 1; }
-        
-        /* Toggles */
-        .toggle-group { display: flex; background: var(--bg); border-radius: var(--radius-sm); padding: 4px; border: 1px solid var(--border); }
-        .toggle-btn { flex: 1; text-align: center; padding: 6px; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); border-radius: 4px; cursor: pointer; transition: var(--transition); }
-        .toggle-btn.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
-
-        /* Color Picker */
-        .color-options { display: flex; gap: 10px; margin-top: 5px; }
-        .color-circle { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.1s; }
-        .color-circle.active { transform: scale(1.2); border-color: var(--text); }
-        
-        /* Faculty Permissions */
-        .perm-menu { position: relative; display: inline-block; float: right; }
-        .perm-btn { background: var(--bg); border: 1px solid var(--border-strong); color: var(--text-secondary); padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; cursor: pointer; }
-        .perm-dropdown { position: absolute; top: 100%; right: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px; box-shadow: var(--shadow); display: none; z-index: 10; width: 160px; margin-top: 4px; }
-        .perm-dropdown.active { display: block; }
-        .perm-item { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; padding: 4px; cursor: pointer; }
-        .perm-item input { cursor: pointer; }
-
-        /* Routine Wizard */
-        .routine-wizard { display: flex; flex-direction: column; gap: 15px; }
-        .routine-section { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px; }
-        .day-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-        .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .day-btn, .time-btn { padding: 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: var(--transition); }
-        .day-btn.active, .time-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-        /* JSON Code Box */
-        .json-box { background: #0f172a; border-radius: var(--radius-sm); padding: 15px; margin-top: 20px; position: relative; }
-        .json-pre { color: #e2e8f0; font-family: 'SF Mono', Monaco, monospace; font-size: 0.75rem; line-height: 1.5; overflow: auto; max-height: 200px; white-space: pre-wrap; word-break: break-all; }
-        .json-actions { display: flex; gap: 10px; margin-top: 10px; }
-        .btn-json { flex: 1; padding: 8px; border-radius: 6px; border: none; font-family: inherit; font-weight: 600; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .btn-dl { background: #334155; color: #fff; }
-        .btn-cp { background: var(--accent); color: #fff; }
-
-        /* Save Bar */
-        .save-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); padding: 15px 20px; padding-bottom: calc(15px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); transform: translateY(100%); transition: transform 0.3s; z-index: 1000; border-top: 1px solid var(--border); }
-        .save-bar.active { transform: translateY(0); }
-        @media (min-width: 900px) { .save-bar { left: 400px; } }
-        .save-text { font-size: 0.85rem; font-weight: 600; color: var(--text); }
-        .save-actions { display: flex; gap: 10px; }
-        .btn-save { background: var(--accent); color: #fff; border: none; padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
-        .btn-cancel { background: transparent; color: var(--text-secondary); border: none; padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
-
-        /* Toast */
-        .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--navy); color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 0.8rem; font-weight: 500; box-shadow: 0 10px 25px rgba(0,0,0,0.2); opacity: 0; transition: all 0.3s; z-index: 1000; pointer-events: none; }
-        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    </style>
+/* pickers */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.pop{background:var(--surface);width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media(min-width:520px){.ov{align-items:center}.pop{border-radius:20px}}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-title{font-size:.85rem;font-weight:700;color:var(--navy)}
+.cal-nav{display:flex;gap:4px}
+.cal-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-size:.7rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-grid .dw{font-size:.6rem;font-weight:700;color:var(--text-3);padding:4px 0}
+.cal-grid button{height:38px;border:none;background:none;border-radius:10px;font-size:.8rem;font-weight:500;cursor:pointer}
+.cal-grid button.today{color:var(--accent);font-weight:700}
+.cal-grid button.sel{background:var(--accent);color:#fff}
+.cal-grid button:disabled{opacity:.25}
+.pop-foot{display:flex;gap:8px;margin-top:12px}
+.pop-foot .btn{flex:1}
+.tp-label{font-size:.65rem;font-weight:700;color:var(--text-2);margin:8px 0 5px;text-transform:uppercase;letter-spacing:.04em}
+.tp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tp-grid button,.tp-ap button{height:38px;border:1px solid var(--border-strong);background:var(--surface);border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer}
+.tp-grid button.on,.tp-ap button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tp-ap{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tp-show{text-align:center;font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:var(--surface);padding:9px 18px;border-radius:30px;font-size:.75rem;font-weight:500;z-index:99;display:none;max-width:90%;text-align:center}
+.toast.show{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-    <!-- Fixed Header -->
-    <header class="editor-header">
-        <div class="editor-title">66<span>Notes</span> EDITOR</div>
-        <div class="header-actions">
-            <div class="section-tag">3rd Semester Section 4</div>
-            <button class="btn-icon" id="themeToggle" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+<header class="bar">
+    <div class="bar-title">66<span>Notes</span> Editor</div>
+    <div class="bar-right">
+        <span class="save-state" id="saveState">Ready</span>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="info"><i class="fas fa-circle-info"></i><div>Your changes are saved only in this browser. They go live on the website only after you send them with <strong>Request Update</strong> at the bottom.</div></div>
+
+    <div class="top-row">
+        <div class="seg" id="filter">
+            <button type="button" data-f="all" class="on">All</button>
+            <button type="button" data-f="live">Live</button>
+            <button type="button" data-f="notlive">Not Live</button>
         </div>
-    </header>
-
-    <!-- Main Layout Container -->
-    <div class="layout">
-        
-        <!-- LEFT: Mobile Preview -->
-        <div class="preview-pane">
-            <div class="mobile-frame">
-                <!-- Sticky App Nav -->
-                <div class="preview-header">
-                    <div class="preview-title" id="previewTitle">66Notes</div>
-                    <i class="fas fa-bell" style="color:var(--text-muted)"></i>
-                </div>
-                
-                <!-- Scrollable Content -->
-                <div class="preview-content" id="previewContent">
-                    <!-- Rendered by JS -->
-                </div>
-
-                <!-- Sticky Bottom Nav -->
-                <div class="preview-nav">
-                    <div class="p-nav-item active" onclick="switchTab('home')"><i class="fas fa-home"></i>Home</div>
-                    <div class="p-nav-item" onclick="switchTab('pdfs')"><i class="fas fa-folder"></i>PDFs</div>
-                    <div class="p-nav-item" onclick="switchTab('routine')"><i class="fas fa-calendar"></i>Routine</div>
-                    <div class="p-nav-item" onclick="switchTab('faculty')"><i class="fas fa-user-tie"></i>Faculty</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT: Editor Panel -->
-        <div class="editor-pane" id="editorPane">
-            <div class="editor-scroll-area">
-                <div class="editor-box">
-                    <div class="editor-box-header">
-                        <div class="editor-box-title" id="editorTitle">Select an item to edit</div>
-                        <button class="btn-close-editor" onclick="closeEditor()">Close</button>
-                    </div>
-                    
-                    <div id="editorFormArea">
-                        <p style="color:var(--text-muted); text-align:center; padding: 40px 0;">Click the Edit button on the left preview to start editing.</p>
-                    </div>
-                    
-                    <div class="json-box" id="jsonBox" style="display:none;">
-                        <div class="json-pre" id="jsonPreview"></div>
-                        <div class="json-actions">
-                            <button class="btn-json btn-dl" onclick="downloadJSON()"><i class="fas fa-download"></i> Download</button>
-                            <button class="btn-json btn-cp" onclick="copyJSON()"><i class="fas fa-copy"></i> Copy</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+        <button class="btn" type="button" id="addBtn"><i class="fas fa-plus"></i> Add</button>
     </div>
 
-    <!-- Bottom Save Bar -->
-    <div class="save-bar" id="saveBar">
-        <div class="save-text">Unsaved changes!</div>
-        <div class="save-actions">
-            <button class="btn-cancel" onclick="cancelChanges()">Undo</button>
-            <button class="btn-save" onclick="saveChanges()">Save</button>
+    <div class="list" id="list"></div>
+
+    <div class="section">
+        <h3>Code</h3>
+        <p>All your events as JSON. Copy it or download it.</p>
+        <div class="code" id="codeBox"></div>
+        <div class="row2">
+            <button class="btn ghost" type="button" id="copyBtn"><i class="fas fa-copy"></i> Copy code</button>
+            <button class="btn ghost" type="button" id="dlBtn"><i class="fas fa-download"></i> Download code</button>
         </div>
     </div>
 
-    <div class="toast" id="toast">Saved successfully!</div>
+    <div class="section">
+        <h3>Send for update</h3>
+        <p>Tap the button. Your code is copied automatically. Paste it in our Messenger page and we will publish it.</p>
+        <button class="btn full msgr" type="button" id="reqBtn"><i class="fab fa-facebook-messenger"></i> Request Update</button>
+        <button class="link-btn" type="button" id="resetBtn">Discard my changes and reload live events</button>
+    </div>
+</main>
 
-    <script>
-        // --- State ---
-        let activeTab = 'home';
-        let editorMode = 'none';
-        let hasChanges = false;
-        
-        let events = [];
-        let faculty = [];
-        let routine = { classes: [], examSchedule: [], codes: [] };
-        
-        let originalEvents = [];
-        let originalFaculty = [];
-        let originalRoutine = { classes: [], examSchedule: [], codes: [] };
+<!-- Event sheet -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+        <h2 id="sheetTitle">Event</h2>
+        <span class="save-state" id="sheetState"></span>
+    </div>
+    <div class="sheet-body"><div class="sheet-in" id="form"></div></div>
+    <div class="sheet-foot"><div class="in"><button class="btn full" type="button" id="doneBtn">Done</button></div></div>
+</div>
 
-        const COLORS = ['#0d2b4e', '#166534', '#991b1b', '#b45309', '#5b21b6'];
-        const DAYS_SHORT = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-        const TIME_SLOTS = [
-            { start: '08:15', end: '09:45', label: '8:15 - 9:45' },
-            { start: '09:45', end: '11:15', label: '9:45 - 11:15' },
-            { start: '11:15', end: '12:45', label: '11:15 - 12:45' },
-            { start: '13:15', end: '14:45', label: '1:15 - 2:45' },
-            { start: '14:45', end: '16:15', label: '2:45 - 4:15' },
-            { start: '16:15', end: '17:45', label: '4:15 - 5:45' }
-        ];
+<!-- Picker overlay -->
+<div class="ov" id="ov"><div class="pop" id="pop"></div></div>
+<div class="toast" id="toast"></div>
 
-        let selectedDay = 0;
-        let selectedTimeIdx = null;
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const KEY = '66notes_pinned_editor_v2';
+const LIVE_URL = 'pinned-events.json';
+const MESSENGER = 'https://m.me/66notesio';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONF = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const CATS = { 'Exam': '#991b1b', 'Class Test': '#991b1b', 'Assignment': '#166534', 'Presentation': '#166534', 'Notice': '', 'Holiday': '#166534', 'Other': '' };
+const COLORS = [['', '#0d2b4e'], ['#991b1b', '#991b1b'], ['#166534', '#166534'], ['#1e40af', '#1e40af'], ['#b45309', '#b45309'], ['#5b21b6', '#5b21b6']];
+const MANAGED = ['title','day','month','startDay','startMonth','endDay','endMonth','startDate','expiresAt','course','tags','color','items','note'];
 
-        // Debounce timers
-        let previewDebounce, jsonDebounce;
+const pad = n => String(n).padStart(2, '0');
+const stable = o => JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
+const dowOf = iso => new Date(iso + 'T00:00:00Z').getUTCDay();
+const dayOf = iso => iso.slice(8, 10);
+const monOf = iso => MON[parseInt(iso.slice(5, 7), 10) - 1];
+const nice = iso => iso ? parseInt(iso.slice(8, 10), 10) + ' ' + monOf(iso) + ' ' + iso.slice(0, 4) : '';
+function to12(t) { if (!t) return ''; const h = parseInt(t.slice(0, 2), 10); return pad(h % 12 || 12) + ':' + t.slice(3, 5) + ' ' + (h >= 12 ? 'PM' : 'AM'); }
+function todayIso() { return new Date(Date.now() + 6 * 3600000).toISOString().slice(0, 10); }
 
-        // --- Initialization ---
-        document.addEventListener('DOMContentLoaded', async () => {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-            updateThemeIcon();
+let live = [];      /* events currently on the website */
+let list = [];      /* working copy */
+let liveOk = false;
+let editing = null; /* event being edited */
+let isNew = false;
+let filter = 'all';
+let saveTimer = null;
+let seq = 0;
 
-            await loadData();
-            switchTab('home');
-        });
+function toast(m) { const t = $('toast'); t.textContent = m; t.className = 'toast show'; clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', 2200); }
+function setState(txt, ok) { ['saveState', 'sheetState'].forEach(id => { const e = $(id); e.textContent = txt; e.className = 'save-state' + (ok ? ' ok' : ''); }); }
 
-        async function loadData() {
-            try {
-                const evRes = await fetch('pinned-events.json');
-                if (evRes.ok) {
-                    events = await evRes.json();
-                    originalEvents = JSON.parse(JSON.stringify(events));
-                }
-            } catch (e) { console.log('No pinned-events.json found.'); }
+/* ---------- storage ---------- */
+function clean(ev) { const o = {}; Object.keys(ev).forEach(k => { if (k[0] !== '_') o[k] = ev[k]; }); return o; }
+function sortList() {
+    list.sort((a, b) => {
+        const x = a.startDate ? Date.parse(a.startDate) : Infinity, y = b.startDate ? Date.parse(b.startDate) : Infinity;
+        return x - y;
+    });
+}
+function persist() {
+    setState('Saving...', false);
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+        try { localStorage.setItem(KEY, JSON.stringify(list.map(clean))); setState('Saved in this browser', true); }
+        catch (e) { setState('Could not save', false); }
+    }, 350);
+}
+function load() {
+    try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+}
+function isLive(ev) { const c = stable(clean(ev)); return live.some(l => stable(l) === c); }
+function ended(ev) { return ev.expiresAt && Date.parse(ev.expiresAt) < Date.now(); }
 
-            try {
-                const facRes = await fetch('faculty.json');
-                if (facRes.ok) {
-                    faculty = await facRes.json();
-                    originalFaculty = JSON.parse(JSON.stringify(faculty));
-                }
-            } catch (e) { console.log('No faculty.json found.'); }
+/* ---------- list ---------- */
+function render() {
+    const box = $('list');
+    const items = list.filter(ev => filter === 'all' || (filter === 'live') === isLive(ev));
+    if (!items.length) {
+        box.innerHTML = '<div class="empty">' + (list.length ? 'No events in this view.' : 'No events yet. Tap Add to create one.') + '</div>';
+    } else {
+        box.innerHTML = items.map(ev => {
+            const lv = isLive(ev);
+            const d = ev.startDay ? ev.startDay : ev.day, m = ev.startDay ? ev.startMonth : ev.month;
+            const dbox = d === '?' ? '<b>?</b>' : '<b>' + d + '</b><small>' + m + '</small>';
+            const sub = (ev.tags || []).join(' · ');
+            return '<div class="card" data-id="' + ev._id + '"><div class="card-row"><div class="dbox"' + (ev.color ? ' style="background:' + ev.color + '"' : '') + '>' + dbox + '</div>' +
+                '<div class="card-body"><div class="card-title">' + esc(ev.title) + '</div><div class="card-sub">' + esc(sub) + '</div>' +
+                '<span class="badge ' + (lv ? 'live' : 'notlive') + '"><i></i>' + (lv ? 'Live' : 'Not Live') + '</span>' + (ended(ev) ? '<span class="badge ended">Ended</span>' : '') + '</div></div>' +
+                '<div class="card-actions"><button class="btn ghost" type="button" data-a="edit"><i class="fas fa-pen"></i> Edit</button><button class="btn danger" type="button" data-a="del"><i class="fas fa-trash"></i> Delete</button></div></div>';
+        }).join('');
+    }
+    $('codeBox').textContent = codeText();
+}
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function codeText() { return JSON.stringify(list.map(clean), null, 2); }
 
-            try {
-                const routRes = await fetch('routine.json');
-                if (routRes.ok) {
-                    routine = await routRes.json();
-                    if (!routine.classes) routine.classes = [];
-                    if (!routine.examSchedule) routine.examSchedule = [];
-                    if (!routine.codes) routine.codes = [];
-                    originalRoutine = JSON.parse(JSON.stringify(routine));
-                }
-            } catch (e) { console.log('No routine.json found.'); }
+$('list').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const id = b.closest('.card').dataset.id;
+    const ev = list.find(x => String(x._id) === id); if (!ev) return;
+    if (b.dataset.a === 'edit') openSheet(ev, false);
+    else if (confirm('Delete "' + ev.title + '"?')) { list = list.filter(x => x !== ev); persist(); render(); }
+});
+$('filter').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.f;
+    [...$('filter').children].forEach(x => x.classList.toggle('on', x === b));
+    render();
+});
+$('addBtn').addEventListener('click', () => {
+    const ev = { _id: ++seq, title: '', tags: [] };
+    list.push(ev); openSheet(ev, true);
+});
+
+/* ---------- form model ---------- */
+function toForm(ev) {
+    const f = { title: ev.title || '', cat: (ev.tags && ev.tags[0]) || 'Notice', course: ev.course || '', mode: 'single', d1: '', d2: '', t1: '', t2: '', items: (ev.items || []).join('\n'), note: ev.note || '', color: ev.color || '' };
+    if (ev.day === '?') f.mode = 'tba';
+    else if (ev.startDay && ev.endDay) { f.mode = 'range'; f.d1 = (ev.startDate || '').slice(0, 10); f.d2 = (ev.expiresAt || ev.startDate || '').slice(0, 10); }
+    else if (ev.startDate) f.d1 = ev.startDate.slice(0, 10);
+    if (ev.startDate && ev.startDate.slice(11, 19) !== '00:00:00') f.t1 = ev.startDate.slice(11, 16);
+    if (ev.expiresAt && ev.expiresAt.slice(11, 19) !== '23:59:59') f.t2 = ev.expiresAt.slice(11, 16);
+    return f;
+}
+function applyForm(ev, f) {
+    const keep = {};
+    Object.keys(ev).forEach(k => { if (MANAGED.indexOf(k) === -1) keep[k] = ev[k]; });
+    Object.keys(ev).forEach(k => delete ev[k]);
+    const o = { title: f.title.trim() };
+    const tags = [f.cat.trim() || 'Notice'];
+    if (f.mode === 'tba' || !f.d1) {
+        o.day = '?'; o.month = ''; tags.push('Date TBA');
+    } else if (f.mode === 'range') {
+        const d2 = (f.d2 && f.d2 >= f.d1) ? f.d2 : f.d1;
+        o.startDay = dayOf(f.d1); o.startMonth = monOf(f.d1); o.endDay = dayOf(d2); o.endMonth = monOf(d2);
+        o.startDate = f.d1 + 'T' + (f.t1 || '00:00') + ':00+06:00';
+        o.expiresAt = d2 + 'T' + (f.t2 ? f.t2 + ':00' : '23:59:59') + '+06:00';
+        if (f.t1) tags.push(to12(f.t1));
+        tags.push(parseInt(dayOf(f.d1), 10) + ' ' + monOf(f.d1) + ' – ' + parseInt(dayOf(d2), 10) + ' ' + monOf(d2));
+    } else {
+        o.day = dayOf(f.d1); o.month = monOf(f.d1);
+        o.startDate = f.d1 + 'T' + (f.t1 || '00:00') + ':00+06:00';
+        o.expiresAt = f.d1 + 'T' + (f.t2 ? f.t2 + ':00' : '23:59:59') + '+06:00';
+        if (f.t1) tags.push(to12(f.t1));
+        tags.push(DOW[dowOf(f.d1)]);
+    }
+    if (f.course.trim()) o.course = f.course.trim();
+    o.tags = tags;
+    if (f.color) o.color = f.color;
+    const items = f.items.split('\n').map(s => s.trim()).filter(Boolean);
+    if (items.length) o.items = items;
+    if (f.note.trim()) o.note = f.note.trim();
+    Object.assign(ev, o, keep);
+}
+
+/* ---------- sheet ---------- */
+let F = null;
+function openSheet(ev, fresh) {
+    editing = ev; isNew = fresh; F = toForm(ev);
+    if (fresh) { F.cat = 'Notice'; }
+    $('sheetTitle').textContent = fresh ? 'New event' : 'Edit event';
+    $('sheetState').textContent = '';
+    buildForm();
+    $('sheet').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+    if (editing && !editing.title.trim()) {
+        if (isNew) list = list.filter(x => x !== editing);
+    }
+    editing = null; F = null;
+    $('sheet').classList.remove('open');
+    document.body.style.overflow = '';
+    sortList(); persist(); render();
+}
+$('doneBtn').addEventListener('click', () => {
+    if (editing && !F.title.trim()) { toast('Please enter a title'); return; }
+    closeSheet();
+});
+function sync() {
+    if (!editing) return;
+    if (!F.title.trim()) { setState('Add a title to save', false); return; }
+    applyForm(editing, F);
+    persist();
+}
+function buildForm() {
+    const catChips = Object.keys(CATS).map(c => '<button type="button" class="chip' + (F.cat === c ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>').join('');
+    const swatches = COLORS.map(c => '<button type="button" class="swatch' + (F.color === c[0] ? ' on' : '') + '" data-color="' + c[0] + '" style="background:' + c[1] + '" aria-label="Color"></button>').join('');
+    const dateBtn = (k, label) => '<div class="field"><label>' + label + '</label><button type="button" class="pick" data-date="' + k + '">' + (F[k] ? '<span>' + nice(F[k]) + '</span>' : '<span class="ph">Select date</span>') + '<i class="fas fa-calendar"></i></button></div>';
+    const timeBtn = (k, label) => '<div class="field"><label>' + label + '</label><button type="button" class="pick" data-time="' + k + '">' + (F[k] ? '<span>' + to12(F[k]) + '</span>' : '<span class="ph">Not set</span>') + '<i class="fas fa-clock"></i></button></div>';
+    let dates = '';
+    if (F.mode === 'single') dates = dateBtn('d1', 'Date') + '<div class="two">' + timeBtn('t1', 'Start time (optional)') + timeBtn('t2', 'End time (optional)') + '</div>';
+    else if (F.mode === 'range') dates = '<div class="two">' + dateBtn('d1', 'From') + dateBtn('d2', 'To') + '</div><div class="two">' + timeBtn('t1', 'Start time (optional)') + timeBtn('t2', 'End time (optional)') + '</div>';
+    else dates = '<div class="hint" style="margin-bottom:14px">The event will show a question mark until you set a date.</div>';
+    $('form').innerHTML =
+        '<div class="field"><label>Title</label><input class="inp" id="fTitle" type="text" maxlength="90" value="' + esc(F.title) + '" placeholder="Example: ECO Final Exam" /></div>' +
+        '<div class="field"><label>Category</label><div class="chips" id="fCats">' + catChips + '</div></div>' +
+        '<div class="field"><label>Course (optional)</label><input class="inp" id="fCourse" type="text" maxlength="20" value="' + esc(F.course) + '" placeholder="Example: ECO 1101" /></div>' +
+        '<div class="field"><label>When</label><div class="seg" id="fMode"><button type="button" data-m="single" class="' + (F.mode === 'single' ? 'on' : '') + '">One day</button><button type="button" data-m="range" class="' + (F.mode === 'range' ? 'on' : '') + '">Date range</button><button type="button" data-m="tba" class="' + (F.mode === 'tba' ? 'on' : '') + '">Not decided</button></div></div>' +
+        dates +
+        '<div class="field"><label>Details (one line each)</label><textarea class="inp" id="fItems" placeholder="Room: 4701&#10;Syllabus:&#10;- Chapter 4">' + esc(F.items) + '</textarea></div>' +
+        '<div class="field"><label>Note (optional)</label><input class="inp" id="fNote" type="text" maxlength="160" value="' + esc(F.note) + '" placeholder="Short reminder shown in yellow" /></div>' +
+        '<div class="field"><label>Card color</label><div class="chips" id="fColors">' + swatches + '</div></div>';
+}
+$('form').addEventListener('input', e => {
+    const m = { fTitle: 'title', fCourse: 'course', fItems: 'items', fNote: 'note' }[e.target.id];
+    if (m) { F[m] = e.target.value; sync(); }
+});
+$('form').addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.cat) { F.cat = t.dataset.cat; if (CATS[F.cat] !== undefined) F.color = CATS[F.cat]; sync(); buildForm(); }
+    else if (t.dataset.m) { F.mode = t.dataset.m; sync(); buildForm(); }
+    else if (t.dataset.color !== undefined && t.classList.contains('swatch')) { F.color = t.dataset.color; sync(); buildForm(); }
+    else if (t.dataset.date) pickDate(t.dataset.date);
+    else if (t.dataset.time) pickTime(t.dataset.time);
+});
+
+/* ---------- date picker (built in) ---------- */
+function openPop(html) { $('pop').innerHTML = html; $('ov').classList.add('open'); }
+function closePop() { $('ov').classList.remove('open'); }
+$('ov').addEventListener('click', e => { if (e.target === $('ov')) closePop(); });
+
+function pickDate(key) {
+    const base = F[key] || (key === 'd2' && F.d1) || todayIso();
+    let y = parseInt(base.slice(0, 4), 10), m = parseInt(base.slice(5, 7), 10) - 1;
+    const min = key === 'd2' ? F.d1 : '';
+    function draw() {
+        const first = new Date(Date.UTC(y, m, 1)).getUTCDay();
+        const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        let cells = ['S','M','T','W','T','F','S'].map(d => '<div class="dw">' + d + '</div>').join('');
+        for (let i = 0; i < first; i++) cells += '<div></div>';
+        const td = todayIso();
+        for (let d = 1; d <= days; d++) {
+            const iso = y + '-' + pad(m + 1) + '-' + pad(d);
+            cells += '<button type="button" data-iso="' + iso + '" class="' + (iso === F[key] ? 'sel' : iso === td ? 'today' : '') + '"' + (min && iso < min ? ' disabled' : '') + '>' + d + '</button>';
         }
+        openPop('<div class="cal-head"><div class="cal-title">' + MONF[m] + ' ' + y + '</div><div class="cal-nav"><button type="button" data-n="-12"><i class="fas fa-angles-left"></i></button><button type="button" data-n="-1"><i class="fas fa-angle-left"></i></button><button type="button" data-n="1"><i class="fas fa-angle-right"></i></button><button type="button" data-n="12"><i class="fas fa-angles-right"></i></button></div></div><div class="cal-grid">' + cells + '</div><div class="pop-foot"><button class="btn ghost" type="button" data-x="today">Today</button><button class="btn ghost" type="button" data-x="close">Cancel</button></div>');
+    }
+    $('pop').onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.n) { const t = y * 12 + m + parseInt(b.dataset.n, 10); y = Math.floor(t / 12); m = t % 12; draw(); }
+        else if (b.dataset.iso) { setDate(b.dataset.iso); }
+        else if (b.dataset.x === 'today') setDate(todayIso());
+        else if (b.dataset.x === 'close') closePop();
+    };
+    function setDate(iso) {
+        F[key] = iso;
+        if (key === 'd1' && F.mode === 'range' && F.d2 && F.d2 < iso) F.d2 = iso;
+        closePop(); sync(); buildForm();
+    }
+    draw();
+}
 
-        // --- Theme Logic ---
-        document.getElementById('themeToggle').addEventListener('click', () => {
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-            localStorage.setItem('theme', isDark ? 'light' : 'dark');
-            updateThemeIcon();
-        });
-        function updateThemeIcon() {
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-        }
+/* ---------- time picker (built in) ---------- */
+function pickTime(key) {
+    let h = 9, mi = 0, ap = 'AM';
+    if (F[key]) { const H = parseInt(F[key].slice(0, 2), 10); h = H % 12 || 12; mi = parseInt(F[key].slice(3, 5), 10); ap = H >= 12 ? 'PM' : 'AM'; }
+    function val() { let H = h % 12; if (ap === 'PM') H += 12; return pad(H) + ':' + pad(mi); }
+    function draw() {
+        let hs = '', ms = '';
+        for (let i = 1; i <= 12; i++) hs += '<button type="button" data-h="' + i + '" class="' + (i === h ? 'on' : '') + '">' + i + '</button>';
+        for (let i = 0; i < 60; i += 5) ms += '<button type="button" data-mi="' + i + '" class="' + (i === mi ? 'on' : '') + '">' + pad(i) + '</button>';
+        openPop('<div class="tp-show">' + pad(h) + ':' + pad(mi) + ' ' + ap + '</div><div class="tp-label">Hour</div><div class="tp-grid">' + hs + '</div><div class="tp-label">Minute</div><div class="tp-grid">' + ms + '</div><div class="tp-label">AM / PM</div><div class="tp-ap"><button type="button" data-ap="AM" class="' + (ap === 'AM' ? 'on' : '') + '">AM</button><button type="button" data-ap="PM" class="' + (ap === 'PM' ? 'on' : '') + '">PM</button></div><div class="pop-foot"><button class="btn ghost" type="button" data-x="clear">Clear</button><button class="btn" type="button" data-x="ok">Set time</button></div>');
+    }
+    $('pop').onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.h) { h = parseInt(b.dataset.h, 10); draw(); }
+        else if (b.dataset.mi) { mi = parseInt(b.dataset.mi, 10); draw(); }
+        else if (b.dataset.ap) { ap = b.dataset.ap; draw(); }
+        else if (b.dataset.x === 'ok') { F[key] = val(); closePop(); sync(); buildForm(); }
+        else if (b.dataset.x === 'clear') { F[key] = ''; closePop(); sync(); buildForm(); }
+    };
+    draw();
+}
 
-        // --- Tab Navigation ---
-        function switchTab(tab) {
-            activeTab = tab;
-            document.querySelectorAll('.p-nav-item').forEach(el => el.classList.remove('active'));
-            document.querySelector(`.p-nav-item[onclick="switchTab('${tab}')"]`).classList.add('active');
-            
-            document.getElementById('previewTitle').innerText = 
-                tab === 'home' ? '66Notes' : 
-                tab === 'pdfs' ? 'PDFs' : 
-                tab === 'routine' ? 'Routine' : 'Faculty';
+/* ---------- code actions ---------- */
+function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((res, rej) => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
+        document.body.removeChild(ta);
+    });
+}
+$('copyBtn').addEventListener('click', () => copy(codeText()).then(() => toast('Code copied'), () => toast('Could not copy')));
+$('dlBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([codeText()], { type: 'application/json' }));
+    a.download = 'pinned-events.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('reqBtn').addEventListener('click', () => {
+    copy(codeText()).then(() => toast('Code copied. Paste it in Messenger.'), () => toast('Copy the code first, then paste it in Messenger.'));
+    setTimeout(() => window.open(MESSENGER, '_blank', 'noopener'), 500);
+});
+$('resetBtn').addEventListener('click', () => {
+    if (!liveOk) { toast('Live events could not be loaded'); return; }
+    if (!confirm('Discard all your saved changes and reload the live events?')) return;
+    list = live.map(e => Object.assign({ _id: ++seq }, e)); sortList(); persist(); render();
+});
 
-            renderPreview();
-            closeEditor();
-        }
+/* ---------- theme ---------- */
+(function () {
+    const b = $('themeBtn');
+    function apply(d) { document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); b.innerHTML = d ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; try { localStorage.setItem('66notes_editor_theme', d ? 'd' : 'l'); } catch (e) {} }
+    let d = false; try { d = localStorage.getItem('66notes_editor_theme') === 'd'; } catch (e) {}
+    apply(d);
+    b.addEventListener('click', () => apply(document.documentElement.getAttribute('data-theme') !== 'dark'));
+})();
 
-        // --- Rendering the Mobile Preview ---
-        function renderPreview() {
-            const content = document.getElementById('previewContent');
-            
-            if (activeTab === 'home') {
-                let html = `
-                    <div class="p-announcement">
-                        <span class="material-symbols-rounded" style="font-size:1.2rem;">campaign</span>
-                        New semester registration is running...
-                    </div>
-                    <div class="p-card">
-                        <div class="p-card-header">
-                            <div class="p-card-title"><i class="fas fa-thumbtack"></i> Pinned Events</div>
-                            <button class="btn-edit-app" onclick="openEventEditor()"><i class="fas fa-pen"></i> Edit</button>
-                        </div>
-                        <div>
-                `;
-                
-                if (events.length === 0) {
-                    html += `<p style="text-align:center; font-size:0.75rem; color:var(--text-muted); padding:20px 0;">No events yet.</p>`;
-                } else {
-                    events.forEach((ev, index) => {
-                        html += `
-                            <div class="p-event-item">
-                                <div class="p-event-date"><span class="day">${ev.day || '?'}</span><span class="month">${ev.month || ''}</span></div>
-                                <div class="p-event-info">
-                                    <div class="p-event-title">${ev.title}</div>
-                                    <div class="p-event-tags">${(ev.tags||[]).join(' • ')}</div>
-                                </div>
-                                <div class="p-action-row">
-                                    <button class="p-btn p-btn-edit" onclick="editEvent(${index})"><i class="fas fa-pen"></i></button>
-                                    <button class="p-btn p-btn-del" onclick="deleteEvent(${index})"><i class="fas fa-trash"></i></button>
-                                </div>
-                            </div>
-                        `;
-                    });
-                }
-                
-                html += `
-                        </div>
-                        <button class="btn-save" style="width:100%; margin-top:10px; font-size:0.75rem; padding:6px;" onclick="addNewEvent()"><i class="fas fa-plus"></i> Add New Event</button>
-                    </div>
-                `;
-                content.innerHTML = html;
-            } 
-            else if (activeTab === 'pdfs') {
-                content.innerHTML = `
-                    <div class="p-card">
-                        <div class="p-card-header">
-                            <div class="p-card-title"><i class="fas fa-folder"></i> All Resources</div>
-                        </div>
-                        <p style="text-align:center; font-size:0.75rem; color:var(--text-muted); padding:10px 0 15px;">To add or change PDFs, please contact us.</p>
-                        <a href="https://www.facebook.com/people/66Notes/61594792364808/" target="_blank" class="btn-save" style="width:100%; text-decoration:none; display:block; text-align:center; background:#1877F2; margin-top:0;">
-                            <i class="fab fa-facebook"></i> Contact on Facebook
-                        </a>
-                    </div>
-                `;
-            }
-            else if (activeTab === 'routine') {
-                let html = `
-                    <div class="p-card">
-                        <div class="p-card-header">
-                            <div class="p-card-title"><i class="fas fa-calendar"></i> Class Routine</div>
-                            <button class="btn-edit-app" onclick="openRoutineEditor()"><i class="fas fa-pen"></i> Edit</button>
-                        </div>
-                        <div>
-                `;
-                
-                if (routine.classes.length === 0) {
-                    html += `<p style="text-align:center; font-size:0.75rem; color:var(--text-muted); padding:20px 0;">No routine added yet.</p>`;
-                } else {
-                    const sortedClasses = [...routine.classes].sort((a, b) => a.day - b.day || a.start.localeCompare(b.start));
-                    sortedClasses.forEach(c => {
-                        html += `
-                            <div class="p-event-item" style="margin-bottom:8px; padding:8px;">
-                                <div class="p-event-info">
-                                    <div class="p-event-title" style="font-size:0.7rem;">${DAYS_SHORT[c.day]} • ${c.start} - ${c.end}</div>
-                                    <div class="p-event-tags" style="font-size:0.65rem; font-weight:700; color:var(--navy);">${c.course}</div>
-                                    <div class="p-event-tags">Room ${c.room} • ${c.fac}</div>
-                                </div>
-                            </div>
-                        `;
-                    });
-                }
-                html += `</div></div>`;
-                content.innerHTML = html;
-            }
-            else if (activeTab === 'faculty') {
-                let html = `<div class="p-card"><div class="p-card-header"><div class="p-card-title"><i class="fas fa-user-tie"></i> Faculty</div></div>`;
-                
-                if (faculty.length === 0) {
-                    html += `<p style="text-align:center; font-size:0.75rem; color:var(--text-muted); padding:20px 0;">No faculty added.</p>`;
-                } else {
-                    faculty.forEach((fac, index) => {
-                        html += `
-                            <div class="p-fac-item">
-                                <div class="p-fac-actions">
-                                    <button class="p-btn p-btn-edit" onclick="editFaculty(${index})"><i class="fas fa-pen"></i></button>
-                                </div>
-                                <div class="p-fac-name">${fac.name}</div>
-                                <div class="p-fac-sub">${fac.subject || 'Subject'} • ${fac.course || 'Code'}</div>
-                                ${fac.hidePhone ? `<div class="p-fac-warn">Faculty didn't give permission for the "number". Ask CR or visit room ${fac.room || ''}.</div>` : `<div style="font-size:0.65rem; color:var(--text-secondary);"><i class="fas fa-phone"></i> ${fac.phone || 'N/A'}</div>`}
-                            </div>
-                        `;
-                    });
-                }
-                
-                html += `
-                        <button class="btn-save" style="width:100%; margin-top:10px; font-size:0.75rem; padding:6px;" onclick="addNewFaculty()"><i class="fas fa-plus"></i> Add New Faculty</button>
-                    </div>
-                `;
-                content.innerHTML = html;
-            }
-        }
-
-        // Trigger updates safely
-        function triggerUpdates() {
-            markChanged();
-            clearTimeout(previewDebounce);
-            previewDebounce = setTimeout(renderPreview, 300);
-            
-            clearTimeout(jsonDebounce);
-            jsonDebounce = setTimeout(() => {
-                let data = editorMode === 'event' ? events :
-                           editorMode === 'faculty' ? faculty :
-                           editorMode === 'routine' ? routine : [];
-                document.getElementById('jsonPreview').innerText = JSON.stringify(data, null, 2);
-            }, 300);
-        }
-
-        function forceRender() {
-            markChanged();
-            renderPreview();
-            let data = editorMode === 'event' ? events :
-                       editorMode === 'faculty' ? faculty :
-                       editorMode === 'routine' ? routine : [];
-            document.getElementById('jsonPreview').innerText = JSON.stringify(data, null, 2);
-        }
-
-        // --- Editor Logic: Events ---
-        function openEventEditor() {
-            editorMode = 'event';
-            document.getElementById('editorTitle').innerText = 'Edit Events List';
-            document.getElementById('editorPane').classList.add('active');
-            document.getElementById('jsonBox').style.display = 'block';
-            document.getElementById('jsonPreview').innerText = JSON.stringify(events, null, 2);
-            document.getElementById('editorFormArea').innerHTML = `<p style="color:var(--text-muted); text-align:center; padding: 40px 0;">Select an event from the list, or add a new one.</p>`;
-        }
-
-        function addNewEvent() {
-            events.push({ title: 'New Event', day: '01', month: 'Jan', tags: ['Notice'] });
-            forceRender();
-            editEvent(events.length - 1);
-        }
-
-        function editEvent(index) {
-            editorMode = 'event';
-            document.getElementById('editorTitle').innerText = 'Edit Event';
-            document.getElementById('editorPane').classList.add('active');
-            document.getElementById('jsonBox').style.display = 'block';
-            
-            const ev = events[index];
-            const formArea = document.getElementById('editorFormArea');
-            
-            const isRange = !!ev.startDay;
-            const onClassTime = !!ev.course;
-            const hasColor = ev.color || '#0d2b4e';
-
-            formArea.innerHTML = `
-                <div class="form-group">
-                    <label class="form-label">Event Title</label>
-                    <input type="text" class="form-control" value="${ev.title || ''}" oninput="updateEventField(${index}, 'title', this.value)">
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label">In Detail (One per line)</label>
-                    <textarea class="form-control" oninput="updateEventItems(${index}, this.value)">${(ev.items || []).join('\n')}</textarea>
-                </div>
-
-                <div class="row">
-                    <div class="col">
-                        <label class="form-label">Tags (Optional)</label>
-                        <input type="text" class="form-control" value="${(ev.tags || []).join(', ')}" oninput="updateEventField(${index}, 'tags', this.value.split(',').map(s=>s.trim()).filter(Boolean))">
-                    </div>
-                    <div class="col">
-                        <label class="form-label">Colour</label>
-                        <div class="color-options">
-                            ${COLORS.map(c => `<div class="color-circle ${hasColor === c ? 'active' : ''}" style="background:${c}" onclick="updateEventColor(${index}, '${c}', this)"></div>`).join('')}
-                        </div>
-                    </div>
-                </div>
-
-                <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;">
-
-                <div class="row">
-                    <div class="col">
-                        <label class="form-label">1 Day event?</label>
-                        <div class="toggle-group">
-                            <div class="toggle-btn ${!isRange ? 'active' : ''}" onclick="setEventRange(${index}, false)">No</div>
-                            <div class="toggle-btn ${isRange ? 'active' : ''}" onclick="setEventRange(${index}, true)">Yes</div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <label class="form-label">On Class Time?</label>
-                        <div class="toggle-group">
-                            <div class="toggle-btn ${!onClassTime ? 'active' : ''}" onclick="setEventClassTime(${index}, false)">No</div>
-                            <div class="toggle-btn ${onClassTime ? 'active' : ''}" onclick="setEventClassTime(${index}, true)">Yes</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row" style="margin-top:10px;">
-                    <div class="col" style="${onClassTime ? 'display:none;' : ''}">
-                        <label class="form-label">Time (Optional)</label>
-                        <input type="time" class="form-control" onchange="updateEventField(${index}, 'startTime', this.value)">
-                    </div>
-                    <div class="col" style="${!onClassTime ? 'display:none;' : ''}">
-                        <label class="form-label">Which Subject</label>
-                        <select class="form-control" onchange="updateEventField(${index}, 'course', this.value)">
-                            <option value="">Select Subject...</option>
-                            <option value="MGT 1101" ${ev.course === 'MGT 1101' ? 'selected' : ''}>MGT 1101</option>
-                            <option value="QUA 1101" ${ev.course === 'QUA 1101' ? 'selected' : ''}>QUA 1101</option>
-                            <option value="ECO 1101" ${ev.course === 'ECO 1101' ? 'selected' : ''}>ECO 1101</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="row" style="margin-top:10px;">
-                    <div class="col">
-                        <label class="form-label">Date Start</label>
-                        <input type="date" class="form-control" value="${ev.startDate ? ev.startDate.slice(0,10) : ''}" onchange="updateEventDate(${index}, 'startDate', this.value)">
-                    </div>
-                    <div class="col" style="${!isRange ? 'display:none;' : ''}">
-                        <label class="form-label">Date End</label>
-                        <input type="date" class="form-control" value="${ev.expiresAt ? ev.expiresAt.slice(0,10) : ''}" onchange="updateEventDate(${index}, 'expiresAt', this.value)">
-                    </div>
-                </div>
-                <button class="btn-cancel" style="width:100%; margin-top:20px; background:#fee2e2; color:#991b1b;" onclick="deleteEvent(${index})"><i class="fas fa-trash"></i> Delete Event</button>
-            `;
-        }
-
-        function updateEventField(index, field, value) {
-            events[index][field] = value;
-            triggerUpdates();
-        }
-
-        function updateEventItems(index, value) {
-            events[index].items = value.split('\n').filter(Boolean);
-            triggerUpdates();
-        }
-
-        function updateEventColor(index, color, el) {
-            events[index].color = color;
-            document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('active'));
-            el.classList.add('active');
-            triggerUpdates();
-        }
-
-        function setEventRange(index, isRange) {
-            if (isRange) {
-                events[index].startDay = events[index].day;
-                events[index].startMonth = events[index].month;
-                events[index].endDay = events[index].day;
-                events[index].endMonth = events[index].month;
-                delete events[index].day;
-                delete events[index].month;
-            } else {
-                events[index].day = events[index].startDay || '01';
-                events[index].month = events[index].startMonth || 'Jan';
-                delete events[index].startDay;
-                delete events[index].startMonth;
-                delete events[index].endDay;
-                delete events[index].endMonth;
-            }
-            forceRender();
-            editEvent(index); 
-        }
-
-        function setEventClassTime(index, isClassTime) {
-            if (isClassTime) {
-                events[index].course = 'MGT 1101';
-                delete events[index].expiresAt;
-            } else {
-                delete events[index].course;
-                events[index].expiresAt = events[index].startDate ? events[index].startDate.replace('T00:00', 'T23:59') : '';
-            }
-            forceRender();
-            editEvent(index);
-        }
-
-        function updateEventDate(index, field, dateStr) {
-            if (!dateStr) return;
-            events[index][field] = `${dateStr}T00:00:00+06:00`;
-            triggerUpdates();
-        }
-
-        function deleteEvent(index) {
-            if(confirm('Delete this event?')) {
-                events.splice(index, 1);
-                forceRender();
-                openEventEditor();
-            }
-        }
-
-        // --- Editor Logic: Faculty ---
-        function addNewFaculty() {
-            faculty.push({ name: 'New Teacher', phone: '', subject: '', course: '', room: '' });
-            forceRender();
-            editFaculty(faculty.length - 1);
-        }
-
-        function editFaculty(index) {
-            editorMode = 'faculty';
-            document.getElementById('editorTitle').innerText = 'Edit Faculty';
-            document.getElementById('editorPane').classList.add('active');
-            document.getElementById('jsonBox').style.display = 'block';
-            
-            const fac = faculty[index];
-            const formArea = document.getElementById('editorFormArea');
-            
-            formArea.innerHTML = `
-                <div class="perm-menu">
-                    <button class="perm-btn" onclick="document.getElementById('permDropdown').classList.toggle('active')">No Permission?</button>
-                    <div class="perm-dropdown" id="permDropdown">
-                        <label class="perm-item">
-                            <input type="checkbox" ${fac.hidePhone ? 'checked' : ''} onchange="updateFacultyField(${index}, 'hidePhone', this.checked)">
-                            Hide Number
-                        </label>
-                        <label class="perm-item">
-                            <input type="checkbox" ${fac.hideWhatsapp ? 'checked' : ''} onchange="updateFacultyField(${index}, 'hideWhatsapp', this.checked)">
-                            Hide WhatsApp
-                        </label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Name</label>
-                    <input type="text" class="form-control" value="${fac.name || ''}" oninput="updateFacultyField(${index}, 'name', this.value)">
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label">Number</label>
-                    <input type="text" class="form-control" value="${fac.phone || ''}" oninput="updateFacultyField(${index}, 'phone', this.value)">
-                </div>
-
-                <div class="row">
-                    <div class="col">
-                        <label class="form-label">Subject Code</label>
-                        <input type="text" class="form-control" value="${fac.course || ''}" oninput="updateFacultyField(${index}, 'course', this.value)">
-                    </div>
-                    <div class="col">
-                        <label class="form-label">Subject Name</label>
-                        <input type="text" class="form-control" value="${fac.subject || ''}" oninput="updateFacultyField(${index}, 'subject', this.value)">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Whatsapp Link</label>
-                    <input type="text" class="form-control" value="${fac.whatsapp || ''}" oninput="updateFacultyField(${index}, 'whatsapp', this.value)">
-                </div>
-
-                <div class="row">
-                    <div class="col">
-                        <label class="form-label">Room No.</label>
-                        <input type="text" class="form-control" value="${fac.room || ''}" oninput="updateFacultyField(${index}, 'room', this.value)">
-                    </div>
-                    <div class="col">
-                        <label class="form-label">Department</label>
-                        <input type="text" class="form-control" value="${fac.department || ''}" oninput="updateFacultyField(${index}, 'department', this.value)">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Counseling hour time</label>
-                    <textarea class="form-control" placeholder="Anything written will show, no format needed" oninput="updateFacultyField(${index}, 'counseling', this.value)">${fac.counseling || ''}</textarea>
-                </div>
-                <button class="btn-cancel" style="width:100%; margin-top:20px; background:#fee2e2; color:#991b1b;" onclick="deleteFaculty(${index})"><i class="fas fa-trash"></i> Delete Faculty</button>
-            `;
-        }
-
-        function updateFacultyField(index, field, value) {
-            faculty[index][field] = value;
-            triggerUpdates();
-        }
-
-        function deleteFaculty(index) {
-            if(confirm('Delete this faculty?')) {
-                faculty.splice(index, 1);
-                forceRender();
-                openFacultyEditor();
-            }
-        }
-
-        function openFacultyEditor() {
-            editorMode = 'faculty';
-            document.getElementById('editorTitle').innerText = 'Edit Faculty List';
-            document.getElementById('editorPane').classList.add('active');
-            document.getElementById('jsonBox').style.display = 'block';
-            document.getElementById('jsonPreview').innerText = JSON.stringify(faculty, null, 2);
-            document.getElementById('editorFormArea').innerHTML = `<p style="color:var(--text-muted); text-align:center; padding: 40px 0;">Select a faculty member to edit, or add a new one.</p>`;
-        }
-
-        // --- Editor Logic: Routine ---
-        function openRoutineEditor() {
-            editorMode = 'routine';
-            document.getElementById('editorTitle').innerText = 'Edit Class Routine';
-            document.getElementById('editorPane').classList.add('active');
-            document.getElementById('jsonBox').style.display = 'block';
-            renderRoutineForm();
-        }
-
-        function renderRoutineForm() {
-            const formArea = document.getElementById('editorFormArea');
-            
-            let html = `
-                <div class="routine-wizard">
-                    <div class="routine-section">
-                        <label class="form-label">1. Select Day</label>
-                        <div class="day-grid">
-                            ${DAYS_SHORT.map((d, i) => `<button class="day-btn ${selectedDay === i ? 'active' : ''}" onclick="selectDay(${i})">${d}</button>`).join('')}
-                        </div>
-                    </div>
-                    
-                    <div class="routine-section">
-                        <label class="form-label">2. Select Time Slot</label>
-                        <div class="time-grid">
-                            ${TIME_SLOTS.map((t, i) => `<button class="time-btn ${selectedTimeIdx === i ? 'active' : ''}" onclick="selectTime(${i})">${t.label}</button>`).join('')}
-                        </div>
-                    </div>
-            `;
-
-            if (selectedTimeIdx !== null) {
-                html += `
-                    <div class="routine-section">
-                        <label class="form-label">3. Subject & Details</label>
-                        <select class="form-control" id="r-subject" onchange="onSubjectSelect(this.value)">
-                            <option value="">Select Subject...</option>
-                            ${faculty.map(f => `<option value="${f.course}">${f.course} - ${f.subject}</option>`).join('')}
-                        </select>
-                        
-                        <div class="row" style="margin-top:10px;">
-                            <div class="col">
-                                <input type="text" class="form-control" id="r-fac" placeholder="Faculty (Auto)" readonly>
-                            </div>
-                            <div class="col">
-                                <input type="text" class="form-control" id="r-room" placeholder="Room No.">
-                            </div>
-                        </div>
-                        
-                        <button class="btn-save" style="width:100%; margin-top:15px; padding:10px;" onclick="addClassToRoutine()">Add to Routine</button>
-                    </div>
-                `;
-            }
-            
-            html += `
-                    <div class="routine-list" style="margin-top:20px; border-top:1px solid var(--border); padding-top:15px;">
-                        <label class="form-label">Current Routine for ${DAYS_SHORT[selectedDay]}</label>
-                        ${routine.classes.filter(c => c.day === selectedDay).map((c, idx) => `
-                            <div class="p-event-item" style="margin-bottom:5px;">
-                                <div class="p-event-info">
-                                    <div class="p-event-title">${c.start} - ${c.end} • ${c.course}</div>
-                                    <div class="p-event-tags">Room ${c.room} • ${c.fac}</div>
-                                </div>
-                                <button class="p-btn p-btn-del" onclick="deleteRoutineClass(${routine.classes.indexOf(c)})"><i class="fas fa-trash"></i></button>
-                            </div>
-                        `).join('') || '<p style="font-size:0.75rem;color:var(--text-muted)">No classes for this day.</p>'}
-                    </div>
-                </div>
-            `;
-            
-            formArea.innerHTML = html;
-            document.getElementById('jsonPreview').innerText = JSON.stringify(routine, null, 2);
-        }
-
-        function selectDay(idx) {
-            selectedDay = idx;
-            selectedTimeIdx = null;
-            renderRoutineForm();
-        }
-
-        function selectTime(idx) {
-            selectedTimeIdx = idx;
-            renderRoutineForm();
-        }
-
-        function onSubjectSelect(courseCode) {
-            const fac = faculty.find(f => f.course === courseCode);
-            if (fac) {
-                const match = fac.name.match(/\(([^)]+)\)/);
-                const initials = match ? match[1] : fac.name;
-                document.getElementById('r-fac').value = initials;
-            } else {
-                document.getElementById('r-fac').value = '';
-            }
-        }
-
-        function addClassToRoutine() {
-            const course = document.getElementById('r-subject').value;
-            const room = document.getElementById('r-room').value;
-            const fac = document.getElementById('r-fac').value;
-            
-            if (!course || !room) { alert('Please select a subject and enter a room.'); return; }
-            
-            const slot = TIME_SLOTS[selectedTimeIdx];
-            routine.classes.push({
-                day: selectedDay,
-                start: slot.start,
-                end: slot.end,
-                course: course,
-                room: room,
-                fac: fac
-            });
-            
-            selectedTimeIdx = null;
-            forceRender();
-            renderRoutineForm();
-        }
-
-        function deleteRoutineClass(globalIdx) {
-            if (confirm('Remove this class from routine?')) {
-                routine.classes.splice(globalIdx, 1);
-                forceRender();
-                renderRoutineForm();
-            }
-        }
-
-        // --- Save / Cancel / JSON ---
-        function markChanged() {
-            hasChanges = true;
-            document.getElementById('saveBar').classList.add('active');
-        }
-
-        function cancelChanges() {
-            events = JSON.parse(JSON.stringify(originalEvents));
-            faculty = JSON.parse(JSON.stringify(originalFaculty));
-            routine = JSON.parse(JSON.stringify(originalRoutine));
-            hasChanges = false;
-            document.getElementById('saveBar').classList.remove('active');
-            renderPreview();
-            closeEditor();
-            showToast('Changes discarded');
-        }
-
-        function saveChanges() {
-            originalEvents = JSON.parse(JSON.stringify(events));
-            originalFaculty = JSON.parse(JSON.stringify(faculty));
-            originalRoutine = JSON.parse(JSON.stringify(routine));
-            hasChanges = false;
-            document.getElementById('saveBar').classList.remove('active');
-            showToast('Saved locally! (Remember to copy JSON)');
-        }
-
-        function closeEditor() {
-            document.getElementById('editorPane').classList.remove('active');
-            document.getElementById('editorFormArea').innerHTML = `<p style="color:var(--text-muted); text-align:center; padding: 40px 0;">Click the Edit button on the left preview to start editing.</p>`;
-            document.getElementById('jsonBox').style.display = 'none';
-        }
-
-        function copyJSON() {
-            const text = document.getElementById('jsonPreview').innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('JSON Copied to Clipboard!');
-            });
-        }
-
-        function downloadJSON() {
-            const text = document.getElementById('jsonPreview').innerText;
-            const filename = editorMode === 'event' ? 'pinned-events.json' :
-                             editorMode === 'faculty' ? 'faculty.json' : 'routine.json';
-            const blob = new Blob([text], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.innerText = msg;
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2500);
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.perm-menu')) {
-                document.getElementById('permDropdown')?.classList.remove('active');
-            }
-        });
-    </script>
+/* ---------- init ---------- */
+(async function () {
+    try {
+        const r = await fetch(LIVE_URL, { cache: 'no-cache' });
+        if (!r.ok) throw 0;
+        live = await r.json(); liveOk = Array.isArray(live);
+        if (!liveOk) live = [];
+    } catch (e) { live = []; }
+    const saved = load();
+    const src = saved || live;
+    list = src.map(e => Object.assign({ _id: ++seq }, e));
+    sortList(); render();
+    setState(saved ? 'Saved in this browser' : (liveOk ? 'Live events loaded' : 'Offline'), !!saved);
+    if (!liveOk) toast('Could not load live events');
+})();
+})();
+</script>
 </body>
 </html>
