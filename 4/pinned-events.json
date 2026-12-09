@@ -32,21 +32,78 @@
     "note": "Enjoy the holiday."
   },
   {
-    "title": "Final Examination",
-    "startDay": "17",
-    "startMonth": "Dec",
-    "endDay": "24",
-    "endMonth": "Dec",
-    "startDate": "2026-12-17T00:00:00+06:00",
-    "expiresAt": "2026-12-24T23:59:59+06:00",
+    "title": "MGT 1101 Final Exam",
+    "day": "18",
+    "month": "Dec",
+    "startDate": "2026-12-18T08:45:00+06:00",
+    "expiresAt": "2026-12-18T10:45:00+06:00",
+    "course": "MGT 1101",
     "tags": [
-      "Exams",
-      "17–24 Dec"
+      "Exam",
+      "08:45 AM",
+      "Friday"
     ],
     "color": "#991b1b",
     "items": [
-      "Final examination for all courses"
+      "Time: 08:45 AM – 10:45 AM",
+      "Room: 4705 & 4703",
+      "Syllabus:",
+      "- Planning",
+      "- Decision Making",
+      "- Leading and Leadership",
+      "- Organizing",
+      "- Motivation",
+      "- Staffing"
     ],
-    "note": "Good luck!"
+    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
+  },
+  {
+    "title": "QUA 1101 Final Exam",
+    "day": "21",
+    "month": "Dec",
+    "startDate": "2026-12-21T15:00:00+06:00",
+    "expiresAt": "2026-12-21T17:00:00+06:00",
+    "course": "QUA 1101",
+    "tags": [
+      "Exam",
+      "03:00 PM",
+      "Monday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "Time: 03:00 PM – 05:00 PM",
+      "Room: 4701",
+      "Syllabus:",
+      "- Coordinate Geometry",
+      "- Arithmetic Series",
+      "- Geometric Series",
+      "- Permutations",
+      "- Combinations"
+    ],
+    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
+  },
+  {
+    "title": "ECO 1101 Final Exam",
+    "day": "23",
+    "month": "Dec",
+    "startDate": "2026-12-23T09:30:00+06:00",
+    "expiresAt": "2026-12-23T11:30:00+06:00",
+    "course": "ECO 1101",
+    "tags": [
+      "Exam",
+      "09:30 AM",
+      "Wednesday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "Time: 09:30 AM – 11:30 AM",
+      "Room: 4505 & 4504",
+      "Syllabus:",
+      "- Chapter 4",
+      "- Chapter 5",
+      "- Chapter 6",
+      "- Chapter 7"
+    ],
+    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
   }
 ]
