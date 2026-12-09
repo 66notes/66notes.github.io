@@ -606,8 +606,13 @@
             const mm = String(MONTHS_SHORT[activeMonth] || 1).padStart(2, '0');
             const dd = String(activeDay).padStart(2, '0');
             let sh = '09', sm = '00', eh = '10', em = '00';
-            const tm = (ev.title + ' ' + (ev.note || '') + ' ' + (ev.items ? ev.items.join(' ') : '')).match(/(\d+):(\d+)/);
-            if (tm) { sh = tm[1].padStart(2, '0'); sm = tm[2]; eh = (parseInt(sh) + 1).toString().padStart(2, '0'); em = sm; }
+            const tm = (ev.title + ' ' + (ev.note || '') + ' ' + (ev.items ? ev.items.join(' ') : '')).match(/(\d+):(\d+)\s*(AM|PM)?(?:\s*[–-]\s*(\d+):(\d+)\s*(AM|PM)?)?/i);
+            if (tm) {
+                const h24 = (h, ap) => { h = parseInt(h); if (ap) { ap = ap.toUpperCase(); if (ap === 'PM' && h < 12) h += 12; if (ap === 'AM' && h === 12) h = 0; } return h; };
+                sh = pad(h24(tm[1], tm[3])); sm = tm[2];
+                if (tm[4]) { eh = pad(h24(tm[4], tm[6] || tm[3])); em = tm[5]; }
+                else { eh = pad((parseInt(sh) + 1) % 24); em = sm; }
+            }
             const year = (ev.startDate || '2026-01-01').slice(0, 4);
             const dtStart = year + mm + dd + 'T' + sh + sm + '00';
             const dtEnd = year + mm + dd + 'T' + eh + em + '00';
@@ -718,36 +723,51 @@
             return dd.getUTCDate() + ' ' + months[dd.getUTCMonth()];
         }
 
-        function examDateTs(exam) {
-            const m = MONTHS_SHORT[exam.month];
-            if (!m) return null;
-            const y = dhakaDate(0).getUTCFullYear();
-            return Date.parse(y + '-' + pad(m) + '-' + pad(exam.day) + 'T00:00:00+06:00');
-        }
-
-        function noClassesSlides() {
+        function examList() {
             const now = Date.now();
-            const exams = (DATA.routine.examSchedule || [])
-                .map(e => ({ e: e, ts: examDateTs(e) }))
-                .filter(x => x.ts && x.ts >= now)
-                .sort((a, b) => a.ts - b.ts);
-            if (exams.length) {
-                const next = exams[0].e;
+            return (DATA.routine.examSchedule || [])
+                .filter(e => e.start && e.end)
+                .map(e => ({ e: e, s: Date.parse(e.start), n: Date.parse(e.end) }))
+                .filter(x => x.n >= now)
+                .sort((a, b) => a.s - b.s);
+        }
+        function examWhen(x) {
+            const now = Date.now();
+            if (now >= x.s && now <= x.n) return 'is running now';
+            const days = Math.round((Date.parse(x.e.start.slice(0, 10) + 'T00:00:00+06:00') - Date.parse(getDhakaDateStr(0) + 'T00:00:00+06:00')) / 86400000);
+            if (days <= 0) return 'is today';
+            if (days === 1) return 'is tomorrow';
+            return 'is in ' + days + ' days';
+        }
+        function noClassesSlides() {
+            const list = examList();
+            if (list.length) {
+                const x = list[0], e = x.e, run = Date.now() >= x.s;
+                const when = examWhen(x);
+                const d = e.course + ' · ' + e.day + ' ' + e.month + ' · ' + e.time + ' · ' + e.room;
                 return {
                     slides: [
-                        '<i class="fas fa-file-alt" style="margin-right:7px"></i><strong>' + next.course + '</strong> · ' + next.day + ' ' + next.month,
-                        'Check the Routine tab for full details'
+                        '<i class="fas fa-file-alt" style="margin-right:7px"></i><strong>' + e.course + '</strong> exam ' + when,
+                        e.day + ' ' + e.month + ' · ' + e.time + ' · Room ' + e.room,
+                        'Check Pinned Events for the syllabus'
                     ],
-                    label: 'EXAMS', running: false, detail: next.course + ' · ' + next.day + ' ' + next.month
+                    label: run ? 'EXAM' : 'NEXT EXAM', running: run, detail: d
                 };
             }
             return {
                 slides: [
-                    '<i class="fas fa-circle-info" style="margin-right:7px"></i>No classes anymore',
-                    'Keep an eye on the <strong>BUBT site</strong> for the exam routine'
+                    '<i class="fas fa-circle-info" style="margin-right:7px"></i>No classes or exams left',
+                    'Keep an eye on the <strong>BUBT site</strong> for updates'
                 ],
-                label: 'EXAMS', running: false, detail: 'Check BUBT site for exam routine'
+                label: 'DONE', running: false, detail: 'No exams scheduled'
             };
+        }
+
+        function examHint() {
+            const list = examList();
+            if (!list.length) return [];
+            const x = list[0];
+            return ['<i class="fas fa-file-alt" style="margin-right:7px"></i>Exams: <strong>' + x.e.course + '</strong> ' + examWhen(x) + ' (' + x.e.day + ' ' + x.e.month + ')'];
         }
 
         function findStatus(t) {
@@ -806,7 +826,7 @@
             const detail = '<span class="nc-day">' + when + '</span> · <span class="nc-course">' + c.course + '</span> · <span class="nc-time">' + time + '</span> · <span class="nc-room">' + c.room + '</span>';
             if (st.kind === 'run') {
                 return {
-                    slides: ['<i class="fas fa-play" style="margin-right:7px"></i><strong>' + c.course + '</strong> is running', 'Ends at ' + to12(c.eh, c.em)],
+                    slides: ['<i class="fas fa-play" style="margin-right:7px"></i><strong>' + c.course + '</strong> is running', 'Ends at ' + to12(c.eh, c.em)].concat(examHint()),
                     label: 'RUNNING', running: true, detail: detail
                 };
             }
@@ -814,7 +834,7 @@
                 slides: [
                     '<i class="fas fa-calendar-day" style="margin-right:7px"></i>Next: ' + when,
                     '<strong>' + c.course + '</strong> at ' + to12(c.sh, c.sm) + ' · Room ' + c.room
-                ],
+                ].concat(examHint()),
                 label: st.kind === 'today' ? 'TODAY' : 'NEXT', running: false, detail: detail
             };
         }
