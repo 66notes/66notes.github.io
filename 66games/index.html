@@ -1,190 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>66Games · Play</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    
-    <style>
-        :root {
-            --bg: #f4f7fc; --surface: #ffffff; --border: #eef2f6; --border-strong: #e0e5ec;
-            --text: #1e2a3e; --text-secondary: #6b7280; --text-muted: #9ca3af;
-            --navy: #0d2b4e; --accent: #123cf3; --accent-light: #eef2ff;
-            --orange: #ea580c; --orange-light: #fff7ed;
-            --radius: 14px; --radius-lg: 18px; --radius-xl: 20px;
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
-            --shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { font-size: 16px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
-        body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; line-height: 1.5; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>66Games · Play</title>
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--border:#e3e8f0;--border-strong:#d3dbe7;--text:#1e2a3e;--text-secondary:#64748b;--text-muted:#8a96a8;--navy:#0d2b4e;--accent:#123cf3;--accent-light:#eef2ff}
+:root[data-theme="dark"]{--bg:#0b0e14;--surface:#151a22;--border:#222a35;--border-strong:#313b4c;--text:#f0f4f8;--text-secondary:#8b98a5;--text-muted:#6b7a8c;--navy:#e2e8f0;--accent:#3b6cff;--accent-light:#1e2638}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.35}
+.ic{flex-shrink:0}
+.phone{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--surface)}
+.top{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 14px;border-bottom:1px solid var(--border)}
+.top h1{font-size:1.15rem;font-weight:800;color:var(--navy)}
+.top h1 span,.logo b,.app-name b{color:var(--accent)}
+.top div{display:flex;gap:8px}
+.round{width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong);background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.home{flex:1;display:flex;flex-direction:column}
+.club{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.club-name{display:flex;align-items:center;gap:7px}
+.logo{font-size:1.65rem;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+.pro{font-size:.65rem;font-weight:900;letter-spacing:.08em;padding:3px 8px;border-radius:7px;background:#f59e0b;color:#1f1300}
+.club p{font-size:.85rem;font-weight:600;color:var(--text-secondary);text-align:right}
+.club p strong{display:block;font-size:1rem;color:var(--navy);letter-spacing:.04em}
+.profile{display:flex;align-items:center;gap:12px;margin:12px 14px 0;padding:11px 12px;border-radius:18px;background:var(--bg);border:1px solid var(--border)}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.profile strong{flex:1;min-width:0;font-size:1.35rem;font-weight:800;color:var(--navy);word-break:break-word}
+.logout-btn{height:36px;padding:0 13px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-secondary);font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;flex-shrink:0}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px;padding:22px 14px 18px;align-items:start}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.app a{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;text-decoration:none;color:var(--navy)}
+.tile{display:block;width:100%;border-radius:24%;overflow:hidden;box-shadow:0 5px 0 rgba(13,43,78,.18)}
+.tile svg{display:block;width:100%;height:auto}
+.app.small .tile{width:86%}
+.app a:active .tile{transform:translateY(4px);box-shadow:0 1px 0 rgba(13,43,78,.18)}
+.app-name{margin-top:11px;font-size:.9rem;font-weight:800;text-align:center}
+.hot{position:absolute;top:-9px;right:-4px;z-index:1;font-size:.62rem;font-weight:900;letter-spacing:.08em;padding:3px 8px;border-radius:8px;background:#ef4444;color:#fff;border:2px solid var(--surface)}
+.chip{font-size:.66rem;font-weight:800;padding:5px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--border-strong);color:var(--text-secondary);white-space:nowrap}
+.chip-btn{background:var(--accent-light);color:var(--accent);cursor:pointer;min-height:30px}
+.extras{margin-top:auto;border-top:1px solid var(--border);background:var(--bg);padding:16px 14px calc(14px + env(safe-area-inset-bottom));position:relative}
+.extras-tag{position:absolute;right:14px;top:-10px;font-size:.62rem;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:7px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text-secondary)}
+.dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dock button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.72rem;font-weight:800;color:var(--navy);cursor:pointer}
+.dock button span{width:100%;height:60px;border-radius:17px;background:var(--surface);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center}
+.dock svg{height:44px;max-width:80%}
+.dock button:active span{background:var(--accent-light)}
+.lb{list-style:none;text-align:left;max-height:55vh;overflow-y:auto}
+.lb li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;font-size:.85rem;font-weight:700}
+.lb li:nth-child(odd){background:var(--bg)}
+.lb li.me{background:var(--accent-light);color:var(--accent)}
+.lb .n{width:22px;color:var(--text-secondary)}
+.lb .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .t{color:var(--text-secondary);font-weight:600;font-size:.75rem}
+a.btn{text-decoration:none}
 
-        /* ══════════ TOP APP BAR ══════════ */
-        .top-app-bar {
-            position: sticky; top: 0; z-index: 10;
-            display: flex; align-items: center; justify-content: space-between;
-            height: 56px; padding: 0 14px;
-            background: var(--surface); border-bottom: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
-        }
-        .top-app-bar__title { font-size: 1.15rem; font-weight: 700; color: var(--navy); letter-spacing: -0.3px; flex-shrink: 0; }
-        .top-app-bar__title span { color: var(--accent); }
-        .app-bar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-        .nav-icon-btn, .theme-toggle-btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 34px; height: 34px; border-radius: 50%;
-            background: var(--accent-light); border: 1px solid #dbeafe;
-            color: var(--accent); font-size: 0.8rem; text-decoration: none;
-            cursor: pointer; flex-shrink: 0;
-            transition: background var(--transition), transform 0.15s, color var(--transition);
-        }
-        .nav-icon-btn:active, .theme-toggle-btn:active { transform: scale(0.92); }
-        .nav-icon-btn i, .theme-toggle-btn i { pointer-events: none; }
-
-        /* ══════════ CONTENT ══════════ */
-        .content { max-width: 780px; margin: 0 auto; padding: 14px 14px 40px; }
-
-        /* ══════════ HERO BRAND ══════════ */
-        .brand-hero {
-            text-align: center;
-            padding: 1.2rem 0.5rem 1rem;
-            background: linear-gradient(180deg, var(--orange-light) 0%, transparent 100%);
-            border-radius: var(--radius-xl);
-            margin-bottom: 0.5rem;
-        }
-        .brand-logo {
-            display: inline-flex; align-items: center; gap: 0.6rem;
-            font-size: 2rem; font-weight: 800;
-            color: var(--navy); letter-spacing: -0.5px;
-            line-height: 1;
-        }
-        .brand-logo .brand-icon {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 46px; height: 46px; border-radius: 14px;
-            background: linear-gradient(135deg, #f97316, #ea580c);
-            color: #fff; font-size: 1.35rem;
-            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
-        }
-        .brand-accent {
-            background: linear-gradient(135deg, #f97316, #f59e0b);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        /* ══════════ WELCOME BAR (Dopamine Hit) ══════════ */
-        .welcome-bar {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 0.6rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 1rem 1.2rem;
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 1.1rem;
-            position: relative;
-            overflow: hidden;
-        }
-        .welcome-bar[hidden] { display: none; }
-        .welcome-bar::before {
-            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
-            background: var(--accent);
-        }
-        .welcome-text { display: flex; flex-direction: column; min-width: 0; }
-        .welcome-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
-        .welcome-name { 
-            font-size: 1.8rem; font-weight: 800; 
-            color: var(--navy); line-height: 1.1; word-break: break-word;
-            letter-spacing: -0.5px;
-        }
-        
-        .logout-btn {
-            flex-shrink: 0;
-            height: 32px;
-            padding: 0 12px;
-            border-radius: 20px;
-            background: #fef2f2; border: 1px solid #fecaca;
-            color: #dc2626; cursor: pointer; font-size: 0.72rem; font-weight: 600;
-            font-family: 'Poppins', sans-serif;
-            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-            transition: transform 0.15s, background var(--transition);
-        }
-        .logout-btn:active { transform: scale(0.92); background: #fee2e2; }
-
-        /* ══════════ SECTION LABEL ══════════ */
-        .section-label {
-            display: flex; align-items: center; justify-content: space-between;
-            font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.06em; color: var(--text-secondary);
-            margin: 1.4rem 0 0.7rem;
-        }
-        .section-label > span:first-child { display: inline-flex; align-items: center; gap: 0.35rem; }
-        .section-label i { color: var(--accent); font-size: 0.75rem; }
-
-        /* ══════════ MINI GAMES ROW ══════════ */
-        .mini-games-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem;
-        }
-        .mini-card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-            padding: 1rem 0.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 0.5rem; cursor: pointer; text-align: center; transition: 0.15s;
-        }
-        .mini-card:active { transform: scale(0.96); background: var(--bg); }
-        .mini-icon { font-size: 1.8rem; }
-        .mini-title { font-size: 0.75rem; font-weight: 700; color: var(--navy); }
-
-        /* ══════════ GAMES GRID ══════════ */
-        .game-card {
-            position: relative;
-            display: flex; flex-direction: column; gap: 0.3rem;
-            padding: 1.05rem 0.85rem 1rem;
-            border-radius: var(--radius-lg);
-            background: var(--surface);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            text-decoration: none;
-            color: var(--text);
-            transition: transform 0.15s ease, border-color var(--transition);
-        }
-        .game-card:active { transform: scale(0.97); }
-
-        .game-icon {
-            width: 52px; height: 52px; border-radius: 14px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.4rem; color: var(--card-color, var(--accent));
-            background: var(--card-bg, var(--accent-light));
-            flex-shrink: 0; margin-bottom: 0.35rem;
-        }
-        .game-title { font-weight: 700; font-size: 0.88rem; color: var(--navy); line-height: 1.2; }
-        .game-desc { font-size: 0.65rem; color: var(--text-secondary); line-height: 1.3; }
-
-        .game-badge {
-            position: absolute; top: 0.55rem; right: 0.55rem;
-            font-size: 0.5rem; font-weight: 700; padding: 3px 8px; border-radius: 20px;
-            letter-spacing: 0.06em; text-transform: uppercase; background: #dbeafe; color: #1e40af;
-        }
-
-        .games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
-
-        .card-ludo   { --card-color: #123cf3; --card-bg: #eef2ff; }
-        .card-uno    { --card-color: #ef4444; --card-bg: #fee2e2; }
-        .card-chess  { --card-color: #8b5cf6; --card-bg: #f3e8ff; }
-        .card-snake  { --card-color: #16a34a; --card-bg: #dcfce7; }
-        .card-carrom { --card-color: #ea580c; --card-bg: #ffedd5; }
-
-        /* ══════════ MODALS (No Blur) ══════════ */
+/* ══════════ MODALS (No Blur) ══════════ */
         [hidden] { display: none !important; }
-        button { font-family: 'Poppins', sans-serif; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+        button { font-family: inherit; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
         .modal-overlay { position: fixed; inset: 0; background: rgba(13, 43, 78, 0.85); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 0.8rem; }
         .modal-overlay.active { display: flex; }
         .modal-box { background: var(--surface); border-radius: 24px; padding: 1.2rem; width: 100%; max-width: 380px; max-height: 96vh; overflow-y: auto; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25); animation: popIn 0.2s ease-out; }
@@ -227,7 +101,7 @@
         /* ══════════ SPIN THE BOTTLE ══════════ */
         .spin-stage { width: min(280px, 100%); aspect-ratio: 1; margin: 0 auto; position: relative; }
         .spin-table { position: absolute; inset: 24px; border-radius: 50%; background: radial-gradient(circle, #c98a4b 0 62%, #a86a32 63% 100%); border: 6px solid #7c4a21; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-        #spin-bottle { width: 24%; height: 80%; transition: transform 3.5s cubic-bezier(0.15, 0.7, 0.1, 1); filter: drop-shadow(0 4px 3px rgba(0,0,0,0.3)); }
+        #spin-bottle { width: 24%; height: 80%; transition: transform 3.5s cubic-bezier(0.15, 0.7, 0.1, 1); }
         .seat { position: absolute; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; background: var(--surface); border: 3px solid var(--border-strong); color: var(--navy); z-index: 2; transition: transform 0.25s; }
         .seat.s0 { top: 0; left: calc(50% - 22px); }
         .seat.s1 { right: 0; top: calc(50% - 22px); }
@@ -277,132 +151,54 @@
         .intake-option__name { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
         .intake-back { background: none; border: none; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; margin-top: 0.8rem; }
 
-        /* ══════════ DARK MODE ══════════ */
-        :root[data-theme="dark"] {
-            --bg: #0b0e14; --surface: #151a22; --border: #222a35; --border-strong: #313b4c;
-            --text: #f0f4f8; --text-secondary: #8b98a5; --text-muted: #5c6a7a;
-            --navy: #e2e8f0; --accent: #3b6cff; --accent-light: #1e2638;
-            --orange-light: #2a1a0a;
-        }
-        :root[data-theme="dark"] .card-uno { --card-color: #fca5a5; --card-bg: #3f0f0f; }
-        :root[data-theme="dark"] .login-error { background: #3f0f0f; color: #fca5a5; }
-    </style>
+        .login-brand span b{color:var(--accent)}
+.spin{width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .6s linear infinite;display:inline-block}
+@keyframes rot{to{transform:rotate(360deg)}}
+.key.del,.intake-option__circle,.intake-back{display:flex;align-items:center;justify-content:center;gap:5px}
+.intake-back{margin-left:auto;margin-right:auto}
+:root[data-theme="dark"] .login-error{background:#3f0f0f;color:#fca5a5}
+</style>
 </head>
 <body>
+<div class="phone">
+<header class="top"><h1>66<span>Notes</span></h1><div>
+<a class="round" href="https://66notes.github.io/" target="_blank" rel="noopener" aria-label="Visit 66Notes"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></a>
+<button class="round" id="themeToggle" type="button" aria-label="Switch theme"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<main class="home">
+<div class="club"><div class="club-name"><span class="logo">66<b>Games</b></span><span class="pro">PRO</span></div><p><strong>WELCOME</strong>to the club!</p></div>
+<div class="profile" id="welcomeBar" hidden><span class="avatar"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><strong id="welcomeName"></strong><button class="logout-btn" id="logoutBtn" type="button"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button></div>
+<div class="apps">
+<div class="app "><a href="uniescape.html"><span class="hot">HOT</span><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#7dd3fc"/><g fill="#fff"><circle cx="18" cy="82" r="13"/><circle cx="36" cy="86" r="16"/><circle cx="58" cy="90" r="13"/><rect y="86" width="100" height="14"/></g><g fill="#22c55e" stroke="#14532d" stroke-width="2.5"><path d="M76-3h18v27H76z"/><path d="M72 22h26v9H72z"/><path d="M76 76h18v27H76z"/><path d="M72 69h26v9H72z"/></g><path d="M5 43h11M3 53h13M7 63h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g transform="translate(45 53) rotate(-8) scale(1.35)"><g stroke="#0f172a" stroke-linejoin="round"><path d="M-15-3L-26-8L-22 0L-26 6L-14 4Z" fill="#2563eb" stroke-width="2.4"/><ellipse rx="19" ry="14.5" fill="#2563eb" stroke-width="2.8"/><ellipse cx="1" cy="4.5" rx="11" ry="6.5" fill="#bfdbfe" stroke="none"/><ellipse cx="-5" cy="2" rx="10" ry="6" transform="rotate(-18 -5 2)" fill="#2563eb" stroke-width="2.3"/><path d="M15-3.5L27.5 1L15 5.5Z" fill="#f97316" stroke="#7c2d12" stroke-width="2.2"/><circle cx="8" cy="-5" r="5.8" fill="#fff" stroke-width="2.2"/><circle cx="10" cy="-5" r="2.3" fill="#0f172a" stroke="none"/><circle cx="10.8" cy="-6" r=".9" fill="#fff" stroke="none"/><path d="M-12-15.5L1-21.5L14-15.5L1-10.5Z" fill="#0f172a" stroke="#020617" stroke-width="1.6"/><path d="M13-15.5L15.5-8.5" stroke="#f59e0b" stroke-width="2"/></g></g></svg></span><span class="app-name">Uni<b>Escape</b></span></a><button type="button" class="chip chip-btn" id="lbBtn">Leaderboard</button></div>
+<div class="app "><a href="uno.html"><span class="hot">HOT</span><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#dc2626"/><g transform="rotate(-24 50 92)"><rect x="31" y="18" width="38" height="58" rx="7" fill="#2563eb" stroke="#fff" stroke-width="3.5"/></g><g transform="rotate(24 50 92)"><rect x="31" y="18" width="38" height="58" rx="7" fill="#16a34a" stroke="#fff" stroke-width="3.5"/></g><g transform="rotate(0 50 92)"><rect x="31" y="18" width="38" height="58" rx="7" fill="#f59e0b" stroke="#fff" stroke-width="3.5"/><circle cx="50" cy="47" r="14" fill="#fff"/><text x="50" y="54" text-anchor="middle" font-size="19" font-weight="900" fill="#f59e0b" font-family="system-ui,Arial">+4</text></g></svg></span><span class="app-name">UNO</span></a></div>
+<div class="app small"><a href="carrom.html"><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#8a4f24"/><rect x="9" y="9" width="82" height="82" rx="6" fill="#f2cf93"/><g fill="#2b1608"><circle cx="18" cy="18" r="8"/><circle cx="82" cy="18" r="8"/><circle cx="18" cy="82" r="8"/><circle cx="82" cy="82" r="8"/></g><circle cx="50" cy="45" r="22" fill="none" stroke="#b45309" stroke-width="2"/><g stroke="#2b1608" stroke-width="2"><circle cx="50" cy="32" r="7" fill="#fff"/><circle cx="38" cy="51" r="7" fill="#fff"/><circle cx="62" cy="51" r="7" fill="#1f2937"/><circle cx="50" cy="45" r="7" fill="#e11d48"/></g><circle cx="50" cy="77" r="10" fill="#123cf3" stroke="#fff" stroke-width="3"/></svg></span><span class="app-name">Carrom</span></a></div>
+<div class="app "><a href="ludo.html"><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fff"/><path fill="#ef4444" d="M0 0h50v50H0z"/><path fill="#22c55e" d="M50 0h50v50H50z"/><path fill="#facc15" d="M50 50h50v50H50z"/><path fill="#2563eb" d="M0 50h50v50H0z"/><g fill="#fff"><circle cx="19" cy="19" r="10"/><circle cx="81" cy="19" r="10"/><circle cx="19" cy="81" r="10"/><circle cx="81" cy="81" r="10"/></g><g transform="rotate(-10 50 50)"><rect x="27" y="27" width="46" height="46" rx="11" fill="#fff" stroke="#0f172a" stroke-width="3.5"/><g fill="#0f172a"><circle cx="39" cy="39" r="5"/><circle cx="61" cy="39" r="5"/><circle cx="50" cy="50" r="5"/><circle cx="39" cy="61" r="5"/><circle cx="61" cy="61" r="5"/></g></g></svg></span><span class="app-name">Ludo</span></a><span class="chip">2 / 3 / 4 Player</span></div>
+<div class="app "><a href="chess.html"><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#dbeafe"/><g fill="#60a5fa"><path d="M25 0h25v25h-25z"/><path d="M75 0h25v25h-25z"/><path d="M0 25h25v25h-25z"/><path d="M50 25h25v25h-25z"/><path d="M25 50h25v25h-25z"/><path d="M75 50h25v25h-25z"/><path d="M0 75h25v25h-25z"/><path d="M50 75h25v25h-25z"/></g><g fill="#fff" stroke="#0b1f4d" stroke-width="3.5" stroke-linejoin="round"><path d="M33 76C33 60 52 56 52 45L38 51L28 43C34 33 40 22 54 19L58 9L65 20C77 27 79 48 70 76Z"/><rect x="25" y="75" width="53" height="13" rx="5"/></g><circle cx="53" cy="31" r="3.5" fill="#0b1f4d"/></svg></span><span class="app-name">Chess</span></a></div>
+<div class="app "><a href="snakeludo.html"><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#16a34a"/><g stroke="#fde68a" stroke-width="5" stroke-linecap="round"><path d="M12 86L38 14M34 92L60 20M19 72l22 8M25 55l22 8M31 38l22 8M37 22l22 8"/></g><path d="M84 92C54 90 52 70 74 62C92 54 88 36 68 34" fill="none" stroke="#7c2d12" stroke-width="15" stroke-linecap="round"/><path d="M84 92C54 90 52 70 74 62C92 54 88 36 68 34" fill="none" stroke="#fb923c" stroke-width="9" stroke-linecap="round"/><circle cx="66" cy="32" r="13" fill="#fb923c" stroke="#7c2d12" stroke-width="3"/><g fill="#fff"><circle cx="62" cy="28" r="4"/><circle cx="73" cy="30" r="4"/></g><g fill="#0f172a"><circle cx="61" cy="28" r="2"/><circle cx="72" cy="30" r="2"/></g><path d="M56 40l-8 8m0 0v-5m0 5h5" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><span class="app-name">Snake Ludo</span></a></div>
+</div>
+<div class="extras">
+<span class="extras-tag">EXTRAS</span>
+<div class="dock">
+<button type="button" onclick="openCoinFlip()"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#f59e0b" stroke="#92400e" stroke-width="3"/><circle cx="24" cy="24" r="11" fill="#fde68a"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#92400e" font-family="system-ui,Arial">H</text></svg></span>Coin Toss</button>
+<button type="button" onclick="openSpinBottle()"><span><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)"><rect x="20" y="3" width="8" height="7" rx="2" fill="#ef4444"/><path d="M21 9h6v8c0 4 6 5 6 11v13q0 4-4 4H19q-4 0-4-4V28c0-6 6-7 6-11z" fill="#16a34a"/><rect x="15" y="29" width="18" height="9" fill="#fef3c7"/></g></svg></span>Bottle Spin 4P</button>
+<button type="button" onclick="openTicTacToe()"><span><svg viewBox="0 0 80 48" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M10 13l22 22M32 13L10 35" stroke="#123cf3"/><circle cx="58" cy="24" r="12" stroke="#ef4444"/></svg></span>Tic Tac Toe</button>
+</div>
+</div>
+</main>
 
-    <header class="top-app-bar">
-        <h1 class="top-app-bar__title">66<span>Notes</span></h1>
-        <div class="app-bar-actions">
-            <a href="https://66notes.github.io/" target="_blank" rel="noopener" class="nav-icon-btn" aria-label="Visit 66Notes">
-                <i class="fas fa-book-open"></i>
-            </a>
-            <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Switch to dark mode">
-                <i class="fas fa-moon"></i>
-            </button>
-        </div>
-    </header>
+<div class="modal-overlay" id="modal-lb"><div class="modal-box">
+<div class="modal-header"><div class="modal-title">UniEscape Top 10</div><button class="close-btn" onclick="closeModal('modal-lb')" aria-label="Close"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<ol class="lb" id="lbList"></ol>
+<a class="btn btn-primary" href="uniescape.html">Play UniEscape</a>
+</div></div>
+</div>
 
-    <main class="content">
-
-        <div class="brand-hero">
-            <div class="brand-logo">
-                <span class="brand-icon"><i class="fas fa-gamepad"></i></span>
-                <span>66<span class="brand-accent">Games</span></span>
-            </div>
-        </div>
-
-        <!-- WELCOME BAR (Big Name) -->
-        <div class="welcome-bar" id="welcomeBar" hidden>
-            <div class="welcome-text">
-                <span class="welcome-label" id="welcomeLabel">Welcome back,</span>
-                <strong class="welcome-name" id="welcomeName">—</strong>
-            </div>
-            <button class="logout-btn" id="logoutBtn" type="button">
-                <i class="fas fa-right-from-bracket"></i> Log out
-            </button>
-        </div>
-
-        <!-- MINI GAMES -->
-        <div class="section-label">
-            <span><i class="fas fa-bolt"></i> Mini Games</span>
-        </div>
-
-        <div class="mini-games-grid">
-            <div class="mini-card" onclick="openCoinFlip()">
-                <div class="mini-icon">🪙</div>
-                <div class="mini-title">Coin Flip</div>
-            </div>
-            <div class="mini-card" onclick="openTicTacToe()">
-                <div class="mini-icon">❌</div>
-                <div class="mini-title">Tic-Tac-Toe</div>
-            </div>
-            <div class="mini-card" onclick="openSpinBottle()">
-                <div class="mini-icon">🍾</div>
-                <div class="mini-title">Spin Bottle</div>
-            </div>
-        </div>
-
-        <!-- GAMES -->
-        <div class="section-label">
-            <span><i class="fas fa-gamepad"></i> Games</span>
-        </div>
-
-        <div class="games-grid">
-            <a href="ludo.html" class="game-card card-ludo">
-                <span class="game-badge">MULTI</span>
-                <span class="game-icon"><i class="fas fa-dice"></i></span>
-                <span class="game-title">Ludo</span>
-                <span class="game-desc">Classic 1v1</span>
-            </a>
-
-            <a href="uno.html" class="game-card card-uno">
-                <span class="game-badge">MULTI</span>
-                <span class="game-icon"><i class="fas fa-layer-group"></i></span>
-                <span class="game-title">UNO</span>
-                <span class="game-desc">Card game</span>
-            </a>
-
-            <a href="chess.html" class="game-card card-chess">
-                <span class="game-badge">MULTI</span>
-                <span class="game-icon"><i class="fas fa-chess-knight"></i></span>
-                <span class="game-title">Chess</span>
-                <span class="game-desc">Classic 1v1</span>
-            </a>
-
-            <a href="snakeludo.html" class="game-card card-snake">
-                <span class="game-badge">MULTI</span>
-                <span class="game-icon"><i class="fas fa-stairs"></i></span>
-                <span class="game-title">Snake Ludo</span>
-                <span class="game-desc">Ladders & Snakes</span>
-            </a>
-
-            <a href="carrom.html" class="game-card card-carrom">
-                <span class="game-badge">MULTI</span>
-                <span class="game-icon"><i class="fas fa-bullseye"></i></span>
-                <span class="game-title">Carrom</span>
-                <span class="game-desc">Pocket the coins</span>
-            </a>
-
-            <a href="uniescape.html" class="game-card card-ludo">
-                <span class="game-badge">SOLO</span>
-                <span class="game-icon"><i class="fas fa-graduation-cap"></i></span>
-                <span class="game-title">UniEscape</span>
-                <span class="game-desc">Survive 4 years</span>
-            </a>
-        </div>
-
-        <footer class="footer" style="margin-top: 2rem; text-align: center; font-size: 0.7rem; color: var(--text-muted);">
-            <span>Part of the 66Notes family · 100% silent</span>
-        </footer>
-
-    </main>
-
-    <!-- ══════════ COIN FLIP MODAL ══════════ -->
+<!-- ══════════ COIN FLIP MODAL ══════════ -->
     <div class="modal-overlay" id="modal-coin">
         <div class="modal-box">
             <div class="modal-header">
                 <div class="modal-title">Coin Flip</div>
-                <button class="close-btn" onclick="closeModal('modal-coin')" aria-label="Close">✕</button>
+                <button class="close-btn" onclick="closeModal('modal-coin')" aria-label="Close"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div class="coin-stage">
                 <div class="coin-lift" id="coinLift">
@@ -418,7 +214,7 @@
                 <div class="score">HEADS<b id="countH">0</b></div>
                 <div class="score">TAILS<b id="countT">0</b></div>
             </div>
-            <button class="btn btn-primary" id="flipBtn" onclick="flipCoin()"><i class="fas fa-rotate"></i> Flip Coin</button>
+            <button class="btn btn-primary" id="flipBtn" onclick="flipCoin()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg> Flip Coin</button>
         </div>
     </div>
 
@@ -427,7 +223,7 @@
         <div class="modal-box">
             <div class="modal-header">
                 <div class="modal-title">Tic-Tac-Toe</div>
-                <button class="close-btn" onclick="closeTTT()" aria-label="Close">✕</button>
+                <button class="close-btn" onclick="closeTTT()" aria-label="Close"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div id="ttt-menu">
                 <div class="field-label">Choose board</div>
@@ -437,8 +233,8 @@
                     <button class="size-opt" data-n="7"><span><small>Option 3</small><strong>7 × 7</strong></span><em>5 in a row</em></button>
                 </div>
                 <div class="field-label">Play with</div>
-                <button class="btn btn-primary" onclick="startTTT('ai')"><i class="fas fa-robot"></i> Computer</button>
-                <button class="btn btn-outline" onclick="startTTT('friend')"><i class="fas fa-user-group"></i> Friend</button>
+                <button class="btn btn-primary" onclick="startTTT('ai')">Computer</button>
+                <button class="btn btn-outline" onclick="startTTT('friend')">You vs Friend</button>
             </div>
             <div id="ttt-game" hidden>
                 <div class="score-row">
@@ -461,7 +257,7 @@
         <div class="modal-box">
             <div class="modal-header">
                 <div class="modal-title">Spin the Bottle</div>
-                <button class="close-btn" onclick="closeModal('modal-bottle')" aria-label="Close">✕</button>
+                <button class="close-btn" onclick="closeModal('modal-bottle')" aria-label="Close"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div class="spin-stage">
                 <div class="seat s0">P1</div><div class="seat s1">P2</div><div class="seat s2">P3</div><div class="seat s3">P4</div>
@@ -476,7 +272,7 @@
                 </div>
             </div>
             <div class="result" id="bottle-result">Tap Spin to start</div>
-            <button class="btn btn-primary" onclick="doSpinBottle()" id="spin-btn"><i class="fas fa-rotate"></i> Spin</button>
+            <button class="btn btn-primary" onclick="doSpinBottle()" id="spin-btn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg> Spin</button>
         </div>
     </div>
 
@@ -484,35 +280,35 @@
     <div class="login-overlay" id="loginOverlay">
         <div class="login-card">
             <div id="loginStep1">
-                <div class="login-brand"><i class="fas fa-gamepad"></i> <span>66<span class="brand-accent">Games</span></span></div>
-                <h2>Enter Your Roll</h2>
-                <p class="login-sub">Type 5 for roll 005</p>
+                <div class="login-brand"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg> <span>66<b>Games</b></span></div>
+                <h2>Enter Your ID</h2>
+                <p class="login-sub">Type 5 for ID 005</p>
                 <div class="roll-boxes" id="rollBoxes"><b></b><b></b><b></b></div>
                 <div class="login-error" id="loginError"></div>
                 <div class="keypad" id="keypad">
                     <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
                     <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
                     <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
-                    <button class="key del" data-k="del" aria-label="Delete">⌫</button>
+                    <button class="key del" data-k="del" aria-label="Delete"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12zM13 9l4 6M17 9l-4 6"/></svg></button>
                     <button class="key" data-k="0">0</button>
                     <button class="key go" data-k="go" id="goKey" aria-label="Log in">OK</button>
                 </div>
             </div>
             <div id="loginStep2" hidden>
-                <div class="login-brand"><i class="fas fa-gamepad"></i> <span>66<span class="brand-accent">Games</span></span></div>
+                <div class="login-brand"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg> <span>66<b>Games</b></span></div>
                 <h2>Are you from Intake 66?</h2>
-                <p class="login-sub">Roll 138 is shared</p>
+                <p class="login-sub">ID 138 is shared</p>
                 <div class="intake-options">
                     <button class="intake-option" onclick="loginIntake('Aion')">
-                        <span class="intake-option__circle yes">✓</span>
+                        <span class="intake-option__circle yes"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
                         <span class="intake-option__body"><span class="intake-option__label">Yes</span><span class="intake-option__name">Aion</span></span>
                     </button>
                     <button class="intake-option" onclick="loginIntake('Maria')">
-                        <span class="intake-option__circle no">✕</span>
+                        <span class="intake-option__circle no"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
                         <span class="intake-option__body"><span class="intake-option__label">No</span><span class="intake-option__name">Maria</span></span>
                     </button>
                 </div>
-                <button class="intake-back" onclick="resetLogin()">← Back</button>
+                <button class="intake-back" onclick="resetLogin()"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
             </div>
         </div>
     </div>
@@ -527,7 +323,7 @@
             const btn = $('themeToggle');
             function apply(dark) {
                 document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-                btn.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+                btn.innerHTML = dark ? '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
             }
             let d = localStorage.getItem('66games_theme') === 'dark';
             apply(d);
@@ -566,7 +362,7 @@
 
         async function attemptLogin() {
             if (checking) return;
-            if (!roll) return loginError('Enter your roll number');
+            if (!roll) return loginError('Enter your ID');
             const val = roll.padStart(3, '0');   // 5 becomes 005
             if (val === '138') {
                 $('loginStep1').hidden = true;
@@ -576,14 +372,14 @@
             if (typeof studentsReady === 'undefined') return loginError('students.js is missing. Upload it next to index.html');
             checking = true;
             $('keypad').classList.add('busy');
-            $('goKey').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            $('goKey').innerHTML = '<span class="spin"></span>';
             await studentsReady;
             checking = false;
             $('keypad').classList.remove('busy');
             $('goKey').textContent = 'OK';
             if (!Object.keys(STUDENTS).length) return loginError('Cannot load students.json (' + studentsError + ')');
             const name = STUDENTS[val];
-            if (!name) return loginError('Roll not found!');
+            if (!name) return loginError('ID not found');
             loginUser({ roll: val, name });
         }
 
@@ -616,7 +412,8 @@
         $('logoutBtn').onclick = () => { clearUser(); location.reload(); };
 
         // Check if logged in
-        const saved = JSON.parse(localStorage.getItem('66games_user'));
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem('66games_user')); } catch (e) {}
         if (saved) showDashboard(saved);
 
         /* --- MODALS GENERAL --- */
@@ -766,8 +563,8 @@
                 line.forEach(j => $('ttt-grid').children[j].classList.add('win'));
                 tttScore[tttTurn]++;
                 return endTTT(tttMode === 'ai'
-                    ? (tttTurn === 'X' ? 'You win! 🎉' : 'Computer wins!')
-                    : `Player ${tttTurn === 'X' ? 1 : 2} wins! 🎉`);
+                    ? (tttTurn === 'X' ? 'You win!' : 'Computer wins!')
+                    : `Player ${tttTurn === 'X' ? 1 : 2} wins!`);
             }
             if (!tttBoard.includes('')) { tttScore.D++; return endTTT('Draw!'); }
             tttTurn = tttTurn === 'X' ? 'O' : 'X';
@@ -805,6 +602,43 @@
             showScores();
             $('ttt-status').textContent = msg;
         }
+    
+        /* --- UNIESCAPE LEADERBOARD (same server as the game) --- */
+        const LB_URL = 'https://uniescape.cjseven0103.workers.dev/top5';
+        function lbNote(text) {
+            const li = document.createElement('li');
+            li.textContent = text;
+            $('lbList').replaceChildren(li);
+        }
+        async function openLeaderboard() {
+            openModal('modal-lb');
+            lbNote('Loading...');
+            const stop = new AbortController();
+            const timer = setTimeout(() => stop.abort(), 8000);
+            try {
+                const res = await fetch(LB_URL, { signal: stop.signal, cache: 'no-store' });
+                if (!res.ok) throw new Error(res.status);
+                const scores = await res.json();
+                if (!Array.isArray(scores) || !scores.length) return lbNote('No scores yet. Be the first!');
+                let me = null;
+                try { me = JSON.parse(localStorage.getItem('66games_user')); } catch (e) {}
+                $('lbList').replaceChildren(...scores.slice(0, 10).map((s, i) => {
+                    const li = document.createElement('li');
+                    if (me && String(s.name).toLowerCase() === String(me.name).toLowerCase() && (!s.id || s.id === String(me.roll))) li.className = 'me';
+                    const time = Number.isInteger(s.time) ? Math.floor(s.time / 60) + ':' + String(s.time % 60).padStart(2, '0') : '';
+                    [['n', i + 1], ['nm', s.name || 'Player'], ['t', time], ['s', s.score]].forEach(([c, v]) => {
+                        const el = document.createElement('span');
+                        el.className = c;
+                        el.textContent = v;
+                        li.appendChild(el);
+                    });
+                    return li;
+                }));
+            } catch (e) {
+                lbNote('Cannot reach the leaderboard. Check your internet.');
+            } finally { clearTimeout(timer); }
+        }
+        $('lbBtn').onclick = openLeaderboard;
     </script>
 </body>
 </html>
