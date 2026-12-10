@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>66Games · Ludo 4 Player</title>
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--border:#e0e6ef;--text:#1e2a3e;--muted:#64748b;--navy:#0d2b4e;--accent:#123cf3;--soft:#eef2ff}
+:root[data-theme="dark"]{--bg:#0b0e14;--surface:#151a22;--border:#2a3342;--text:#f0f4f8;--muted:#8b98a5;--navy:#e2e8f0;--accent:#3b6cff;--soft:#1e2638}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.bar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--border)}
+.bar a{font-weight:800;font-size:1.1rem;color:var(--navy);text-decoration:none}
+.bar a b{color:var(--accent)}
+.bar span{font-size:.72rem;font-weight:800;color:#fff;background:var(--accent);padding:4px 12px;border-radius:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;max-width:360px;margin:24px auto;width:calc(100% - 28px);text-align:center}
+h1{font-size:1.5rem;color:var(--navy)}
+.sub{font-size:.82rem;color:var(--muted);margin:4px 0 14px}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:10px;text-align:left}
+.dot{width:16px;height:16px;border-radius:50%;flex-shrink:0}
+.row input{width:84px;height:44px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font-size:1.1rem;font-weight:800;text-align:center;-webkit-user-select:text;user-select:text}
+.row select{height:44px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font-weight:700;padding:0 6px}
+.row em{flex:1;min-width:0;font-style:normal;font-weight:800;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.err{color:#dc2626;font-size:.8rem;font-weight:700;min-height:1.2rem}
+.btn{display:block;width:100%;height:48px;line-height:44px;border-radius:14px;border:2px solid var(--accent);background:var(--accent);color:#fff;font-weight:800;font-size:.95rem;margin-top:8px;text-decoration:none}
+.btn.out{background:var(--surface);color:var(--accent)}
+#game{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+.seats{display:flex;justify-content:space-between;width:min(96vw,64vh,520px);min-height:64px}
+.seat{width:48%;display:flex;align-items:center;gap:8px;padding:7px;border-radius:14px;border:2px solid var(--border);background:var(--surface);color:var(--text);text-align:left}
+.seat.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.seat.off{visibility:hidden}
+.seats.top .seat{transform:rotate(180deg)}
+.die{width:46px;height:46px;border-radius:11px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;flex-shrink:0}
+.seat div{min-width:0}
+.seat b{display:block;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat small{display:block;font-size:.68rem;font-weight:700;color:var(--muted)}
+#board{width:min(96vw,64vh,520px);display:block;border-radius:12px;background:#fff;border:2px solid #0d2b4e}
+.pawn{cursor:pointer;transition:transform .15s}
+.pawn.can circle.ring{stroke:#0f172a;stroke-width:.13;stroke-dasharray:.3 .18}
+.exit{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:10px;font-weight:800;font-size:.75rem;padding:8px 18px}
+.ov{position:fixed;inset:0;background:rgba(11,18,32,.8);display:flex;z-index:10;padding:14px}
+.setup-title{text-align:center;font-size:1.35rem;color:var(--navy);margin:18px 0 10px}
+#names{width:min(100% - 28px,360px);margin:0 auto;min-height:168px}
+.chip{display:flex;align-items:center;gap:8px;height:36px;margin-bottom:6px;padding:0 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-weight:800;font-size:.9rem}
+.chip small{color:var(--muted);margin-left:auto}
+.pad{width:min(100% - 28px,360px);margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:10px}
+#screen{height:54px;border-radius:12px;background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;letter-spacing:.2em;color:var(--navy)}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#keys button{height:clamp(42px,7vh,54px);border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--navy);font-size:1.3rem;font-weight:800}
+#keys button:active{background:var(--soft)}
+#keys .ok{background:var(--accent);border-color:var(--accent);color:#fff;font-size:1rem}
+.below{width:min(100% - 28px,360px);margin:0 auto;padding-bottom:16px;text-align:center}
+#choose{height:100vh;height:100dvh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px}
+.quad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:18px;border:2px solid var(--border);background:var(--surface);padding:10px;min-width:0;border-top:8px solid var(--c);text-align:center}
+.quad.top{transform:rotate(180deg)}
+.quad.on{border-color:var(--c)}
+.quad h2{font-size:1rem;color:var(--navy)}
+.quad button{width:100%;max-width:150px;min-height:42px;border-radius:11px;border:2px solid var(--border);background:var(--bg);color:var(--text);font-weight:800}
+.quad strong{font-size:1.15rem;word-break:break-word}
+.quad p{color:var(--muted);font-weight:700;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<div id="setup">
+  <header class="bar"><a href="ludo.html">66<b>Notes</b></a><span>Ludo</span></header>
+  <h1 class="setup-title">Input Player IDs</h1>
+  <div id="names"></div>
+  <div class="pad"><div id="screen"></div><div id="keys"></div></div>
+  <div class="below">
+    <div class="err" id="err"></div>
+    <button class="btn" id="three" hidden>Continue with 3 players</button>
+    <a class="btn out" href="ludo.html">Back to Ludo</a>
+  </div>
+</div>
+
+<div id="choose" hidden></div>
+
+<main id="game" hidden>
+  <div class="seats top"><button class="seat" id="s1"></button><button class="seat" id="s2"></button></div>
+  <svg id="board" viewBox="0 0 15 15"></svg>
+  <div class="seats"><button class="seat" id="s0"></button><button class="seat" id="s3"></button></div>
+  <button class="exit" id="exit">Exit</button>
+</main>
+
+<div class="ov" id="end" hidden>
+  <div class="card" style="margin:auto">
+    <h1 id="winner"></h1>
+    <p class="sub">Both tokens reached home</p>
+    <button class="btn" id="again">Play Again</button>
+    <button class="btn out" id="menu">Main Menu</button>
+  </div>
+</div>
+
+<script src="students.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let game = 0;
+let me = null;
+try { me = JSON.parse(localStorage.getItem('66games_user')); } catch (e) {}
+// Pro only
+if (new URLSearchParams(location.search).get('free') === '1') location.replace('ludo.html?free=1');
+else if (!me || !me.roll || !me.name) { location.replace('index.html'); me = { roll: '', name: 'Player' }; }
+try { if (localStorage.getItem('66games_theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+
+// seats clockwise from bottom-left: red, yellow, blue, green
+const COLOR = ['#dc2626', '#d99a00', '#2563eb', '#16a34a'];
+const START = [39, 0, 13, 26];
+const SAFE = START.concat(START.map(s => (s + 8) % 52));
+const BASE = [[0, 9], [0, 0], [9, 0], [9, 9]];                      // top-left corner of each home square
+const HOMEWAY = [i => [7, 13 - i], i => [1 + i, 7], i => [7, 1 + i], i => [13 - i, 7]];   // [x, y]
+const LOOP = [];                                                    // 52 squares as [x, y], clockwise
+(() => {
+  const line = (x, y, dx, dy, n) => { for (let i = 0; i < n; i++) LOOP.push([x + dx * i, y + dy * i]); };
+  line(1, 6, 1, 0, 5); line(6, 5, 0, -1, 6); line(7, 0, 1, 0, 1); line(8, 0, 0, 1, 6);
+  line(9, 6, 1, 0, 6); line(14, 7, 0, 1, 1); line(14, 8, -1, 0, 6); line(8, 9, 0, 1, 6);
+  line(7, 14, -1, 0, 1); line(6, 14, 0, -1, 6); line(5, 8, -1, 0, 6); line(0, 7, 0, -1, 1); line(0, 6, 1, 0, 1);
+})();
+const END = 56;
+
+/* ───── step 1: player IDs ───── */
+let entered = [], typed = '', shared = false;
+let players = [null, null, null, null];               // by seat: bottom-left, top-left, top-right, bottom-right
+
+$('keys').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Del', '0', 'OK'].map(k =>
+  `<button type="button" data-k="${k}"${k === 'OK' ? ' class="ok"' : ''}>${k}</button>`).join('');
+
+function showSetup() {
+  $('screen').textContent = typed;
+  $('names').replaceChildren(...entered.map((p, i) => {
+    const el = document.createElement('div');
+    el.className = 'chip';
+    const name = document.createElement('span'), roll = document.createElement('small');
+    name.textContent = `P${i + 1}  ${p.name || 'ID ' + p.roll}`;
+    roll.textContent = p.roll;
+    el.append(name, roll);
+    return el;
+  }));
+  $('three').hidden = entered.length !== 3;
+}
+
+function add(roll, name) {
+  if (entered.some(p => p.name === name)) return $('err').textContent = 'Already added';
+  entered.push({ roll, name });
+  typed = '';
+  showSetup();
+  if (entered.length === 4) startChoosing();
+}
+
+async function press(k) {
+  if (shared || entered.length >= 4) return;
+  $('err').textContent = '';
+  if (k === 'Del') {
+    if (typed) typed = typed.slice(0, -1); else entered.pop();
+    return showSetup();
+  }
+  if (k !== 'OK') { if (typed.length < 3) typed += k; return showSetup(); }
+  if (!typed) return $('err').textContent = 'Type an ID first';
+  const roll = typed.padStart(3, '0');
+  await studentsReady;
+  if (roll === '138') return askShared();
+  if (!STUDENTS[roll]) return $('err').textContent = 'ID not found';
+  add(roll, STUDENTS[roll]);
+}
+
+function askShared() {
+  shared = true;
+  $('err').textContent = 'ID 138 is shared, which one? ';
+  ['Aion', 'Maria'].forEach(name => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'exit';
+    b.textContent = name;
+    b.onclick = () => { shared = false; $('err').textContent = ''; add('138', name); };
+    $('err').appendChild(b);
+  });
+}
+$('keys').onclick = e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); };
+document.addEventListener('keydown', e => {
+  if ($('setup').hidden) return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === 'Backspace') press('Del');
+  else if (e.key === 'Enter') { e.preventDefault(); press('OK'); }
+});
+$('three').onclick = () => startChoosing();
+
+/* ───── step 2: each corner picks its own name ───── */
+let order = [], left = [], chooser = 0;
+function startChoosing() {
+  players = [null, null, null, null];
+  order = [1, 2, 3, 0].slice(0, entered.length);        // top-left first, then clockwise
+  left = entered.map(p => p.name);
+  chooser = 0;
+  $('setup').hidden = true;
+  $('choose').hidden = false;
+  drawChoose();
+}
+function drawChoose() {
+  // screen order: top-left, top-right, bottom-left, bottom-right
+  $('choose').replaceChildren(...[1, 2, 0, 3].map(seat => {
+    const q = document.createElement('div');
+    const active = order[chooser] === seat && !players[seat];
+    q.className = 'quad' + (seat === 1 || seat === 2 ? ' top' : '') + (active ? ' on' : '');
+    q.style.setProperty('--c', COLOR[seat]);
+    const add = (tag, text) => { const el = document.createElement(tag); el.textContent = text; q.appendChild(el); return el; };
+    if (players[seat]) add('strong', players[seat]);
+    else if (!order.includes(seat)) add('p', 'Empty');
+    else if (!active) add('p', 'Wait for your turn');
+    else {
+      add('h2', 'Choose your name');
+      left.forEach(name => add('button', name).onclick = () => take(name));
+    }
+    return q;
+  }));
+}
+function take(name) {
+  players[order[chooser]] = name;
+  left.splice(left.indexOf(name), 1);
+  chooser++;
+  if (left.length > 1) return drawChoose();
+  players[order[chooser]] = left.pop();                 // the last one does not need to choose
+  chooser++;
+  drawChoose();
+  const g = ++game;
+  setTimeout(() => {
+    if (g !== game) return;
+    $('choose').hidden = true;
+    $('game').hidden = false;
+    newGame();
+  }, 1500);
+}
+showSetup();
+
+/* ───── game ───── */
+let pawns, turn, dice, choosing, busy, over;
+
+function newGame() {
+  game++;
+  pawns = players.map(name => name ? [-1, -1] : []);
+  turn = order[0]; dice = 0; choosing = false; busy = false; over = false;
+  $('end').hidden = true;
+  draw('Tap to roll');
+}
+const later = (fn, ms) => { const g = game; setTimeout(() => { if (g === game) fn(); }, ms); };
+
+function spot(p, i) {
+  const pos = pawns[p][i];
+  if (pos < 0) { const [x, y] = BASE[p]; return [x + 2 + i * 2, y + 3]; }
+  if (pos === END) return [[7.1, 8], [6, 7.1], [7.9, 6], [9, 7.9]][p].map((v, k) => v + (k === p % 2 ? i * .8 : 0));
+  const [x, y] = pos < 51 ? LOOP[(START[p] + pos) % 52] : HOMEWAY[p](pos - 51);
+  return [x + .5, y + .5];
+}
+
+function boardArt() {
+  const rect = (x, y, w, h, f, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${extra}/>`;
+  const grid = 'stroke="#94a3b8" stroke-width=".04"';
+  let s = '';
+  BASE.forEach(([x, y], p) => { s += rect(x, y, 6, 6, COLOR[p]) + rect(x + .9, y + .9, 4.2, 4.2, '#fff', 'rx=".5"'); });
+  LOOP.forEach(([x, y], i) => {
+    const owner = START.indexOf(i);
+    s += rect(x, y, 1, 1, owner >= 0 ? COLOR[owner] : '#fff', grid);
+    if (SAFE.includes(i)) s += `<circle cx="${x + .5}" cy="${y + .5}" r=".25" fill="none" stroke="${owner >= 0 ? '#fff' : '#64748b'}" stroke-width=".1"/>`;
+  });
+  HOMEWAY.forEach((cell, p) => { for (let i = 0; i < 5; i++) { const [x, y] = cell(i); s += rect(x, y, 1, 1, COLOR[p], grid); } });
+  const tri = ['6,9 7.5,7.5 9,9', '6,6 7.5,7.5 6,9', '6,6 9,6 7.5,7.5', '9,6 9,9 7.5,7.5'];
+  return s + tri.map((pts, p) => `<polygon points="${pts}" fill="${COLOR[p]}" stroke="#fff" stroke-width=".06"/>`).join('');
+}
+const ART = boardArt();
+
+const movable = (p, d) => [0, 1].filter(i => pawns[p][i] === -1 ? d === 6 : pawns[p][i] < END);
+
+function draw(note) {
+  const can = choosing ? movable(turn, dice) : [];
+  const used = {};
+  let s = ART;
+  // the current player is drawn last so their tokens stay on top
+  [1, 2, 3, 4].map(n => (turn + n) % 4).filter(p => players[p]).forEach(p => {
+    [0, 1].forEach(i => {
+      let [x, y] = spot(p, i);
+      const key = x + ',' + y, n = used[key] = (used[key] || 0) + 1;
+      x += (n - 1) * .18; y -= (n - 1) * .18;
+      s += `<g class="pawn${p === turn && can.includes(i) ? ' can' : ''}" data-p="${p}" data-i="${i}">
+        <circle class="ring" cx="${x}" cy="${y}" r=".55" fill="transparent"/>
+        <circle cx="${x}" cy="${y}" r=".36" fill="${COLOR[p]}" stroke="#fff" stroke-width=".12"/></g>`;
+    });
+  });
+  $('board').innerHTML = s;
+  [0, 1, 2, 3].forEach(p => {
+    const el = $('s' + p);
+    el.className = 'seat' + (!players[p] ? ' off' : p === turn && !over ? ' on' : '');
+    el.style.setProperty('--c', COLOR[p]);
+    if (!players[p]) return;
+    el.innerHTML = '<span class="die"></span><div><b></b><small></small></div>';
+    el.querySelector('.die').textContent = p === turn && dice ? dice : '';
+    el.querySelector('b').textContent = players[p];
+    el.querySelector('small').textContent = p === turn ? note : `Home ${pawns[p].filter(v => v === END).length}/2`;
+  });
+}
+
+function roll(p) {
+  if (over || busy || choosing || p !== turn) return;
+  busy = true;
+  dice = 1 + Math.floor(Math.random() * 6);
+  draw('Rolled ' + dice);
+  const list = movable(turn, dice);
+  later(() => {
+    busy = false;
+    if (!list.length) return next();
+    if (list.length === 1) return move(list[0]);
+    choosing = true;
+    draw(`Rolled ${dice}: tap a token`);
+  }, 650);
+}
+
+function move(i) {
+  choosing = false; busy = true;
+  const p = turn, from = pawns[p][i], to = from === -1 ? 0 : Math.min(END, from + dice);
+  const step = () => {
+    pawns[p][i] = pawns[p][i] === -1 ? 0 : pawns[p][i] + 1;
+    draw('Moving');
+    if (pawns[p][i] < to) return later(step, 130);
+    land(p, i);
+  };
+  step();
+}
+
+function land(p, i) {
+  let hit = false;
+  const pos = pawns[p][i];
+  if (pos < 51) {
+    const square = (START[p] + pos) % 52;
+    if (!SAFE.includes(square)) pawns.forEach((list, q) => list.forEach((v, k) => {
+      if (q !== p && v >= 0 && v < 51 && (START[q] + v) % 52 === square) { list[k] = -1; hit = true; }
+    }));
+  }
+  busy = false;
+  if (pawns[p].every(v => v === END)) {   // empty seats never move
+    over = true;
+    draw('Winner');
+    $('winner').textContent = players[p] + ' wins!';
+    $('end').hidden = false;
+    return;
+  }
+  if (dice === 6 || hit) { dice = 0; draw(hit ? 'Captured! Roll again' : 'Six! Roll again'); }
+  else next();
+}
+
+function next() {
+  do { turn = (turn + 1) % 4; } while (!players[turn]);
+  dice = 0;
+  draw('Tap to roll');
+}
+
+[0, 1, 2, 3].forEach(p => $('s' + p).onclick = () => roll(p));
+$('board').onclick = e => {
+  const g = e.target.closest('.pawn');
+  if (g && choosing && +g.dataset.p === turn && movable(turn, dice).includes(+g.dataset.i)) move(+g.dataset.i);
+};
+function toMenu() { game++; entered = []; typed = ''; showSetup(); $('end').hidden = true; $('game').hidden = true; $('setup').hidden = false; }
+$('exit').onclick = () => { if (confirm('Leave this game?')) toMenu(); };
+$('menu').onclick = toMenu;
+$('again').onclick = newGame;
+</script>
+</body>
+</html>
