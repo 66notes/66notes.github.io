@@ -1,19 +1,47 @@
 [
   {
-    "title": "No MGT Class",
-    "day": "09",
+    "title": "Viva Prep. CLASS (1:15) (201)",
+    "day": "13",
     "month": "Dec",
-    "startDate": "2026-12-09T00:00:00+06:00",
+    "startDate": "2026-12-13T13:15:00+06:00",
+    "expiresAt": "2026-12-13T14:45:00+06:00",
+    "course": "VIVA",
+    "tags": [
+      "Other",
+      "01:15 PM",
+      "Sunday"
+    ],
+    "color": "#5b21b6",
+    "items": [
+      "13/12/26 (Sunday)",
+      "Viva Prep. Class",
+      "1:15 PM",
+      "Room: 201"
+    ],
+    "note": "ROOM 201"
+  },
+  {
+    "title": "MGT CT (Optional)",
+    "day": "13",
+    "month": "Dec",
+    "startDate": "2026-12-13T14:45:00+06:00",
+    "expiresAt": "2026-12-13T16:15:00+06:00",
     "course": "MGT 1101",
     "tags": [
-      "Notice",
-      "Wednesday"
+      "Class Test",
+      "02:45 PM",
+      "Sunday"
     ],
+    "color": "#b45309",
     "items": [
-      "MGT 1101 will not be held.",
-      "Other classes will run as usual."
+      "13/12/2026 (Sunday)",
+      "Mgt CT (optional)",
+      "Time: 2:45 pm",
+      "Room 905",
+      "Syllabus: leading and motivation",
+      "Marks 15"
     ],
-    "note": "MGT class cancelled."
+    "note": "Optional"
   },
   {
     "title": "Victory Day Holiday",
