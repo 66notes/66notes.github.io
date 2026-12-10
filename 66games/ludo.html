@@ -1273,7 +1273,7 @@
           </svg>
         </div>
 
-        <h1 class="hero-title">ROYAL LUDO</h1>
+        <h1 class="hero-title">Ludo</h1>
         <p class="hero-sub">Carved ivory &amp; brass tabletop duel.<br/>Play face-to-face, side-by-side, or solo vs AI.</p>
         <div class="hub-user" data-hub="user"></div>
 
@@ -1287,6 +1287,8 @@
           You vs Friend
         </button>
 
+        <button class="btn btn-sapphire" id="fourBtn" onclick="location.href='ludo4.html'">3 or 4 Players</button>
+
         <button class="btn btn-sapphire" onclick="startAI()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="4" y="7" width="16" height="12" rx="3"/>
@@ -1299,7 +1301,7 @@
           Solo vs AI
         </button>
 
-        <a class="btn btn-ghost" href="index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to Menu</a>
+        <a class="btn btn-ghost" href="index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All Games</a>
 
         <div class="setup-footer">
           <span class="spec-pill">4 Seat Views (P)</span>
@@ -2853,7 +2855,46 @@ const Hub = (() => {
     };
   </script>
 <style>.hub-user[hidden]{display:none}</style>
-<script>if (Hub.FREE) { document.getElementById('pBtn').style.display = 'none'; document.querySelectorAll('.spec-pill, .hero-sub').forEach(e => e.style.display = 'none'); }</script>
+<script>if (Hub.FREE) { document.getElementById('fourBtn').remove(); document.getElementById('pBtn').style.display = 'none'; document.querySelectorAll('.spec-pill, .hero-sub').forEach(e => e.style.display = 'none'); }</script>
 <script>if (new URLSearchParams(location.search).get('free') === '1') document.querySelectorAll('a[href="index.html"]').forEach(a => a.setAttribute('href', '66free.html'));</script>
+<style id="lite-menu">
+:root{--m-bg:#f4f7fc;--m-card:#fff;--m-line:#e0e6ef;--m-text:#0d2b4e;--m-muted:#64748b;--m-accent:#123cf3}
+:root[data-theme="dark"]{--m-bg:#0b0e14;--m-card:#151a22;--m-line:#2a3342;--m-text:#e2e8f0;--m-muted:#8b98a5;--m-accent:#3b6cff}
+#setup,#setup-screen{background:var(--m-bg)!important}
+#setup::before,#setup::after,#setup-screen::before,#setup-screen::after{display:none!important}
+.lite-bar{background:var(--m-card)!important;border-color:var(--m-line)!important;box-shadow:none!important}
+.lite-bar a,.lite-bar button{font-family:system-ui,sans-serif!important;color:var(--m-text)!important;background:var(--m-card)!important;border-color:var(--m-line)!important;box-shadow:none!important;text-shadow:none!important}
+.lite-bar a span{color:var(--m-accent)!important}
+#setup .card,#setup-screen .hero-card,#setup-screen .setup-shell{background:var(--m-card)!important;border:1px solid var(--m-line)!important;border-radius:20px!important;box-shadow:none!important;color:var(--m-text)!important}
+#setup .card::before,#setup .card::after,#setup-screen .hero-card::before,#setup-screen .hero-card::after{display:none!important}
+#setup-screen .setup-shell{padding:20px!important;height:auto!important}
+#setup h1,#setup-screen h1{font-family:system-ui,sans-serif!important;color:var(--m-text)!important;font-size:1.6rem!important;letter-spacing:0!important;text-shadow:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;margin-bottom:12px!important}
+#setup .sub:not(#hello),#setup-screen .hero-sub,#setup-screen .hero-tag,#setup-screen .setup-tip,#setup-screen .setup-footer,#setup-screen .emblem-wrap,#setup-screen .hero-fan,#setup-screen .mode-arrow,#setup-screen .mode-info span{display:none!important}
+#setup-screen .uno-logo{font-family:system-ui,sans-serif!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--m-text)!important;text-shadow:none!important;transform:none!important;font-style:normal!important;font-size:1.6rem!important;-webkit-text-stroke:0!important;padding:0!important}
+#setup .btn,#setup-screen .btn,#setup-screen .mode-card{font-family:system-ui,sans-serif!important;background:var(--m-card)!important;color:var(--m-accent)!important;border:2px solid var(--m-accent)!important;border-radius:14px!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+#setup .btn.primary,#setup-screen .btn-gold,#setup-screen .mode-card.primary{background:var(--m-accent)!important;color:#fff!important}
+#setup .btn.ghost,#setup-screen .btn-ghost,#setup-screen .btn-outline{border-color:transparent!important;color:var(--m-muted)!important}
+#setup-screen .mode-card{min-height:52px!important;padding:8px 14px!important;justify-content:center!important}
+#setup-screen .mode-card *{color:inherit!important}
+#setup-screen .mode-icon{background:none!important;border:0!important;width:auto!important;height:auto!important;box-shadow:none!important}
+#setup-screen .mode-info{flex:0 0 auto!important}
+#setup .hub-user,#setup-screen .hub-user,#setup .player-pill{background:var(--m-bg)!important;border:1px solid var(--m-line)!important;color:var(--m-muted)!important}
+#setup .player-pill strong,#setup .hub-user *,#setup-screen .hub-user *{color:var(--m-text)!important}
+.hub-user[hidden]{display:none!important}
+.lite-bar .brand-pill{color:var(--m-accent)!important;border-color:var(--m-line)!important}
+#setup .seg,#setup .seg-toggle{background:var(--m-bg)!important;border-color:var(--m-line)!important}
+#setup .seg button.on,#setup .seg-btn.active{background:var(--m-card)!important;color:var(--m-accent)!important;border-color:var(--m-accent)!important}
+</style>
+<script>
+(() => {
+  try { if (localStorage.getItem('66games_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  const back = document.querySelector('.hub-back');
+  if (back) {
+    let bar = back;
+    while (bar.parentElement && bar.offsetWidth < window.innerWidth * 0.9) bar = bar.parentElement;
+    bar.classList.add('lite-bar');
+  }
+})();
+</script>
 </body>
 </html>
