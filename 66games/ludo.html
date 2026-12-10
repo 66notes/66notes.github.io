@@ -1426,7 +1426,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
-          Back to Menu
+          Main Menu
         </button>
       </div>
     </div>
@@ -1439,8 +1439,11 @@
 <script>
 /* ═════════ 66Notes: ID login, friend ID entry, sitting view picker ═════════ */
 const Hub = (() => {
+  const FREE = new URLSearchParams(location.search).get('free') === '1';
+  const FREE_VIEW = 'side-left';   // the only seating in the free version
   let me = null;
-  try { me = JSON.parse(localStorage.getItem('66games_user')); } catch (e) {}
+  if (FREE) me = { roll: 'free', name: 'Player 1' };
+  else try { me = JSON.parse(localStorage.getItem('66games_user')); } catch (e) {}
   if (!me || !me.roll || !me.name) { location.replace('index.html'); me = { roll: '', name: 'Player' }; }
 
   // seats[0] = you, seats[1] = your friend (or the computer)
@@ -1510,7 +1513,8 @@ const Hub = (() => {
     el.insertAdjacentHTML('afterbegin', icon(BACK, +el.dataset.size || 20));
   });
   document.querySelectorAll('[data-hub="user"]').forEach(el => {
-    el.innerHTML = `${icon(PERSON, 15)}<span>${esc(me.name)}</span><span>ID ${esc(me.roll)}</span>`;
+    el.hidden = FREE;
+    if (!FREE) el.innerHTML = `${icon(PERSON, 15)}<span>${esc(me.name)}</span><span>ID ${esc(me.roll)}</span>`;
   });
 
   /* ───────── Pictures of a phone on a table ───────── */
@@ -1564,10 +1568,11 @@ const Hub = (() => {
 
   /* ───────── Remember the last view ───────── */
   function saved(fallback = 'face-bottom') {
+    if (FREE) return FREE_VIEW;
     try { const v = localStorage.getItem('66games_view'); if (VIEWS[v]) return v; } catch (e) {}
     return fallback;
   }
-  function save(v) { try { localStorage.setItem('66games_view', v); } catch (e) {} }
+  function save(v) { if (FREE) return; try { localStorage.setItem('66games_view', v); } catch (e) {} }
 
   // change the view during a game; resolves to a view id, or null if closed
   function pickView(you, other, current, closeLabel = 'Close') {
@@ -1589,6 +1594,7 @@ const Hub = (() => {
   /* ───────── "You vs Friend": friend's ID, then the view ───────── */
   // resolves to { id, name, view }, or null if cancelled
   function friend() {
+    if (FREE) return Promise.resolve({ id: '', name: 'Player 2', view: FREE_VIEW });   // no ID, no names
     if (isOpen()) return Promise.resolve(null);
     return new Promise(resolve => {
       const [el, card] = overlay();
@@ -1671,7 +1677,7 @@ const Hub = (() => {
     });
   }
 
-  return { me, VIEWS, friend, pickView, saved, save, isOpen };
+  return { FREE, me, VIEWS, friend, pickView, saved, save, isOpen };
 })();
 </script>
 
@@ -2319,7 +2325,7 @@ const Hub = (() => {
     }
 
     async function changeView() {
-      if (!ready) return;
+      if (!ready || Hub.FREE) return;
       SFX.click();
       const chosen = await G66.pickView(p1Name, p2Name, view);
       if (!chosen) return;
@@ -2846,5 +2852,8 @@ const Hub = (() => {
       FX.start();
     };
   </script>
+<style>.hub-user[hidden]{display:none}</style>
+<script>if (Hub.FREE) { document.getElementById('pBtn').style.display = 'none'; document.querySelectorAll('.spec-pill, .hero-sub').forEach(e => e.style.display = 'none'); }</script>
+<script>if (new URLSearchParams(location.search).get('free') === '1') document.querySelectorAll('a[href="index.html"]').forEach(a => a.setAttribute('href', '66free.html'));</script>
 </body>
 </html>
