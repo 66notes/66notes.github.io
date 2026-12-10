@@ -153,10 +153,6 @@
     .lb-score { font-weight: 900; color: var(--blue); min-width: 24px; text-align: right; font-variant-numeric: tabular-nums; }
     .lb-note { justify-content: center; color: var(--muted); font-weight: 700; height: 28px; }
 
-    /* season notice on the start screen */
-    .season { position: absolute; left: 10px; right: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 54px); background: var(--navy); color: #fff; border: 2px solid #fbbf24; border-radius: 13px; padding: 6px 10px; text-align: center; pointer-events: auto; box-shadow: var(--shadow-sm); }
-    .season b { display: block; font-size: 0.82rem; font-weight: 900; color: #fde68a; }
-    .season span { display: block; font-size: 0.66rem; font-weight: 700; line-height: 1.35; }
 
     @media (max-height: 700px) {
       .lb-row { height: 19px; font-size: 0.71rem; }
@@ -175,9 +171,6 @@
       .swatch { width: 26px; }
       .tap-btn { padding: 6px 24px; font-size: 0.82rem; }
       .start-ui { gap: 5px; padding-bottom: 6px; }
-      .season { padding: 4px 8px; }
-      .season b { font-size: 0.74rem; }
-      .season span { font-size: 0.6rem; }
     }
 
     .save-note { font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
@@ -305,10 +298,6 @@
 
     <!-- START SCREEN -->
     <div class="start-ui" id="startUI">
-      <div class="season" id="seasonNote">
-        <b>Season 2 is coming on December 1</b>
-        <span>All scores will be reset and the Top 3 winners will be announced</span>
-      </div>
       <div class="picker" id="picker">
         <small id="playerTag">Pick your bird</small>
         <div class="swatches" id="swatches"></div>
@@ -332,7 +321,7 @@
       <button class="btn btn-primary" id="resumeBtn">Resume</button>
       <button class="btn btn-secondary" id="pauseSound">Sound: On</button>
       <button class="btn btn-secondary" id="restartBtn">Restart</button>
-      <a href="index.html" class="btn btn-secondary">Back to Hub</a>
+      <button class="btn btn-secondary menu-btn">Main Menu</button>
     </div>
   </div>
 
@@ -353,7 +342,7 @@
       <p class="save-note" id="saveNote"></p>
 
       <button class="btn btn-primary" id="againBtn">Play Again</button>
-      <a href="index.html" class="btn btn-secondary">Back to Hub</a>
+      <button class="btn btn-secondary menu-btn">Main Menu</button>
     </div>
   </div>
 </div>
@@ -374,8 +363,10 @@
   /* =========================================================
      PLAYER (the 66Games login)
      ========================================================= */
+  const FREE = new URLSearchParams(location.search).get('free') === '1';
   let user = null;
-  try { user = JSON.parse(localStorage.getItem('66games_user')); } catch {}
+  if (FREE) user = { roll: 'free', name: 'Guest' };
+  else try { user = JSON.parse(localStorage.getItem('66games_user')); } catch {}
   if (!user || !user.name) { location.replace('index.html'); user = { roll: '', name: 'Player' }; }
   const playerName = user.name;
   const playerId = String(user.roll || '');
@@ -402,7 +393,8 @@
     };
   }
 
-  $('playerTag').textContent = `${playerName}, pick your bird`;
+  $('playerTag').textContent = FREE ? 'To rank on the leaderboard you need 66Games Pro' : `${playerName}, pick your bird`;
+  if (FREE) $('swatches').hidden = true;
 
   function loadNum(key, fallback = 0) {
     try { return parseInt(localStorage.getItem(key), 10) || fallback; } catch { return fallback; }
@@ -442,7 +434,7 @@
     black:  { body: '#334155', line: '#020617', belly: '#94a3b8' }
   };
   let birdName = 'blue';
-  try { const b = localStorage.getItem(STORAGE_BIRD); if (BIRDS[b]) birdName = b; } catch {}
+  try { const b = localStorage.getItem(STORAGE_BIRD); if (!FREE && BIRDS[b]) birdName = b; } catch {}
 
   /* =========================================================
      LEADERBOARD (top 10)
@@ -465,7 +457,7 @@
     if (!Array.isArray(scores) || !scores.length) return boardNote('No scores yet. Be the first!');
     const rows = scores.slice(0, 10).map((entry, idx) => {
       const li = document.createElement('li');
-      const mine = String(entry.name).toLowerCase() === playerName.toLowerCase() && (!entry.id || entry.id === playerId);
+      const mine = !FREE && String(entry.name).toLowerCase() === playerName.toLowerCase() && (!entry.id || entry.id === playerId);
       li.className = 'lb-row' + (idx < 3 ? ' r' + (idx + 1) : '') + (mine ? ' me' : '');
       const cell = (cls, text) => {
         const el = document.createElement('span');
@@ -514,7 +506,7 @@
   // a score that could not be sent is kept and sent next time
   async function sendPending() {
     const run = loadRun(STORAGE_PENDING);
-    if (!run || !API_URL) return null;
+    if (FREE || !run || !API_URL) return null;   // guests never send scores
     const sent = localStorage.getItem(STORAGE_PENDING);
     const body = { id: playerId, name: playerName, score: run.score };
     if (run.time != null) body.time = run.time;
@@ -530,6 +522,7 @@
   async function submitScore(run) {
     const note = $('saveNote');
     if (run.score <= 0) { note.textContent = ''; return; }
+    if (FREE) { note.textContent = 'Saved on this phone. To rank on the leaderboard you need 66Games Pro.'; return; }
     if (beats(run, loadRun(STORAGE_PENDING))) saveVal(STORAGE_PENDING, JSON.stringify(run));
     if (!API_URL) { note.textContent = 'Saved on this phone (leaderboard not set up)'; return; }
     note.textContent = 'Saving to leaderboard...';
@@ -679,7 +672,7 @@
   let startY = H * 0.3;
   function placeStartBird() {
     if ($('startUI').hidden || !scale) return;
-    const top = $('seasonNote').getBoundingClientRect().bottom, bottom = $('picker').getBoundingClientRect().top;
+    const top = $('header').getBoundingClientRect().bottom, bottom = $('picker').getBoundingClientRect().top;
     const box = canvas.getBoundingClientRect();
     const middle = ((top + bottom) / 2 - box.top) * (H / box.height);
     const next = Math.max(CEILING + 20, Math.min(H * 0.36, middle));
@@ -994,7 +987,7 @@
       $('endTitle').textContent = `${playerName}, ${currentSemester === 0 ? 'Eliminated in Semester 1!' : 'Semester Failed!'}`;
       $('endSub').textContent = score > 0
         ? `${playerName}, you scored ${score} ${score === 1 ? 'point' : 'points'}!`
-        : `${playerName}, pass a wall to get on the leaderboard!`;
+        : `${playerName}, pass a wall to ${FREE ? 'set your first score' : 'get on the leaderboard'}!`;
       $('endDetail').textContent = `Reached ${semesterName(clamp(currentSemester, 0, 11))}.`;
       $('againBtn').className = 'btn btn-primary';
     }
@@ -1806,8 +1799,15 @@
     cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(loop);
   });
+  document.querySelectorAll('.menu-btn').forEach(b => b.addEventListener('click', () => {
+    resetToStart();
+    lastTime = performance.now();
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }));
   $('againBtn').addEventListener('click', () => {
     resetToStart();
+    startRunFromTap();   // play again starts right away; Main Menu goes to bird and leaderboard
     lastTime = performance.now();
     cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(loop);
@@ -1857,5 +1857,6 @@
   });
 })();
 </script>
+<script>if (new URLSearchParams(location.search).get('free') === '1') document.querySelectorAll('a[href="index.html"]').forEach(a => a.setAttribute('href', '66free.html'));</script>
 </body>
 </html>
