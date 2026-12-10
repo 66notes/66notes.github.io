@@ -1258,7 +1258,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decora
     <div class="setup-tip">
       Press <span class="p-chip">P</span> any time in-game to switch table POV
     </div>
-    <a class="btn btn-outline" href="index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to Menu</a>
+    <a class="btn btn-outline" href="index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All Games</a>
   </div>
 </div>
 
@@ -1343,7 +1343,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decora
       Restart Match
     </button>
     <button type="button" class="btn btn-danger" style="margin-bottom:0" onclick="leaveGame()">
-      Leave to Menu
+      Main Menu
     </button>
   </div>
 </div>
@@ -1361,7 +1361,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decora
       Play Again
     </button>
     <button type="button" class="btn btn-outline" style="margin-bottom:0" onclick="leaveGame()">
-      Back to Menu
+      Main Menu
     </button>
   </div>
 </div>
@@ -1729,11 +1729,10 @@ const FX = (() => {
   let trauma = 0;
   let running = false;
   let lastT = 0;
-  let motionEnabled = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let motionEnabled = false;
   try {
     const saved = localStorage.getItem('uno_arcade_motion');
     if (saved === '0') motionEnabled = false;
-    else if (saved === '1') motionEnabled = true;
   } catch (e) {}
 
   function resize() {
@@ -2816,6 +2815,57 @@ function toast(msg) {
   clearTimeout(toastT);
   toastT = setTimeout(() => t.classList.remove('show'), 1800);
 }
+</script>
+<style>
+#fx-canvas,#fx-btn{display:none!important}
+#game-screen *,#game-screen *::before,#game-screen *::after{filter:none!important;box-shadow:none!important;text-shadow:none!important}
+/* the endless looping effects stay off */
+#game-screen .timer,#game-screen .timer *,#game-screen .halo,#game-screen .hide-btn.pulse,#game-screen .hint,#game-screen .hint *{animation:none!important}
+#game-screen .car .card{transition:transform .22s ease-out,opacity .22s!important;will-change:transform}
+#game-screen .table-card .card{transition:transform .22s ease-out!important}
+#game-screen .card.fly{transition:transform .36s cubic-bezier(.18,.92,.25,1)!important;will-change:transform}
+.table-card .card.under,.car .card.dim{opacity:.55}
+.timer.low,#timer.low{color:#ef4444}
+.g66-name span{animation:none!important}
+</style>
+<style id="lite-menu">
+:root{--m-bg:#f4f7fc;--m-card:#fff;--m-line:#e0e6ef;--m-text:#0d2b4e;--m-muted:#64748b;--m-accent:#123cf3}
+:root[data-theme="dark"]{--m-bg:#0b0e14;--m-card:#151a22;--m-line:#2a3342;--m-text:#e2e8f0;--m-muted:#8b98a5;--m-accent:#3b6cff}
+#setup,#setup-screen{background:var(--m-bg)!important}
+#setup::before,#setup::after,#setup-screen::before,#setup-screen::after{display:none!important}
+.lite-bar{background:var(--m-card)!important;border-color:var(--m-line)!important;box-shadow:none!important}
+.lite-bar a,.lite-bar button{font-family:system-ui,sans-serif!important;color:var(--m-text)!important;background:var(--m-card)!important;border-color:var(--m-line)!important;box-shadow:none!important;text-shadow:none!important}
+.lite-bar a span{color:var(--m-accent)!important}
+#setup .card,#setup-screen .hero-card,#setup-screen .setup-shell{background:var(--m-card)!important;border:1px solid var(--m-line)!important;border-radius:20px!important;box-shadow:none!important;color:var(--m-text)!important}
+#setup .card::before,#setup .card::after,#setup-screen .hero-card::before,#setup-screen .hero-card::after{display:none!important}
+#setup-screen .setup-shell{padding:20px!important;height:auto!important}
+#setup h1,#setup-screen h1{font-family:system-ui,sans-serif!important;color:var(--m-text)!important;font-size:1.6rem!important;letter-spacing:0!important;text-shadow:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;margin-bottom:12px!important}
+#setup .sub:not(#hello),#setup-screen .hero-sub,#setup-screen .hero-tag,#setup-screen .setup-tip,#setup-screen .setup-footer,#setup-screen .emblem-wrap,#setup-screen .hero-fan,#setup-screen .mode-arrow,#setup-screen .mode-info span{display:none!important}
+#setup-screen .uno-logo{font-family:system-ui,sans-serif!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--m-text)!important;text-shadow:none!important;transform:none!important;font-style:normal!important;font-size:1.6rem!important;-webkit-text-stroke:0!important;padding:0!important}
+#setup .btn,#setup-screen .btn,#setup-screen .mode-card{font-family:system-ui,sans-serif!important;background:var(--m-card)!important;color:var(--m-accent)!important;border:2px solid var(--m-accent)!important;border-radius:14px!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+#setup .btn.primary,#setup-screen .btn-gold,#setup-screen .mode-card.primary{background:var(--m-accent)!important;color:#fff!important}
+#setup .btn.ghost,#setup-screen .btn-ghost,#setup-screen .btn-outline{border-color:transparent!important;color:var(--m-muted)!important}
+#setup-screen .mode-card{min-height:52px!important;padding:8px 14px!important;justify-content:center!important}
+#setup-screen .mode-card *{color:inherit!important}
+#setup-screen .mode-icon{background:none!important;border:0!important;width:auto!important;height:auto!important;box-shadow:none!important}
+#setup-screen .mode-info{flex:0 0 auto!important}
+#setup .hub-user,#setup-screen .hub-user,#setup .player-pill{background:var(--m-bg)!important;border:1px solid var(--m-line)!important;color:var(--m-muted)!important}
+#setup .player-pill strong,#setup .hub-user *,#setup-screen .hub-user *{color:var(--m-text)!important}
+.hub-user[hidden]{display:none!important}
+.lite-bar .brand-pill{color:var(--m-accent)!important;border-color:var(--m-line)!important}
+#setup .seg,#setup .seg-toggle{background:var(--m-bg)!important;border-color:var(--m-line)!important}
+#setup .seg button.on,#setup .seg-btn.active{background:var(--m-card)!important;color:var(--m-accent)!important;border-color:var(--m-accent)!important}
+</style>
+<script>
+(() => {
+  try { if (localStorage.getItem('66games_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  const back = document.querySelector('.hub-back');
+  if (back) {
+    let bar = back;
+    while (bar.parentElement && bar.offsetWidth < window.innerWidth * 0.9) bar = bar.parentElement;
+    bar.classList.add('lite-bar');
+  }
+})();
 </script>
 </body>
 </html>
