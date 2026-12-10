@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>66Games Free · Play</title>
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--border:#e3e8f0;--border-strong:#d3dbe7;--text:#1e2a3e;--text-secondary:#64748b;--text-muted:#8a96a8;--navy:#0d2b4e;--accent:#123cf3;--accent-light:#eef2ff}
+:root[data-theme="dark"]{--bg:#0b0e14;--surface:#151a22;--border:#222a35;--border-strong:#313b4c;--text:#f0f4f8;--text-secondary:#8b98a5;--text-muted:#6b7a8c;--navy:#e2e8f0;--accent:#3b6cff;--accent-light:#1e2638}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.35}
+.ic{flex-shrink:0}
+.phone{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--surface)}
+.top{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 14px;border-bottom:1px solid var(--border)}
+.top h1{font-size:1.15rem;font-weight:800;color:var(--navy)}
+.top h1 span,.logo b,.app-name b{color:var(--accent)}
+.top div{display:flex;gap:8px}
+.round{width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong);background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.home{flex:1;display:flex;flex-direction:column}
+.club{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.club-name{display:flex;align-items:center;gap:7px}
+.logo{font-size:1.65rem;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+.pro{font-size:.65rem;font-weight:900;letter-spacing:.08em;padding:3px 8px;border-radius:7px;background:#f59e0b;color:#1f1300}
+.club p{font-size:.85rem;font-weight:600;color:var(--text-secondary);text-align:right}
+.club p strong{display:block;font-size:1rem;color:var(--navy);letter-spacing:.04em}
+.profile{display:flex;align-items:center;gap:12px;margin:12px 14px 0;padding:11px 12px;border-radius:18px;background:var(--bg);border:1px solid var(--border)}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.profile strong{flex:1;min-width:0;font-size:1.35rem;font-weight:800;color:var(--navy);word-break:break-word}
+.logout-btn{height:36px;padding:0 13px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-secondary);font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;flex-shrink:0}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px;padding:22px 14px 18px;align-items:start}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.app .game{background:none;border:0;cursor:pointer;font-family:inherit;position:relative;display:flex;flex-direction:column;align-items:center;width:100%;text-decoration:none;color:var(--navy)}
+.tile{display:block;width:100%;border-radius:24%;overflow:hidden;box-shadow:0 5px 0 rgba(13,43,78,.18)}
+.tile svg{display:block;width:100%;height:auto}
+.app.small .tile{width:86%}
+.app .game:active .tile{transform:translateY(4px);box-shadow:0 1px 0 rgba(13,43,78,.18)}
+.app-name{margin-top:11px;font-size:.9rem;font-weight:800;text-align:center}
+.hot{position:absolute;top:-9px;right:-4px;z-index:1;font-size:.62rem;font-weight:900;letter-spacing:.08em;padding:3px 8px;border-radius:8px;background:#ef4444;color:#fff;border:2px solid var(--surface)}
+.chip{font-size:.66rem;font-weight:800;padding:5px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--border-strong);color:var(--text-secondary);white-space:nowrap}
+.chip-btn{background:var(--accent-light);color:var(--accent);cursor:pointer;min-height:30px}
+.extras{margin-top:auto;border-top:1px solid var(--border);background:var(--bg);padding:16px 14px calc(14px + env(safe-area-inset-bottom));position:relative}
+.extras-tag{position:absolute;right:14px;top:-10px;font-size:.62rem;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:7px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text-secondary)}
+.dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dock button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.72rem;font-weight:800;color:var(--navy);cursor:pointer}
+.dock button span{width:100%;height:60px;border-radius:17px;background:var(--surface);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center}
+.dock svg{height:44px;max-width:80%}
+.dock button:active span{background:var(--accent-light)}
+.lb{list-style:none;text-align:left;max-height:55vh;overflow-y:auto}
+.lb li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;font-size:.85rem;font-weight:700}
+.lb li:nth-child(odd){background:var(--bg)}
+.lb li.me{background:var(--accent-light);color:var(--accent)}
+.lb .n{width:22px;color:var(--text-secondary)}
+.lb .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .t{color:var(--text-secondary);font-weight:600;font-size:.75rem}
+a.btn{text-decoration:none}
+
+/* ══════════ MODALS (No Blur) ══════════ */
+        [hidden] { display: none !important; }
+        button { font-family: inherit; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(13, 43, 78, 0.85); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 0.8rem; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: var(--surface); border-radius: 24px; padding: 1.2rem; width: 100%; max-width: 380px; max-height: 96vh; overflow-y: auto; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25); animation: popIn 0.2s ease-out; }
+        @keyframes popIn { from { transform: scale(0.95); } to { transform: scale(1); } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+        .modal-title { font-size: 1.2rem; font-weight: 800; color: var(--navy); }
+        .close-btn { background: var(--bg); border: 1px solid var(--border-strong); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; color: var(--text); font-size: 0.95rem; }
+        .btn { width: 100%; height: 48px; border-radius: 14px; border: 2px solid var(--accent); font-size: 0.9rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 0.6rem; transition: transform 0.12s; }
+        .btn:active { transform: scale(0.97); }
+        .btn:disabled { opacity: 0.5; cursor: default; }
+        .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(18,60,243,0.28); }
+        .btn-outline { background: var(--surface); color: var(--accent); }
+        .result { font-size: 1.15rem; font-weight: 800; color: var(--navy); min-height: 1.8rem; margin: 0.5rem 0 0.2rem; }
+
+        /* ══════════ TIC TAC TOE ══════════ */
+        .field-label { text-align: left; font-size: 0.68rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin: 0.4rem 0; }
+        .size-list { display: grid; gap: 0.5rem; margin-bottom: 0.8rem; }
+        .size-opt { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 0.9rem; border-radius: 14px; border: 2px solid var(--border-strong); background: var(--bg); color: var(--text); cursor: pointer; text-align: left; }
+        .size-opt small { display: block; font-size: 0.62rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+        .size-opt strong { font-size: 1.1rem; }
+        .size-opt em { font-style: normal; font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); }
+        .size-opt.on { border-color: var(--accent); background: var(--accent-light); }
+        .size-opt.on em { color: var(--accent); }
+        .score-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-bottom: 0.6rem; }
+        .score { background: var(--bg); border-radius: 12px; padding: 0.35rem; font-size: 0.65rem; font-weight: 700; color: var(--text-secondary); }
+        .score b { display: block; font-size: 1.2rem; color: var(--navy); }
+        .ttt-grid { display: grid; gap: 7px; margin: 0.6rem auto 0.2rem; width: 100%; max-width: min(100%, 52vh); }
+        .ttt-cell { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 12px; border: 2px solid var(--border-strong); background: var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .ttt-cell:active { transform: scale(0.94); }
+        .ttt-cell svg { width: 62%; height: 62%; fill: none; stroke-width: 4; stroke-linecap: round; animation: mark 0.18s ease-out; }
+        @keyframes mark { from { transform: scale(0.4); } to { transform: scale(1); } }
+        .ttt-x { color: var(--accent); } .ttt-o { color: #ef4444; }
+        .ttt-cell svg { stroke: currentColor; }
+        .ttt-cell.win { background: #fde68a; border-color: #f59e0b; }
+        .ttt-grid.n7 { gap: 4px; }
+        .ttt-grid.n7 .ttt-cell { border-radius: 7px; border-width: 1px; }
+        .ttt-grid.n7 .ttt-cell svg { width: 74%; height: 74%; stroke-width: 5; }
+        .btn-row { display: flex; gap: 0.6rem; }
+
+        /* ══════════ SPIN THE BOTTLE ══════════ */
+        .spin-stage { width: min(280px, 100%); aspect-ratio: 1; margin: 0 auto; position: relative; }
+        .spin-table { position: absolute; inset: 24px; border-radius: 50%; background: radial-gradient(circle, #c98a4b 0 62%, #a86a32 63% 100%); border: 6px solid #7c4a21; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        #spin-bottle { width: 24%; height: 80%; transition: transform 3.5s cubic-bezier(0.15, 0.7, 0.1, 1); }
+        .seat { position: absolute; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; background: var(--surface); border: 3px solid var(--border-strong); color: var(--navy); z-index: 2; transition: transform 0.25s; }
+        .seat.s0 { top: 0; left: calc(50% - 22px); }
+        .seat.s1 { right: 0; top: calc(50% - 22px); }
+        .seat.s2 { bottom: 0; left: calc(50% - 22px); }
+        .seat.s3 { left: 0; top: calc(50% - 22px); }
+        .seat.pick { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.22); }
+
+        /* ══════════ COIN FLIP ══════════ */
+        .coin-stage { height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; background: var(--bg); border-radius: 18px; padding-bottom: 18px; perspective: 900px; }
+        .coin-lift { width: 130px; height: 130px; }
+        .coin-lift.toss { animation: toss 1.4s ease-in-out; }
+        @keyframes toss { 50% { transform: translateY(-55px) scale(1.08); } }
+        .coin { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 1.4s cubic-bezier(0.25, 0.7, 0.3, 1); cursor: pointer; }
+        .coin-face { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; border: 6px double rgba(255,255,255,0.75); text-shadow: 0 2px 2px rgba(0,0,0,0.25); }
+        .coin-face b { font-size: 3rem; line-height: 1; font-weight: 900; }
+        .coin-face small { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.15em; }
+        .coin-heads { background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 50%, #b45309); }
+        .coin-tails { background: radial-gradient(circle at 35% 30%, #e2e8f0, #94a3b8 50%, #475569); transform: rotateY(180deg); }
+        .coin-shadow { width: 90px; height: 10px; margin-top: 10px; border-radius: 50%; background: rgba(0,0,0,0.15); }
+
+        /* ══════════ LOGIN OVERLAY ══════════ */
+        .login-overlay { position: fixed; inset: 0; background: rgba(13, 43, 78, 0.92); z-index: 2000; display: flex; padding: 0.8rem; overflow-y: auto; }
+        .login-overlay.hidden { display: none; }
+        .login-card { width: 100%; max-width: 360px; margin: auto; background: var(--surface); border-radius: 26px; padding: 1.3rem 1.2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.3); text-align: center; }
+        .login-brand { display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+        .login-brand i { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; font-size: 1rem; }
+        .login-card h2 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-top: 0.5rem; }
+        .login-sub { font-size: 0.72rem; color: var(--text-secondary); }
+        .roll-boxes { display: flex; justify-content: center; gap: 10px; margin: 0.8rem 0; }
+        .roll-boxes b { width: 62px; height: 70px; border-radius: 16px; border: 2px solid var(--border-strong); background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 2.1rem; font-weight: 800; color: var(--navy); }
+        .roll-boxes b.typed { border-color: var(--accent); background: var(--accent-light); }
+        .roll-boxes b.ghost { color: var(--text-muted); opacity: 0.6; }
+        .login-error { font-size: 0.72rem; font-weight: 600; color: #dc2626; background: #fef2f2; border-radius: 10px; padding: 0.45rem; margin-bottom: 0.6rem; display: none; }
+        .login-error.show { display: block; }
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+        .key { height: clamp(46px, 8vh, 60px); border-radius: 16px; border: 1px solid var(--border-strong); border-bottom-width: 4px; background: var(--surface); color: var(--navy); font-size: 1.45rem; font-weight: 700; cursor: pointer; }
+        .key:active { transform: translateY(2px); border-bottom-width: 2px; background: var(--accent-light); }
+        .key.del { color: #dc2626; font-size: 1.2rem; }
+        .key.go { background: var(--accent); border-color: #0b2bb5; color: #fff; }
+        .keypad.busy { opacity: 0.55; pointer-events: none; }
+        .intake-options { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.8rem; }
+        .intake-option { display: flex; align-items: center; gap: 0.8rem; padding: 0.85rem 1rem; border-radius: 14px; border: 2px solid var(--border-strong); background: var(--bg); color: var(--text); cursor: pointer; text-align: left; }
+        .intake-option__circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; color: #fff; }
+        .intake-option__circle.yes { background: #123cf3; } .intake-option__circle.no { background: #ea580c; }
+        .intake-option__body { display: flex; flex-direction: column; }
+        .intake-option__label { font-size: 0.62rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+        .intake-option__name { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+        .intake-back { background: none; border: none; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; margin-top: 0.8rem; }
+
+        .login-brand span b{color:var(--accent)}
+.spin{width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .6s linear infinite;display:inline-block}
+@keyframes rot{to{transform:rotate(360deg)}}
+.key.del,.intake-option__circle,.intake-back{display:flex;align-items:center;justify-content:center;gap:5px}
+.intake-back{margin-left:auto;margin-right:auto}
+:root[data-theme="dark"] .login-error{background:#3f0f0f;color:#fca5a5}
+.pro.free{background:#16a34a;color:#fff}
+.upsell{text-align:right}
+.club .upsell p{font-size:.74rem;line-height:1.3;margin-bottom:5px}
+.upsell a{display:inline-block;font-size:.74rem;font-weight:800;padding:6px 12px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none}
+.profile strong{padding:2px 0}
+.lock{position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:#0d2b4e;color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center}
+.game.locked{position:relative}
+.app .game.locked .lock{top:auto;bottom:32px;right:2px}
+.app.small .game.locked .lock{right:7%}
+.msg{font-size:.92rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.game.locked .tile{filter:grayscale(.65);opacity:.7}
+</style>
+</head>
+<body>
+<div class="phone">
+<header class="top"><h1>66<span>Notes</span></h1><div>
+<a class="round" href="https://66notes.github.io/" target="_blank" rel="noopener" aria-label="Visit 66Notes"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></a>
+<button class="round" id="themeToggle" type="button" aria-label="Switch theme"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<main class="home">
+<div class="club"><div class="club-name"><span class="logo">66<b>Games</b></span><span class="pro free">FREE</span></div><div class="upsell"><p>Want Pro access?<br>You need to purchase it.</p><a href="https://66notes.github.io/#about">Learn more</a></div></div>
+<div class="profile"><span class="avatar"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><strong>Guest</strong></div>
+<div class="apps">
+<div class="app "><button type="button" class="game" data-game="uniescape" data-name="UniEscape"><span class="hot">HOT</span><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#7dd3fc"/><g fill="#fff"><circle cx="18" cy="82" r="13"/><circle cx="36" cy="86" r="16"/><circle cx="58" cy="90" r="13"/><rect y="86" width="100" height="14"/></g><g fill="#22c55e" stroke="#14532d" stroke-width="2.5"><path d="M76-3h18v27H76z"/><path d="M72 22h26v9H72z"/><path d="M76 76h18v27H76z"/><path d="M72 69h26v9H72z"/></g><path d="M5 43h11M3 53h13M7 63h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g transform="translate(45 53) rotate(-8) scale(1.35)"><g stroke="#0f172a" stroke-linejoin="round"><path d="M-15-3L-26-8L-22 0L-26 6L-14 4Z" fill="#2563eb" stroke-width="2.4"/><ellipse rx="19" ry="14.5" fill="#2563eb" stroke-width="2.8"/><ellipse cx="1" cy="4.5" rx="11" ry="6.5" fill="#bfdbfe" stroke="none"/><ellipse cx="-5" cy="2" rx="10" ry="6" transform="rotate(-18 -5 2)" fill="#2563eb" stroke-width="2.3"/><path d="M15-3.5L27.5 1L15 5.5Z" fill="#f97316" stroke="#7c2d12" stroke-width="2.2"/><circle cx="8" cy="-5" r="5.8" fill="#fff" stroke-width="2.2"/><circle cx="10" cy="-5" r="2.3" fill="#0f172a" stroke="none"/><circle cx="10.8" cy="-6" r=".9" fill="#fff" stroke="none"/><path d="M-12-15.5L1-21.5L14-15.5L1-10.5Z" fill="#0f172a" stroke="#020617" stroke-width="1.6"/><path d="M13-15.5L15.5-8.5" stroke="#f59e0b" stroke-width="2"/></g></g></svg></span><span class="app-name">Uni<b>Escape</b></span></button></div>
+<div class="app "><button type="button" class="game locked" data-game="uno" data-name="UNO"><span class="hot">HOT</span><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#dc2626"/><g transform="rotate(-24 50 92)"><rect x="31" y="18" width="38" height="58" rx="7" fill="#2563eb" stroke="#fff" stroke-width="3.5"/></g><g transform="rotate(24 50 92)"><rect x="31" y="18" width="38" height="58" rx="7" fill="#16a34a" stroke="#fff" stroke-width="3.5"/></g><g transform="rotate(0 50 92)"><rect x="31" y="18" width="38" height="58" rx="7" fill="#f59e0b" stroke="#fff" stroke-width="3.5"/><circle cx="50" cy="47" r="14" fill="#fff"/><text x="50" y="54" text-anchor="middle" font-size="19" font-weight="900" fill="#f59e0b" font-family="system-ui,Arial">+4</text></g></svg></span><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="app-name">UNO</span></button></div>
+<div class="app small"><button type="button" class="game locked" data-game="carrom" data-name="Carrom"><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#8a4f24"/><rect x="9" y="9" width="82" height="82" rx="6" fill="#f2cf93"/><g fill="#2b1608"><circle cx="18" cy="18" r="8"/><circle cx="82" cy="18" r="8"/><circle cx="18" cy="82" r="8"/><circle cx="82" cy="82" r="8"/></g><circle cx="50" cy="45" r="22" fill="none" stroke="#b45309" stroke-width="2"/><g stroke="#2b1608" stroke-width="2"><circle cx="50" cy="32" r="7" fill="#fff"/><circle cx="38" cy="51" r="7" fill="#fff"/><circle cx="62" cy="51" r="7" fill="#1f2937"/><circle cx="50" cy="45" r="7" fill="#e11d48"/></g><circle cx="50" cy="77" r="10" fill="#123cf3" stroke="#fff" stroke-width="3"/></svg></span><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="app-name">Carrom</span></button></div>
+<div class="app "><button type="button" class="game" data-game="ludo" data-name="Ludo"><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fff"/><path fill="#ef4444" d="M0 0h50v50H0z"/><path fill="#22c55e" d="M50 0h50v50H50z"/><path fill="#facc15" d="M50 50h50v50H50z"/><path fill="#2563eb" d="M0 50h50v50H0z"/><g fill="#fff"><circle cx="19" cy="19" r="10"/><circle cx="81" cy="19" r="10"/><circle cx="19" cy="81" r="10"/><circle cx="81" cy="81" r="10"/></g><g transform="rotate(-10 50 50)"><rect x="27" y="27" width="46" height="46" rx="11" fill="#fff" stroke="#0f172a" stroke-width="3.5"/><g fill="#0f172a"><circle cx="39" cy="39" r="5"/><circle cx="61" cy="39" r="5"/><circle cx="50" cy="50" r="5"/><circle cx="39" cy="61" r="5"/><circle cx="61" cy="61" r="5"/></g></g></svg></span><span class="app-name">Ludo</span></button><span class="chip">2 Player</span></div>
+<div class="app "><button type="button" class="game locked" data-game="chess" data-name="Chess"><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#dbeafe"/><g fill="#60a5fa"><path d="M25 0h25v25h-25z"/><path d="M75 0h25v25h-25z"/><path d="M0 25h25v25h-25z"/><path d="M50 25h25v25h-25z"/><path d="M25 50h25v25h-25z"/><path d="M75 50h25v25h-25z"/><path d="M0 75h25v25h-25z"/><path d="M50 75h25v25h-25z"/></g><g fill="#fff" stroke="#0b1f4d" stroke-width="3.5" stroke-linejoin="round"><path d="M33 76C33 60 52 56 52 45L38 51L28 43C34 33 40 22 54 19L58 9L65 20C77 27 79 48 70 76Z"/><rect x="25" y="75" width="53" height="13" rx="5"/></g><circle cx="53" cy="31" r="3.5" fill="#0b1f4d"/></svg></span><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="app-name">Chess</span></button></div>
+<div class="app "><button type="button" class="game" data-game="snake" data-name="Snake Ludo"><span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#16a34a"/><g stroke="#fde68a" stroke-width="5" stroke-linecap="round"><path d="M12 86L38 14M34 92L60 20M19 72l22 8M25 55l22 8M31 38l22 8M37 22l22 8"/></g><path d="M84 92C54 90 52 70 74 62C92 54 88 36 68 34" fill="none" stroke="#7c2d12" stroke-width="15" stroke-linecap="round"/><path d="M84 92C54 90 52 70 74 62C92 54 88 36 68 34" fill="none" stroke="#fb923c" stroke-width="9" stroke-linecap="round"/><circle cx="66" cy="32" r="13" fill="#fb923c" stroke="#7c2d12" stroke-width="3"/><g fill="#fff"><circle cx="62" cy="28" r="4"/><circle cx="73" cy="30" r="4"/></g><g fill="#0f172a"><circle cx="61" cy="28" r="2"/><circle cx="72" cy="30" r="2"/></g><path d="M56 40l-8 8m0 0v-5m0 5h5" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><span class="app-name">Snake Ludo</span></button></div>
+</div>
+<div class="extras">
+<span class="extras-tag">EXTRAS</span>
+<div class="dock">
+<button type="button" onclick="openCoinFlip()"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#f59e0b" stroke="#92400e" stroke-width="3"/><circle cx="24" cy="24" r="11" fill="#fde68a"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#92400e" font-family="system-ui,Arial">H</text></svg></span>Coin Toss</button>
+<button type="button" onclick="openSpinBottle()"><span><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)"><rect x="20" y="3" width="8" height="7" rx="2" fill="#ef4444"/><path d="M21 9h6v8c0 4 6 5 6 11v13q0 4-4 4H19q-4 0-4-4V28c0-6 6-7 6-11z" fill="#16a34a"/><rect x="15" y="29" width="18" height="9" fill="#fef3c7"/></g></svg></span>Bottle Spin 4P</button>
+<button type="button" onclick="openTicTacToe()"><span><svg viewBox="0 0 80 48" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M10 13l22 22M32 13L10 35" stroke="#123cf3"/><circle cx="58" cy="24" r="12" stroke="#ef4444"/></svg></span>Tic Tac Toe</button>
+</div>
+</div>
+</main>
+
+<div class="modal-overlay" id="modal-info"><div class="modal-box">
+<div class="modal-header"><div class="modal-title" id="infoTitle"></div><button class="close-btn" onclick="closeModal('modal-info')" aria-label="Close"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="msg" id="infoText"></p>
+<a class="btn btn-primary" id="infoLearn" href="https://66notes.github.io/#about">Check out how</a>
+</div></div>
+</div>
+
+<!-- ══════════ COIN FLIP MODAL ══════════ -->
+    <div class="modal-overlay" id="modal-coin">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Coin Flip</div>
+                <button class="close-btn" onclick="closeModal('modal-coin')" aria-label="Close"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="coin-stage">
+                <div class="coin-lift" id="coinLift">
+                    <div class="coin" id="coin" onclick="flipCoin()">
+                        <div class="coin-face coin-heads"><b>H</b><small>HEADS</small></div>
+                        <div class="coin-face coin-tails"><b>T</b><small>TAILS</small></div>
+                    </div>
+                </div>
+                <div class="coin-shadow"></div>
+            </div>
+            <div class="result" id="coinResult">Tap the coin to flip</div>
+            <div class="score-row" style="grid-template-columns:1fr 1fr">
+                <div class="score">HEADS<b id="countH">0</b></div>
+                <div class="score">TAILS<b id="countT">0</b></div>
+            </div>
+            <button class="btn btn-primary" id="flipBtn" onclick="flipCoin()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg> Flip Coin</button>
+        </div>
+    </div>
+
+    <!-- ══════════ TIC TAC TOE MODAL ══════════ -->
+    <div class="modal-overlay" id="modal-ttt">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Tic-Tac-Toe</div>
+                <button class="close-btn" onclick="closeTTT()" aria-label="Close"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div id="ttt-menu">
+                <div class="field-label">Choose board</div>
+                <div class="size-list" id="ttt-sizes">
+                    <button class="size-opt on" data-n="3"><span><small>Option 1</small><strong>3 × 3</strong></span><em>3 in a row</em></button>
+                    <button class="size-opt" data-n="4"><span><small>Option 2</small><strong>4 × 4</strong></span><em>4 in a row</em></button>
+                    <button class="size-opt" data-n="7"><span><small>Option 3</small><strong>7 × 7</strong></span><em>5 in a row</em></button>
+                </div>
+                <div class="field-label">Play with</div>
+                <button class="btn btn-primary" onclick="startTTT('ai')">Computer</button>
+                <button class="btn btn-outline" onclick="startTTT('friend')">You vs Friend</button>
+            </div>
+            <div id="ttt-game" hidden>
+                <div class="score-row">
+                    <div class="score"><span id="nameX">X</span><b id="scoreX">0</b></div>
+                    <div class="score">Draw<b id="scoreD">0</b></div>
+                    <div class="score"><span id="nameO">O</span><b id="scoreO">0</b></div>
+                </div>
+                <div class="result" id="ttt-status"></div>
+                <div class="ttt-grid" id="ttt-grid"></div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" onclick="resetTTT()">Restart</button>
+                    <button class="btn btn-outline" onclick="showTTTMenu()">Change Board</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ SPIN THE BOTTLE MODAL ══════════ -->
+    <div class="modal-overlay" id="modal-bottle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Spin the Bottle</div>
+                <button class="close-btn" onclick="closeModal('modal-bottle')" aria-label="Close"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="spin-stage">
+                <div class="seat s0">P1</div><div class="seat s1">P2</div><div class="seat s2">P3</div><div class="seat s3">P4</div>
+                <div class="spin-table" onclick="doSpinBottle()">
+                    <svg id="spin-bottle" viewBox="0 0 48 160">
+                        <rect x="16" y="2" width="16" height="14" rx="3" fill="#ef4444"/>
+                        <path d="M18 15h12v32c0 10 14 16 14 32v66q0 13-13 13H17Q4 158 4 145V79c0-16 14-22 14-32z" fill="#15803d"/>
+                        <rect x="4" y="94" width="40" height="38" fill="#fef3c7"/>
+                        <circle cx="24" cy="113" r="9" fill="#ea580c"/>
+                        <rect x="10" y="74" width="5" height="68" rx="2.5" fill="#fff" opacity="0.3"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="result" id="bottle-result">Tap Spin to start</div>
+            <button class="btn btn-primary" onclick="doSpinBottle()" id="spin-btn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg> Spin</button>
+        </div>
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        /* --- THEME --- */
+        (function() {
+            const btn = $('themeToggle');
+            let d = false;
+            try { d = localStorage.getItem('66free_theme') === 'dark'; } catch (e) {}
+            function apply(dark) {
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+                btn.innerHTML = dark ? '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+            }
+            apply(d);
+            btn.onclick = () => { d = !d; apply(d); try { localStorage.setItem('66free_theme', d ? 'dark' : 'light'); } catch (e) {} };
+        })();
+
+        /* --- MODALS GENERAL --- */
+        function openModal(id) { $(id).classList.add('active'); }
+        function closeModal(id) { $(id).classList.remove('active'); }
+
+        /* --- COIN FLIP --- */
+        let coinDeg = 0, flipping = false;
+        const coinCount = { H: 0, T: 0 };
+        function openCoinFlip() { openModal('modal-coin'); }
+        function flipCoin() {
+            if (flipping) return;
+            flipping = true;
+            const isHeads = Math.random() < 0.5;
+            // always finish on the face that matches the result
+            coinDeg = Math.ceil(coinDeg / 360) * 360 + 1800 + (isHeads ? 0 : 180);
+            const lift = $('coinLift');
+            lift.classList.remove('toss'); void lift.offsetWidth; lift.classList.add('toss');
+            $('coin').style.transform = `rotateY(${coinDeg}deg)`;
+            $('coinResult').textContent = 'Flipping...';
+            $('flipBtn').disabled = true;
+            setTimeout(() => {
+                const side = isHeads ? 'H' : 'T';
+                $('count' + side).textContent = ++coinCount[side];
+                $('coinResult').textContent = isHeads ? 'HEADS!' : 'TAILS!';
+                $('flipBtn').disabled = false;
+                flipping = false;
+            }, 1400);
+        }
+
+        /* --- SPIN THE BOTTLE --- */
+        let isSpinning = false, rotation = 0;
+        const seats = () => document.querySelectorAll('.seat');
+        function openSpinBottle() { openModal('modal-bottle'); }
+        function doSpinBottle() {
+            if (isSpinning) return;
+            isSpinning = true;
+            const winner = Math.floor(Math.random() * 4);
+            // land near the chosen player, never on a border between two
+            const target = winner * 90 + Math.floor(Math.random() * 51) - 25;
+            const turns = 5 + Math.floor(Math.random() * 4);
+            rotation = Math.ceil(rotation / 360) * 360 + turns * 360 + target;
+            $('spin-bottle').style.transform = `rotate(${rotation}deg)`;
+            seats().forEach(s => s.classList.remove('pick'));
+            $('bottle-result').textContent = 'Spinning...';
+            $('spin-btn').disabled = true;
+            setTimeout(() => {
+                seats()[winner].classList.add('pick');
+                $('bottle-result').textContent = `Player ${winner + 1}, it's you!`;
+                $('spin-btn').disabled = false;
+                isSpinning = false;
+            }, 3500);
+        }
+
+        /* --- TIC TAC TOE --- */
+        const NEED = { 3: 3, 4: 4, 7: 5 };   // board size : marks in a row to win
+        const MARK = {
+            X: '<svg viewBox="0 0 32 32"><path d="M6 6l20 20M26 6L6 26"/></svg>',
+            O: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/></svg>'
+        };
+        let tttSize = 3, tttMode = 'ai', tttBoard = [], tttLines = [], tttTurn = 'X', tttActive = false, tttTimer = null;
+        let tttScore = { X: 0, O: 0, D: 0 };
+
+        function openTicTacToe() { openModal('modal-ttt'); showTTTMenu(); }
+        function closeTTT() { clearTimeout(tttTimer); closeModal('modal-ttt'); }
+        function showTTTMenu() {
+            clearTimeout(tttTimer);
+            $('ttt-menu').hidden = false;
+            $('ttt-game').hidden = true;
+        }
+        $('ttt-sizes').addEventListener('click', e => {
+            const opt = e.target.closest('.size-opt');
+            if (!opt) return;
+            tttSize = Number(opt.dataset.n);
+            document.querySelectorAll('.size-opt').forEach(o => o.classList.toggle('on', o === opt));
+        });
+
+        function buildLines(n, k) {
+            const lines = [];
+            for (let r = 0; r < n; r++)
+                for (let c = 0; c < n; c++)
+                    for (const [dr, dc] of [[0,1],[1,0],[1,1],[1,-1]]) {
+                        const endR = r + dr * (k - 1), endC = c + dc * (k - 1);
+                        if (endR >= n || endC < 0 || endC >= n) continue;
+                        lines.push(Array.from({ length: k }, (_, i) => (r + dr * i) * n + c + dc * i));
+                    }
+            return lines;
+        }
+
+        function startTTT(mode) {
+            tttMode = mode;
+            tttScore = { X: 0, O: 0, D: 0 };
+            tttLines = buildLines(tttSize, NEED[tttSize]);
+            $('nameX').textContent = mode === 'ai' ? 'You (X)' : 'Player 1 (X)';
+            $('nameO').textContent = mode === 'ai' ? 'Computer (O)' : 'Player 2 (O)';
+            $('ttt-menu').hidden = true;
+            $('ttt-game').hidden = false;
+            const grid = $('ttt-grid');
+            grid.className = 'ttt-grid n' + tttSize;
+            grid.style.gridTemplateColumns = `repeat(${tttSize}, minmax(0, 1fr))`;
+            grid.innerHTML = '';
+            for (let i = 0; i < tttSize * tttSize; i++) {
+                const cell = document.createElement('button');
+                cell.className = 'ttt-cell';
+                cell.setAttribute('aria-label', 'Cell ' + (i + 1));
+                cell.onclick = () => handleTTT(i);
+                grid.appendChild(cell);
+            }
+            resetTTT();
+        }
+
+        function resetTTT() {
+            clearTimeout(tttTimer);
+            tttBoard = Array(tttSize * tttSize).fill('');
+            tttTurn = 'X';
+            tttActive = true;
+            [...$('ttt-grid').children].forEach(c => { c.className = 'ttt-cell'; c.innerHTML = ''; });
+            showScores();
+            showTurn();
+        }
+
+        function showScores() {
+            for (const k of ['X', 'O', 'D']) $('score' + k).textContent = tttScore[k];
+        }
+
+        function showTurn() {
+            $('ttt-status').textContent = tttMode === 'ai'
+                ? (tttTurn === 'X' ? 'Your turn' : 'Computer is thinking...')
+                : `Player ${tttTurn === 'X' ? 1 : 2}'s turn (${tttTurn})`;
+        }
+
+        function handleTTT(i) {
+            if (!tttActive || tttBoard[i] || (tttMode === 'ai' && tttTurn === 'O')) return;
+            placeMark(i);
+            if (tttActive && tttMode === 'ai') tttTimer = setTimeout(() => placeMark(computerMove()), 500);
+        }
+
+        const winningLine = p => tttLines.find(line => line.every(i => tttBoard[i] === p));
+
+        function placeMark(i) {
+            tttBoard[i] = tttTurn;
+            const cell = $('ttt-grid').children[i];
+            cell.classList.add(tttTurn === 'X' ? 'ttt-x' : 'ttt-o');
+            cell.innerHTML = MARK[tttTurn];
+            const line = winningLine(tttTurn);
+            if (line) {
+                line.forEach(j => $('ttt-grid').children[j].classList.add('win'));
+                tttScore[tttTurn]++;
+                return endTTT(tttMode === 'ai'
+                    ? (tttTurn === 'X' ? 'You win!' : 'Computer wins!')
+                    : `Player ${tttTurn === 'X' ? 1 : 2} wins!`);
+            }
+            if (!tttBoard.includes('')) { tttScore.D++; return endTTT('Draw!'); }
+            tttTurn = tttTurn === 'X' ? 'O' : 'X';
+            showTurn();
+        }
+
+        // Computer: win if possible, else block, else pick the most useful cell
+        function computerMove() {
+            const empty = tttBoard.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+            for (const p of ['O', 'X']) {
+                for (const i of empty) {
+                    tttBoard[i] = p;
+                    const wins = winningLine(p);
+                    tttBoard[i] = '';
+                    if (wins) return i;
+                }
+            }
+            let best = empty[0], bestScore = -1;
+            for (const i of empty) {
+                let score = Math.random() * 2;
+                for (const line of tttLines) {
+                    if (!line.includes(i)) continue;
+                    const o = line.filter(j => tttBoard[j] === 'O').length;
+                    const x = line.filter(j => tttBoard[j] === 'X').length;
+                    if (!x) score += 4 ** o;
+                    if (!o) score += 3.5 ** x;
+                }
+                if (score > bestScore) { best = i; bestScore = score; }
+            }
+            return best;
+        }
+
+        function endTTT(msg) {
+            tttActive = false;
+            showScores();
+            $('ttt-status').textContent = msg;
+        }
+    
+        /* --- GAMES --- */
+        // free games open in their free mode; every other game is locked
+        const FREE_GAMES = { uniescape: 'uniescape.html?free=1', ludo: 'ludo.html?free=1', snake: 'snakeludo.html?free=1' };
+
+        document.querySelectorAll('.game').forEach(btn => btn.onclick = () => {
+            const { game, name } = btn.dataset;
+            if (FREE_GAMES[game]) { location.href = FREE_GAMES[game]; return; }
+            $('infoTitle').textContent = name + ' is waiting';
+            $('infoText').textContent = `You can also play ${name}, but it is locked. Buy 66Notes Pro and ${name} comes free with the subscription. Tell your CR to check it out, or check it yourself.`;
+            openModal('modal-info');
+        });
+    </script>
+</body>
+</html>
