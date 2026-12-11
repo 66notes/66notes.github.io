@@ -1287,7 +1287,7 @@
           You vs Friend
         </button>
 
-        <button class="btn btn-sapphire" id="fourBtn" onclick="location.href='ludo4.html'">3 or 4 Players</button>
+        <button class="btn btn-sapphire" id="fourBtn" onclick="openGroup()">3 or 4 Players</button>
 
         <button class="btn btn-sapphire" onclick="startAI()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1317,10 +1317,10 @@
       <div class="board-stage" id="board-stage">
         <div class="board-wrapper" id="wrap">
           <div class="board" id="board">
-            <div class="base-blue"><div class="base-inner" id="base-p2"></div></div>
-            <div class="base-green"><div class="base-inner"></div></div>
-            <div class="base-yellow"><div class="base-inner"></div></div>
-            <div class="base-red"><div class="base-inner" id="base-p1"></div></div>
+            <div class="base-blue"><div class="base-inner" id="base-tl"></div></div>
+            <div class="base-green"><div class="base-inner" id="base-tr"></div></div>
+            <div class="base-yellow"><div class="base-inner" id="base-bl"></div></div>
+            <div class="base-red"><div class="base-inner" id="base-br"></div></div>
             <div class="center-home">
               <div class="triangle t-top"></div>
               <div class="triangle t-right"></div>
@@ -1392,6 +1392,64 @@
           </span>
         </div>
         <div class="msg" id="msg-2">Waiting</div>
+      </div>
+
+      <!-- Player 3 Panel -->
+      <div class="panel" id="panel3" hidden>
+        <div class="p-name-row">
+          <span class="turn-pip"></span>
+          <span class="p-name" id="ui-p3">Player 3</span>
+        </div>
+        <div class="dice-container disabled" id="dice-wrap-3" onclick="handleDiceClick(3)" role="button" aria-label="Roll Player 3 Dice">
+          <div class="dice-cube" id="dice-cube-3">
+            <div class="dice-face f1"><div class="dot"></div></div>
+            <div class="dice-face f2"><div class="dot"></div><div class="dot"></div></div>
+            <div class="dice-face f3"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <div class="dice-face f4"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <div class="dice-face f5"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <div class="dice-face f6"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          </div>
+        </div>
+        <div class="tracker-box">
+          <span class="tracker-item play">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M7 20c0-3.8 2.2-7 5-7s5 3.2 5 7H7z"/></svg>
+            <b id="track-p3-play">0</b>/2
+          </span>
+          <span class="tracker-item home">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18L5 8l4.5 3.8L12 5.5l2.5 6.3L19 8l2 10H3z"/></svg>
+            <b id="track-p3-home">0</b>/2
+          </span>
+        </div>
+        <div class="msg" id="msg-3">Waiting</div>
+      </div>
+
+      <!-- Player 4 Panel -->
+      <div class="panel" id="panel4" hidden>
+        <div class="p-name-row">
+          <span class="turn-pip"></span>
+          <span class="p-name" id="ui-p4">Player 4</span>
+        </div>
+        <div class="dice-container disabled" id="dice-wrap-4" onclick="handleDiceClick(4)" role="button" aria-label="Roll Player 4 Dice">
+          <div class="dice-cube" id="dice-cube-4">
+            <div class="dice-face f1"><div class="dot"></div></div>
+            <div class="dice-face f2"><div class="dot"></div><div class="dot"></div></div>
+            <div class="dice-face f3"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <div class="dice-face f4"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <div class="dice-face f5"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <div class="dice-face f6"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          </div>
+        </div>
+        <div class="tracker-box">
+          <span class="tracker-item play">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M7 20c0-3.8 2.2-7 5-7s5 3.2 5 7H7z"/></svg>
+            <b id="track-p4-play">0</b>/2
+          </span>
+          <span class="tracker-item home">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18L5 8l4.5 3.8L12 5.5l2.5 6.3L19 8l2 10H3z"/></svg>
+            <b id="track-p4-home">0</b>/2
+          </span>
+        </div>
+        <div class="msg" id="msg-4">Waiting</div>
       </div>
 
       <!-- Controls Bar: Focal P View Button + Restart + Exit + Compact SFX -->
@@ -1679,7 +1737,213 @@ const Hub = (() => {
     });
   }
 
-  return { FREE, me, VIEWS, friend, pickView, saved, save, isOpen };
+  /* ───────── 3 or 4 players ───────── */
+  const ORDER = ['tl', 'tr', 'br', 'bl'];                    // turns to choose, clockwise
+  const ON_SCREEN = ['tl', 'tr', 'bl', 'br'];
+  const CORNER_COLOUR = { tl: '#0ea5e9', tr: '#16a34a', br: '#e11d48', bl: '#d99a06' };
+
+  function seatScreen() {
+    const el = document.createElement('div');
+    el.className = 'seat-screen';
+    el.innerHTML = '<div class="seat-grid"></div><div class="seat-foot"></div>';
+    document.body.appendChild(el);
+    return [el, el.firstChild, el.lastChild];
+  }
+  const make = (parent, tag, cls, text) => {
+    const n = document.createElement(tag);
+    n.className = cls; n.textContent = text || '';
+    parent.appendChild(n);
+    return n;
+  };
+
+  // step 1: the logged-in player is already in, friends are added by ID
+  function askIds() {
+    return new Promise(resolve => {
+      const [el, card] = overlay();
+      const names = [me.name];
+      let id = '', checking = false;
+      const finish = result => { document.removeEventListener('keydown', keys); el.remove(); resolve(result); };
+      const error = msg => { const e = card.querySelector('.hub-err'); e.textContent = msg; e.hidden = false; };
+
+      function entry() {
+        card.innerHTML = `<h2>Add Players</h2><p class="hub-sub">Enter friend ${names.length}'s ID (5 means 005)</p>
+          <div class="hub-names"></div>
+          <div class="hub-boxes"><b></b><b></b><b></b></div><div class="hub-err" hidden></div>
+          <div class="hub-keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map(k =>
+            `<button type="button" class="hub-key ${k.length > 1 ? k : ''}" data-k="${k}">${k === 'del' ? icon(DEL, 26) : k === 'ok' ? 'OK' : k}</button>`).join('')}</div>
+          ${names.length === 3 ? '<button type="button" class="hub-btn go">Play with 3</button>' : ''}
+          <button type="button" class="hub-btn ghost">Cancel</button>`;
+        names.forEach((n, i) => make(card.querySelector('.hub-names'), 'span', '', `P${i + 1} ${n}`));
+        card.querySelectorAll('.hub-key').forEach(b => b.onclick = () => press(b.dataset.k));
+        card.querySelector('.ghost').onclick = () => finish(null);
+        const go = card.querySelector('.go');
+        if (go) go.onclick = () => finish(names);
+        id = '';
+      }
+      function press(k) {
+        if (checking || !card.querySelector('.hub-keys')) return;
+        if (k === 'ok') return submit();
+        card.querySelector('.hub-err').hidden = true;
+        if (k === 'del') id = id.slice(0, -1);
+        else if (id.length < 3) id += k;
+        const shown = id ? id.padStart(3, '0') : '';
+        card.querySelectorAll('.hub-boxes b').forEach((box, i) => { box.textContent = shown[i] || ''; });
+      }
+      function add(name) {
+        if (names.includes(name)) { entry(); return error(name + ' is already in'); }
+        names.push(name);
+        if (names.length === 4) return finish(names);
+        entry();
+      }
+      async function submit() {
+        if (!id) return error('Enter an ID number');
+        const value = id.padStart(3, '0');
+        if (value === '138') return shared();
+        checking = true;
+        await studentsReady;
+        checking = false;
+        if (!el.isConnected) return;
+        if (!STUDENTS[value]) return error('ID not found!');
+        add(STUDENTS[value]);
+      }
+      function shared() {
+        card.innerHTML = `<h2>Who is it?</h2><p class="hub-sub">ID 138 is shared</p>
+          <button type="button" class="hub-btn" data-name="Aion">Aion</button>
+          <button type="button" class="hub-btn alt" data-name="Maria">Maria</button>`;
+        card.querySelectorAll('[data-name]').forEach(b => b.onclick = () => add(b.dataset.name));
+      }
+      function keys(e) {
+        if (/^[0-9]$/.test(e.key)) press(e.key);
+        else if (e.key === 'Backspace') press('del');
+        else if (e.key === 'Enter') { e.preventDefault(); press('ok'); }
+        else if (e.key === 'Escape') finish(null);
+      }
+      document.addEventListener('keydown', keys);
+      entry();
+      document.activeElement && document.activeElement.blur();
+    });
+  }
+
+  // step 2: each corner chooses its own name; the last one is filled in
+  function pickCorners(names) {
+    return new Promise(resolve => {
+      const [el, grid, foot] = seatScreen();
+      const order = ORDER.slice(0, names.length);
+      const taken = {};
+      let left = names.slice(), turn = 0;
+      const finish = result => { el.remove(); resolve(result); };
+      make(foot, 'button', 'seat-btn ghost', 'Cancel').onclick = () => finish(null);
+
+      function draw() {
+        grid.textContent = '';
+        ON_SCREEN.forEach(k => {
+          const box = make(grid, 'div', 'seat-box' + (k[0] === 't' ? ' flip' : '') + (order[turn] === k ? ' on' : ''));
+          box.style.setProperty('--c', CORNER_COLOUR[k]);
+          if (taken[k]) make(box, 'strong', '', taken[k]);
+          else if (!order.includes(k)) make(box, 'p', '', 'Empty');
+          else if (order[turn] !== k) make(box, 'p', '', 'Wait for your turn');
+          else {
+            make(box, 'h3', '', 'Choose your name');
+            left.forEach(n => { make(box, 'button', 'seat-name', n).onclick = () => take(n); });
+          }
+        });
+      }
+      function take(name) {
+        if (!left.includes(name)) return;
+        taken[order[turn++]] = name;
+        left.splice(left.indexOf(name), 1);
+        if (left.length === 1) taken[order[turn++]] = left.pop();
+        draw();
+        if (!left.length) setTimeout(() => { if (el.isConnected) finish(order.map(k => ({ corner: k, name: taken[k] }))); }, 1100);
+      }
+      draw();
+    });
+  }
+
+  async function group() {
+    if (FREE || isOpen()) return null;
+    const names = await askIds();
+    return names ? pickCorners(names) : null;
+  }
+
+  // the P screen: drag a name onto another corner (or tap one, then tap where it goes)
+  let arranging = false;
+  function arrange(people) {
+    if (arranging) return Promise.resolve(null);
+    arranging = true;
+    return new Promise(resolve => {
+      const [el, grid, foot] = seatScreen();
+      const seats = {};
+      people.forEach(x => { seats[x.corner] = x; });
+      let picked = null;
+      const finish = result => { arranging = false; el.remove(); resolve(result); };
+      make(foot, 'p', 'seat-help', 'Drag a name to another corner');
+      make(foot, 'button', 'seat-btn', 'Done').onclick = () => finish(ORDER.filter(k => seats[k]).map(k => ({ p: seats[k].p, corner: k })));
+      make(foot, 'button', 'seat-btn ghost', 'Cancel').onclick = () => finish(null);
+
+      function swap(a, b) {
+        picked = null;
+        if (a !== b) {
+          const x = seats[a], y = seats[b];
+          delete seats[a]; delete seats[b];
+          if (x) seats[b] = x;
+          if (y) seats[a] = y;
+        }
+        draw();
+      }
+      function draw() {
+        grid.textContent = '';
+        ON_SCREEN.forEach(k => {
+          const box = make(grid, 'div', 'seat-box' + (k[0] === 't' ? ' flip' : '') + (picked === k ? ' on' : ''));
+          box.dataset.k = k;
+          box.style.setProperty('--c', seats[k] ? seats[k].colour : '#94a3b8');
+          box.onclick = () => { if (picked) swap(picked, k); };
+          if (!seats[k]) return make(box, 'p', '', 'Empty');
+          const chip = make(box, 'div', 'seat-chip', seats[k].name);
+          chip.onpointerdown = e => drag(e, k, chip);
+        });
+      }
+      function drag(e, k, chip) {
+        e.preventDefault();
+        const x0 = e.clientX, y0 = e.clientY;
+        let ghost = null, over = null;
+        const move = ev => {
+          if (!ghost) {
+            if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
+            ghost = make(el, 'div', 'seat-chip ghost-chip', chip.textContent);
+            ghost.style.background = seats[k].colour;
+            chip.style.opacity = '.3';
+          }
+          ghost.style.transform = `translate(${ev.clientX}px, ${ev.clientY}px) translate(-50%, -50%)`;
+          const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+          const box = hit && hit.closest('.seat-box');
+          if (over && over !== box) over.classList.remove('on');
+          over = box;
+          if (over) over.classList.add('on');
+        };
+        const up = ev => {
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+          window.removeEventListener('pointercancel', up);
+          if (ghost) {
+            ghost.remove();
+            if (ev.type === 'pointerup' && over) swap(k, over.dataset.k); else draw();
+          } else if (picked) swap(picked, k);
+          else { picked = k; draw(); }
+          // the click that follows this release must not swap a second time
+          const stop = c => c.stopPropagation();
+          el.addEventListener('click', stop, { capture: true, once: true });
+          setTimeout(() => el.removeEventListener('click', stop, true), 50);
+        };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', up);
+        window.addEventListener('pointercancel', up);
+      }
+      draw();
+    });
+  }
+
+  return { FREE, me, VIEWS, friend, group, arrange, pickView, saved, save, isOpen: () => isOpen() || !!document.querySelector('.seat-screen') };
 })();
 </script>
 
@@ -2179,12 +2443,17 @@ const Hub = (() => {
     const me = Hub.me;
     const COLORS = {
       1: { main: '#e11d48', soft: '#ff8da1', glow: 'rgba(225, 29, 72, 0.42)' },
-      2: { main: '#0ea5e9', soft: '#7dd3fc', glow: 'rgba(14, 165, 233, 0.42)' }
+      2: { main: '#0ea5e9', soft: '#7dd3fc', glow: 'rgba(14, 165, 233, 0.42)' },
+      3: { main: '#16a34a', soft: '#86efac', glow: 'rgba(22, 163, 74, 0.42)' },
+      4: { main: '#d99a06', soft: '#fcd34d', glow: 'rgba(217, 154, 6, 0.42)' }
     };
 
     let mode = '';
     let p1Name = me.name;
     let p2Name = 'Friend';
+    let groupNames = {};                      // 3 or 4 players: player number -> name
+    let roster = [1, 2];                      // players in this match, in turn order
+    let cornerOf = { 1: 'br', 2: 'tl' };      // which corner of the board each player owns
     let turn = 1;
     let isRolling = false;
     let hasRolled = false;
@@ -2213,22 +2482,39 @@ const Hub = (() => {
     ];
 
     const CENTRE = { r: 7, c: 7 };
-    const RED_HOME  = [{r:7,c:13},{r:7,c:12},{r:7,c:11},{r:7,c:10},{r:7,c:9},CENTRE];
-    const BLUE_HOME = [{r:7,c:1},{r:7,c:2},{r:7,c:3},{r:7,c:4},{r:7,c:5},CENTRE];
+    const line = f => [1, 2, 3, 4, 5].map(f).concat(CENTRE);
+    const from = i => [...LOOP.slice(i), ...LOOP.slice(0, i)].slice(0, 51);
+    const CORNERS = {
+      tl: { start: 0,  base: '.base-blue',   tri: '.t-left',   first: [6, 1],  path: from(0).concat(line(i => ({ r: 7, c: i }))) },
+      tr: { start: 13, base: '.base-green',  tri: '.t-top',    first: [1, 8],  path: from(13).concat(line(i => ({ r: i, c: 7 }))) },
+      br: { start: 26, base: '.base-red',    tri: '.t-right',  first: [8, 13], path: from(26).concat(line(i => ({ r: 7, c: 14 - i }))) },
+      bl: { start: 39, base: '.base-yellow', tri: '.t-bottom', first: [13, 6], path: from(39).concat(line(i => ({ r: 14 - i, c: 7 }))) }
+    };
+    const CLOCKWISE = ['tl', 'tr', 'br', 'bl'];
+    const COLOUR_NAME = { 1: 'red', 2: 'blue', 3: 'green', 4: 'yellow' };
+    const PAINT = { red: ['#eb2d46', '#ab1429'], blue: ['#1b8ce8', '#085ea6'], green: ['#14ad57', '#097337'], yellow: ['#f5c31e', '#c99205'] };
+    const pathOf = p => CORNERS[cornerOf[p]].path;
 
-    const P1_PATH = [...LOOP.slice(26), ...LOOP.slice(0, 26)].slice(0, 51).concat(RED_HOME);
-    const P2_PATH = LOOP.slice(0, 51).concat(BLUE_HOME);
+    // each corner takes the colour of the player who sits there
+    function colourOfCorners() {
+      const map = {};
+      roster.forEach(p => { map[cornerOf[p]] = COLOUR_NAME[p]; });
+      const spare = mode === 'group'
+        ? Object.values(COLOUR_NAME).filter(c => !Object.values(map).includes(c))
+        : ['green', 'yellow'];
+      CLOCKWISE.forEach(k => { if (!map[k]) map[k] = spare.shift(); });
+      return map;
+    }
     const HOME_INDEX = 56;
     const SAFE_SPOTS = [0, 8, 13, 21, 26, 34, 39, 47];
 
-    let p1Pawns = [-1, -1];
-    let p2Pawns = [-1, -1];
+    let pawns = { 1: [-1, -1], 2: [-1, -1] };
 
     const later = (fn, ms) => { const id = game; setTimeout(() => { if (id === game) fn(); }, ms); };
-    const nameOf = p => p === 1 ? p1Name : p2Name;
+    const nameOf = p => mode === 'group' ? groupNames[p] : p === 1 ? p1Name : p2Name;
     const isFace = () => G66.VIEWS[view].face;
     const seatOf = p => G66.VIEWS[view].seats[p - 1];
-    const turnedAround = p => isFace() && seatOf(mode === 'ai' ? 1 : p) === 'top';
+    const turnedAround = p => mode === 'group' ? cornerOf[p][0] === 't' : isFace() && seatOf(mode === 'ai' ? 1 : p) === 'top';
     const BOARD_ANGLE = { 'face-bottom': 0, 'face-top': 180, 'side-left': 90, 'side-right': 0 };
 
     function showScreen(id) {
@@ -2254,6 +2540,8 @@ const Hub = (() => {
     async function begin(kind, opponent, chosen) {
       mode = kind;
       p2Name = opponent;
+      roster = [1, 2];
+      cornerOf = { 1: 'br', 2: 'tl' };
       view = chosen;
       showScreen('game-screen');
       applyView(false);
@@ -2269,11 +2557,36 @@ const Hub = (() => {
       G66.banner(`${nameOf(turn)} starts!`, { color: COLORS[turn].main, flip: turnedAround(turn) });
     }
 
+    async function openGroup() {
+      if (Hub.FREE) return;
+      SFX.click();
+      const list = await Hub.group();                 // [{ name, corner }]
+      if (!list) return;
+      mode = 'group';
+      groupNames = {};
+      cornerOf = {};
+      list.forEach(({ name, corner }) => {
+        // the colour that normally lives in that corner
+        const p = { br: 1, tl: 2, tr: 3, bl: 4 }[corner];
+        groupNames[p] = name;
+        cornerOf[p] = corner;
+      });
+      roster = Object.keys(groupNames).map(Number);
+      sortRoster();
+      view = 'face-bottom';
+      showScreen('game-screen');
+      applyView(false);
+      newGame();
+      G66.banner(`${nameOf(turn)} starts!`, { color: COLORS[turn].main, flip: turnedAround(turn) });
+    }
+
+    const sortRoster = () => roster.sort((a, b) => CLOCKWISE.indexOf(cornerOf[a]) - CLOCKWISE.indexOf(cornerOf[b]));
+
     function newGame(waitForIntro) {
       game++;
-      p1Pawns = [-1, -1];
-      p2Pawns = [-1, -1];
-      turn = 1;
+      pawns = {};
+      roster.forEach(p => { pawns[p] = [-1, -1]; });
+      turn = mode === 'group' ? roster[0] : 1;
       hasRolled = false;
       isRolling = false;
       isSelecting = false;
@@ -2283,7 +2596,8 @@ const Hub = (() => {
       ready = waitForIntro !== true;
       document.querySelectorAll('.ghost').forEach(g => g.remove());
       $('win-overlay').classList.remove('active');
-      [1, 2].forEach(p => {
+      [1, 2, 3, 4].forEach(p => {
+        $('panel' + p).hidden = !roster.includes(p);
         $('track-p' + p + '-play').textContent = '';
         $('track-p' + p + '-home').textContent = '';
         delete $('ui-p' + p).dataset.key;
@@ -2297,18 +2611,22 @@ const Hub = (() => {
     function applyView(animate) {
       const screen = $('game-screen');
       const wrap = $('wrap');
-      screen.classList.toggle('face', isFace());
-      screen.classList.toggle('side', !isFace());
+      const group = mode === 'group';
+      screen.classList.toggle('group', group);
+      screen.classList.toggle('face', !group && isFace());
+      screen.classList.toggle('side', group || !isFace());
 
-      [1, 2].forEach(p => {
+      [1, 2, 3, 4].forEach(p => {
         const panel = $('panel' + p);
-        panel.style.gridArea = seatOf(p);
+        panel.hidden = !roster.includes(p);
+        if (panel.hidden) return;
+        panel.style.gridArea = group ? cornerOf[p] : seatOf(p);
         panel.style.setProperty('--c', COLORS[p].main);
         panel.style.setProperty('--c-soft', COLORS[p].soft);
         panel.style.setProperty('--c-glow', COLORS[p].glow);
       });
 
-      const change = ((BOARD_ANGLE[view] - angle) % 360 + 540) % 360 - 180;
+      const change = (((group ? 0 : BOARD_ANGLE[view]) - angle) % 360 + 540) % 360 - 180;
       angle += change;
 
       if (animate && change) {
@@ -2322,17 +2640,32 @@ const Hub = (() => {
       $('board').style.setProperty('--unturn', -angle + 'deg');
 
       document.querySelectorAll('.pawn:not(.ghost)').forEach(el => {
-        el.style.rotate = pawnTurn(el.classList.contains('pawn-p1') ? 1 : 2) + 'deg';
+        el.style.rotate = pawnTurn(+el.id.charAt(6)) + 'deg';
       });
     }
 
     async function changeView() {
       if (!ready || Hub.FREE) return;
       SFX.click();
+      if (mode === 'group') return moveSeats();
       const chosen = await G66.pickView(p1Name, p2Name, view);
       if (!chosen) return;
       view = chosen;
       applyView(true);
+      updateTurnUI();
+    }
+
+    // P in a 3 or 4 player match: drag names between the four corners
+    async function moveSeats() {
+      if (isRolling || isSelecting === 'moving' || Hub.isOpen()) return;
+      const id = game;
+      const people = roster.map(p => ({ p, name: groupNames[p], corner: cornerOf[p], colour: COLORS[p].main }));
+      const placed = await Hub.arrange(people);
+      if (!placed || id !== game) return;
+      placed.forEach(x => { cornerOf[x.p] = x.corner; });
+      sortRoster();
+      applyView(false);
+      buildGrid();
       updateTurnUI();
     }
 
@@ -2343,7 +2676,7 @@ const Hub = (() => {
     async function askRestart() {
       if (!ready) return;
       SFX.click();
-      if (over || await G66.confirmDialog('Restart Match?', 'Reset both players back to base?', 'Restart')) {
+      if (over || await G66.confirmDialog('Restart Match?', 'Send every token back to base?', 'Restart')) {
         newGame();
       }
     }
@@ -2369,6 +2702,15 @@ const Hub = (() => {
     function buildGrid() {
       const board = $('board');
       document.querySelectorAll('.cell').forEach(c => c.remove());
+      const colours = colourOfCorners();
+      CLOCKWISE.forEach(k => {
+        const [light, deep] = PAINT[colours[k]];
+        const base = board.querySelector(CORNERS[k].base);
+        base.style.background = `linear-gradient(135deg, ${light} 0%, ${deep} 100%)`;
+        base.style.setProperty('--base', `var(--${colours[k]})`);
+        base.style.setProperty('--base-deep', `var(--${colours[k]}-deep)`);
+        board.querySelector(CORNERS[k].tri).style.background = `linear-gradient(${{ tl: 90, tr: 180, br: 270, bl: 0 }[k]}deg, ${light} 0%, ${deep} 100%)`;
+      });
 
       for (let r = 0; r < 15; r++) {
         for (let c = 0; c < 15; c++) {
@@ -2383,15 +2725,11 @@ const Hub = (() => {
           cell.id = `cell-${r}-${c}`;
           cell.style.gridArea = `${r + 1} / ${c + 1}`;
 
-          if (r === 6 && c === 1) cell.classList.add('start-blue');
-          if (r === 1 && c === 8) cell.classList.add('start-green');
-          if (r === 8 && c === 13) cell.classList.add('start-red');
-          if (r === 13 && c === 6) cell.classList.add('start-yellow');
-
-          if (r === 7 && c >= 1 && c <= 5) cell.classList.add('home-path-blue');
-          if (r === 7 && c >= 9 && c <= 13) cell.classList.add('home-path-red');
-          if (c === 7 && r >= 1 && r <= 5) cell.classList.add('home-path-green');
-          if (c === 7 && r >= 9 && r <= 13) cell.classList.add('home-path-yellow');
+          CLOCKWISE.forEach(k => {
+            const { first, path } = CORNERS[k];
+            if (r === first[0] && c === first[1]) cell.classList.add('start-' + colours[k]);
+            if (path.slice(51, 56).some(s => s.r === r && s.c === c)) cell.classList.add('home-path-' + colours[k]);
+          });
 
           if (SAFE_SPOTS.some(i => LOOP[i].r === r && LOOP[i].c === c)) {
             cell.classList.add('safe');
@@ -2435,19 +2773,18 @@ const Hub = (() => {
 
         if (pathIndex === -1) {
           p.classList.add('pawn-base');
-          $('base-p' + player).children[pIdx].appendChild(p);
+          $('base-' + cornerOf[player]).children[pIdx].appendChild(p);
           return;
         }
 
         if (pathIndex >= HOME_INDEX) return;
 
-        const { r, c } = (player === 1 ? P1_PATH : P2_PATH)[pathIndex];
+        const { r, c } = pathOf(player)[pathIndex];
         const cell = $(`cell-${r}-${c}`);
         if (cell) cell.appendChild(p);
       };
 
-      p1Pawns.forEach((pos, idx) => placePawn(pos, 1, idx));
-      p2Pawns.forEach((pos, idx) => placePawn(pos, 2, idx));
+      roster.forEach(player => pawns[player].forEach((pos, idx) => placePawn(pos, player, idx)));
 
       document.querySelectorAll('.cell').forEach(cell => {
         const group = cell.querySelectorAll('.pawn');
@@ -2460,16 +2797,16 @@ const Hub = (() => {
         });
       });
 
-      [[1, p1Pawns], [2, p2Pawns]].forEach(([p, pawns]) => {
-        setCount(`track-p${p}-play`, pawns.filter(x => x >= 0 && x < HOME_INDEX).length);
-        setCount(`track-p${p}-home`, pawns.filter(x => x === HOME_INDEX).length);
+      roster.forEach(p => {
+        setCount(`track-p${p}-play`, pawns[p].filter(x => x >= 0 && x < HOME_INDEX).length);
+        setCount(`track-p${p}-home`, pawns[p].filter(x => x === HOME_INDEX).length);
       });
     }
 
     /* =========================================================================
        6. DICE, UTILITY AI & STEP-BY-STEP MOVEMENT
        ========================================================================= */
-    const spin = { 1: { x: 0, y: 0 }, 2: { x: 0, y: 0 } };
+    const spin = { 1: { x: 0, y: 0 }, 2: { x: 0, y: 0 }, 3: { x: 0, y: 0 }, 4: { x: 0, y: 0 } };
     const faceMap = {
       1: { x: 0, y: 0 },
       2: { x: 90, y: 0 },
@@ -2528,15 +2865,15 @@ const Hub = (() => {
       let bestScore = -Infinity;
 
       validMoves.forEach(pIdx => {
-        const start = p2Pawns[pIdx];
+        const start = pawns[2][pIdx];
         const end = start === -1 ? 0 : Math.min(HOME_INDEX, start + dice);
         let score = 0;
 
         if (end < HOME_INDEX && !SAFE_SPOTS.includes(end)) {
-          const targetCell = P2_PATH[end];
-          const canCapture = p1Pawns.some(oppPos => {
+          const targetCell = pathOf(2)[end];
+          const canCapture = pawns[1].some(oppPos => {
             if (oppPos < 0 || oppPos >= HOME_INDEX) return false;
-            const oppCell = P1_PATH[oppPos];
+            const oppCell = pathOf(1)[oppPos];
             return oppCell.r === targetCell.r && oppCell.c === targetCell.c;
           });
           if (canCapture) score += 1000;
@@ -2548,7 +2885,7 @@ const Hub = (() => {
         if (start < 51 && end >= 51) score += 220;
 
         if (start >= 0 && start < 51 && !SAFE_SPOTS.includes(start)) {
-          const threatened = p1Pawns.some(oppPos => {
+          const threatened = pawns[1].some(oppPos => {
             if (oppPos < 0 || oppPos >= 51) return false;
             const oppLoopIdx = (oppPos + 26) % 52;
             const dist = (start - oppLoopIdx + 52) % 52;
@@ -2569,7 +2906,7 @@ const Hub = (() => {
     }
 
     function processMove(dice) {
-      const myPawns = turn === 1 ? p1Pawns : p2Pawns;
+      const myPawns = pawns[turn];
       const validMoves = [];
 
       myPawns.forEach((pos, i) => {
@@ -2652,10 +2989,9 @@ const Hub = (() => {
 
     function executeMove(pawnIdx, dice) {
       const player = turn;
-      const myPawns = player === 1 ? p1Pawns : p2Pawns;
-      const oppPawns = player === 1 ? p2Pawns : p1Pawns;
-      const myPath = player === 1 ? P1_PATH : P2_PATH;
-      const oppPath = player === 1 ? P2_PATH : P1_PATH;
+      const myPawns = pawns[player];
+      const myPath = pathOf(player);
+      isSelecting = 'moving';          // no seat changes or second roll while a token walks
 
       const start = myPawns[pawnIdx];
       const end = start === -1 ? 0 : Math.min(HOME_INDEX, start + dice);
@@ -2696,15 +3032,17 @@ const Hub = (() => {
 
         if (end < HOME_INDEX && !SAFE_SPOTS.includes(end)) {
           const here = myPath[end];
-          oppPawns.forEach((oppPos, i) => {
-            if (oppPos >= 0 && oppPos < HOME_INDEX) {
-              const there = oppPath[oppPos];
-              if (here.r === there.r && here.c === there.c) {
-                const el = $(`pawn-p${3 - player}-${i}`);
-                if (el) victims.push({ i, from: el.getBoundingClientRect() });
-                oppPawns[i] = -1;
+          roster.filter(o => o !== player).forEach(o => {
+            pawns[o].forEach((oppPos, i) => {
+              if (oppPos >= 0 && oppPos < HOME_INDEX) {
+                const there = pathOf(o)[oppPos];
+                if (here.r === there.r && here.c === there.c) {
+                  const el = $(`pawn-p${o}-${i}`);
+                  if (el) victims.push({ o, i, from: el.getBoundingClientRect() });
+                  pawns[o][i] = -1;
+                }
               }
-            }
+            });
           });
         }
 
@@ -2735,7 +3073,7 @@ const Hub = (() => {
 
           later(() => {
             renderBoard();
-            victims.forEach(v => flyHome(3 - player, v.i, v.from));
+            victims.forEach(v => flyHome(v.o, v.i, v.from));
             finalizeLanding(true);
           }, 80);
           return;
@@ -2757,6 +3095,7 @@ const Hub = (() => {
       }
 
       function finalizeLanding(hit) {
+        isSelecting = false;
         const flip = turnedAround(player);
 
         if (end === HOME_INDEX) {
@@ -2787,13 +3126,13 @@ const Hub = (() => {
     }
 
     function nextTurn() {
-      turn = turn === 1 ? 2 : 1;
+      turn = roster[(roster.indexOf(turn) + 1) % roster.length];
       hasRolled = false;
       isSelecting = false;
       choices = null;
       notes = { 1: '', 2: '' };
       updateTurnUI();
-      if (mode === 'friend') {
+      if (mode !== 'ai') {
         G66.banner(`${nameOf(turn)}'s turn`, { color: COLORS[turn].main, flip: turnedAround(turn) });
       }
       if (mode === 'ai' && turn === 2) {
@@ -2802,7 +3141,7 @@ const Hub = (() => {
     }
 
     function updateTurnUI() {
-      [1, 2].forEach(p => {
+      roster.forEach(p => {
         const active = turn === p && !over;
         const computer = mode === 'ai' && p === 2;
         const free = active && ready && !isRolling && !hasRolled && !isSelecting;
@@ -2896,5 +3235,31 @@ const Hub = (() => {
   }
 })();
 </script>
+<style id="group-mode">
+.panel[hidden]{display:none!important}
+.pawn-p3{--pawn-color:#16a34a;--pawn-deep:#0a5c2a;--pawn-halo:rgba(110,231,150,.85)}
+.pawn-p4{--pawn-color:#e5a50a;--pawn-deep:#8a5f02;--pawn-halo:rgba(252,211,77,.85)}
+#game-screen.group{--b:min(calc(100vw - 16px),calc(100dvh - 330px),420px);grid-template-areas:"tl tr" "board board" "bl br" "controls controls"}
+#game-screen.group .panel{height:112px}
+.hub-names{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
+.hub-names span{font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:20px;border:1px solid rgba(128,128,128,.45)}
+.seat-screen{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;gap:8px;padding:10px;background:#0d111b;color:#f8f3e6}
+.seat-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.seat-box{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:18px;border:2px solid var(--c);background:#171d2b;text-align:center;overflow:auto}
+.seat-box.flip{transform:rotate(180deg)}
+.seat-box.on{box-shadow:0 0 0 3px var(--c)}
+.seat-box strong{font-size:1.2rem;word-break:break-word}
+.seat-box p,.seat-help{color:#9aa3b5;font-size:.85rem;font-weight:700;text-align:center}
+.seat-box h3{font-size:.95rem}
+.seat-name,.seat-chip{width:100%;max-width:150px;min-height:42px;flex-shrink:0;border-radius:12px;font:800 .95rem system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:6px}
+.seat-name{border:1.5px solid #c99a32;background:#fbf6e9;color:#2b1903;cursor:pointer}
+.seat-chip{background:var(--c);color:#fff;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.ghost-chip{position:fixed;left:0;top:0;width:130px;pointer-events:none;z-index:2}
+.seat-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.seat-foot .seat-help{width:100%}
+.seat-btn{min-width:130px;height:42px;border-radius:12px;border:1.5px solid #c99a32;background:#d9a73e;color:#2b1903;font:800 .9rem system-ui,sans-serif;cursor:pointer}
+.seat-btn.ghost{background:transparent;color:#f8f3e6;border-color:#3a4358}
+#setup-screen .emblem-wrap{display:flex!important;justify-content:center}
+</style>
 </body>
 </html>
