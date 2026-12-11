@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, user-scalable=no" />
-  <meta name="theme-color" content="#0e1320" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    const THEME_KEY = new URLSearchParams(location.search).get('free') === '1' ? '66free_theme' : '66games_theme';
+    function setTheme(dark) {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#0e1320' : '#ffffff';
+    }
+    function savedDark() { try { return localStorage.getItem(THEME_KEY) === 'dark'; } catch (e) { return false; } }
+    setTheme(savedDark());
+    addEventListener('pageshow', () => setTheme(savedDark()));
+  </script>
   <title>Royal Ludo · Tabletop Edition</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1255,6 +1265,7 @@
       </div>
       <div class="top-actions">
         <span class="brand-pill">Ludo</span>
+        <button class="icon-btn" id="setupThemeBtn" onclick="toggleTheme()" aria-label="Light or dark mode"><span class="to-dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></span><span class="to-light"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></span></button>
         <button class="icon-btn" id="setupSoundBtn" onclick="toggleSound()" aria-label="Toggle Sound Effects" title="Toggle Sound Effects"></button>
       </div>
     </header>
@@ -1284,10 +1295,10 @@
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
             <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          You vs Friend
+          You vs Friend (2 Players)
         </button>
 
-        <button class="btn btn-sapphire" id="fourBtn" onclick="openGroup()">3 or 4 Players</button>
+        <button class="btn btn-sapphire" id="fourBtn" onclick="openGroup()">You vs Friends (3 or 4 Players)</button>
 
         <button class="btn btn-sapphire" onclick="startAI()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1355,11 +1366,11 @@
         <div class="tracker-box">
           <span class="tracker-item play">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M7 20c0-3.8 2.2-7 5-7s5 3.2 5 7H7z"/></svg>
-            <b id="track-p1-play">0</b>/2
+            <b id="track-p1-play">0</b>/<i class="of">2</i>
           </span>
           <span class="tracker-item home">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18L5 8l4.5 3.8L12 5.5l2.5 6.3L19 8l2 10H3z"/></svg>
-            <b id="track-p1-home">0</b>/2
+            <b id="track-p1-home">0</b>/<i class="of">2</i>
           </span>
         </div>
         <div class="msg" id="msg-1">Waiting</div>
@@ -1384,11 +1395,11 @@
         <div class="tracker-box">
           <span class="tracker-item play">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M7 20c0-3.8 2.2-7 5-7s5 3.2 5 7H7z"/></svg>
-            <b id="track-p2-play">0</b>/2
+            <b id="track-p2-play">0</b>/<i class="of">2</i>
           </span>
           <span class="tracker-item home">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18L5 8l4.5 3.8L12 5.5l2.5 6.3L19 8l2 10H3z"/></svg>
-            <b id="track-p2-home">0</b>/2
+            <b id="track-p2-home">0</b>/<i class="of">2</i>
           </span>
         </div>
         <div class="msg" id="msg-2">Waiting</div>
@@ -1413,11 +1424,11 @@
         <div class="tracker-box">
           <span class="tracker-item play">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M7 20c0-3.8 2.2-7 5-7s5 3.2 5 7H7z"/></svg>
-            <b id="track-p3-play">0</b>/2
+            <b id="track-p3-play">0</b>/<i class="of">2</i>
           </span>
           <span class="tracker-item home">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18L5 8l4.5 3.8L12 5.5l2.5 6.3L19 8l2 10H3z"/></svg>
-            <b id="track-p3-home">0</b>/2
+            <b id="track-p3-home">0</b>/<i class="of">2</i>
           </span>
         </div>
         <div class="msg" id="msg-3">Waiting</div>
@@ -1442,11 +1453,11 @@
         <div class="tracker-box">
           <span class="tracker-item play">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M7 20c0-3.8 2.2-7 5-7s5 3.2 5 7H7z"/></svg>
-            <b id="track-p4-play">0</b>/2
+            <b id="track-p4-play">0</b>/<i class="of">2</i>
           </span>
           <span class="tracker-item home">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18L5 8l4.5 3.8L12 5.5l2.5 6.3L19 8l2 10H3z"/></svg>
-            <b id="track-p4-home">0</b>/2
+            <b id="track-p4-home">0</b>/<i class="of">2</i>
           </span>
         </div>
         <div class="msg" id="msg-4">Waiting</div>
@@ -1471,6 +1482,7 @@
           </svg>
           <span>Exit</span>
         </button>
+        <button class="ctl theme" onclick="toggleTheme()" aria-label="Light or dark mode"><span class="to-dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></span><span class="to-light"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></span></button>
         <button class="ctl sfx-off" id="gameSoundBtn" onclick="toggleSound()" aria-label="Toggle Sound Effects" title="Toggle Sound Effects"></button>
       </div>
     </section>
@@ -1653,39 +1665,57 @@ const Hub = (() => {
 
   /* ───────── "You vs Friend": friend's ID, then the view ───────── */
   // resolves to { id, name, view }, or null if cancelled
-  function friend() {
-    if (FREE) return Promise.resolve({ id: '', name: 'Player 2', view: FREE_VIEW });   // no ID, no names
+  // a small popup with big choices; resolves the value, or null on Cancel
+  function ask(title, choices) {
     if (isOpen()) return Promise.resolve(null);
     return new Promise(resolve => {
       const [el, card] = overlay();
+      card.innerHTML = `<h2>${title}</h2>` + choices.map(([, label]) => `<button type="button" class="hub-btn">${label}</button>`).join('') +
+        '<button type="button" class="hub-btn ghost">Cancel</button>';
+      card.querySelectorAll('.hub-btn').forEach((b, i) => {
+        b.onclick = () => { el.remove(); resolve(choices[i] ? choices[i][0] : null); };
+      });
+      document.activeElement && document.activeElement.blur();
+    });
+  }
+
+  let wrong = 0;   // wrong IDs in a row
+
+  // 5 boxes; typed digits are filled with zeros in front. Resolves { id, name } or null
+  function readId(title, sub, names) {
+    return new Promise(resolve => {
+      const [el, card] = overlay();
       let id = '', checking = false;
-      const finish = result => { document.removeEventListener('keydown', keys); el.remove(); resolve(result); };
-      const chooseView = (friendId, name) => {
-        viewStep(card, me.name, name, saved(), 'Cancel', view => {
-          if (view) save(view);
-          finish(view ? { id: friendId, name, view } : null);
-        });
-      };
       const $ = sel => card.querySelector(sel);
+      const finish = result => { document.removeEventListener('keydown', keys); el.remove(); resolve(result); };
       const error = msg => { const e = $('.hub-err'); e.textContent = msg; e.hidden = true; void e.offsetWidth; e.hidden = false; };
 
-      function entry() {
-        card.innerHTML = `<h2>You vs Friend</h2><p class="hub-sub">Enter your friend's ID (5 means 005)</p>
-          <div class="hub-boxes"><b></b><b></b><b></b></div><div class="hub-err" hidden></div>
-          <div class="hub-keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map(k =>
-            `<button type="button" class="hub-key ${k.length > 1 ? k : ''}" data-k="${k}" aria-label="${k === 'del' ? 'Delete' : k}">${k === 'del' ? icon(DEL, 26) : k === 'ok' ? 'OK' : k}</button>`).join('')}</div>
-          <button type="button" class="hub-btn ghost">Cancel</button>`;
-        card.querySelectorAll('.hub-key').forEach(b => b.onclick = () => press(b.dataset.k));
-        $('.ghost').onclick = () => finish(null);
+      card.innerHTML = `<h2>${title}</h2><p class="hub-sub">${sub}</p><div class="hub-names"></div>
+        <div class="hub-boxes five"><b></b><b></b><b></b><b></b><b></b></div><div class="hub-err" hidden></div>
+        <a class="hub-btn alt hub-free" href="66free.html" hidden>Try Free Version</a>
+        <div class="hub-keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map(k =>
+          `<button type="button" class="hub-key ${k.length > 1 ? k : ''}" data-k="${k}" aria-label="${k === 'del' ? 'Delete' : k}">${k === 'del' ? icon(DEL, 26) : k === 'ok' ? 'OK' : k}</button>`).join('')}</div>
+        <button type="button" class="hub-btn ghost">Cancel</button>`;
+      if (names.length > 1) names.forEach((n, i) => make($('.hub-names'), 'span', '', `P${i + 1} ${n}`));
+      card.querySelectorAll('.hub-key').forEach(b => b.onclick = () => press(b.dataset.k));
+      $('.ghost').onclick = () => finish(null);
+
+      function failed() {
+        wrong++;
+        if (wrong < 3) error('Wrong ID');
+        else {
+          error('Maybe you are not a Pro member, so you cannot play this.');
+          $('.hub-free').hidden = false;
+        }
+        id = ''; draw();
       }
+      if (wrong >= 3) $('.hub-free').hidden = false;
+
       function draw() {
-        const shown = id ? id.padStart(3, '0') : '';
+        const shown = id ? id.padStart(5, '0') : '';
         card.querySelectorAll('.hub-boxes b').forEach((box, i) => {
-          const changed = box.textContent !== (shown[i] || '');
           box.textContent = shown[i] || '';
-          const typed = id && i >= 3 - id.length;
-          if (changed || !typed) { box.className = ''; void box.offsetWidth; }
-          box.className = !id ? '' : typed ? 'typed' : 'pad';
+          box.className = !id ? '' : i >= 5 - id.length ? 'typed' : 'pad';
         });
       }
       function press(k) {
@@ -1693,13 +1723,20 @@ const Hub = (() => {
         if (k === 'ok') return submit();
         $('.hub-err').hidden = true;
         if (k === 'del') id = id.slice(0, -1);
-        else if (id.length < 3) id += k;
+        else if (id.length < 5) id += k;
         buzz(8);
         draw();
       }
+      function take(value, name) {
+        if (value === me.roll && name === me.name) { error("That's you. Enter a friend's ID."); return false; }
+        if (names.includes(name)) { error(name + ' is already in'); return false; }
+        wrong = 0;
+        finish({ id: value, name });
+        return true;
+      }
       async function submit() {
         if (!id) return error('Enter an ID number');
-        const value = id.padStart(3, '0');
+        const value = String(Number(id)).padStart(3, '0');
         if (value === '138') return shared();
         if (typeof studentsReady === 'undefined') return error('students.js is missing. Upload it next to this page');
         checking = true; $('.hub-keys').classList.add('busy');
@@ -1708,20 +1745,16 @@ const Hub = (() => {
         if (!el.isConnected || !$('.hub-keys')) return;
         $('.hub-keys').classList.remove('busy');
         if (!Object.keys(STUDENTS).length) return error('Cannot load students.json (' + studentsError + ')');
-        const name = STUDENTS[value];
-        if (!name) return error('ID not found!');
-        if (value === me.roll) return error("That's you! Pick a friend.");
-        chooseView(value, name);
+        if (!STUDENTS[value]) return failed();
+        take(value, STUDENTS[value]);
       }
       function shared() {
-        card.innerHTML = `<h2>Who is your friend?</h2><p class="hub-sub">ID 138 is shared</p><div class="hub-err" hidden></div>
+        wrong = 0;
+        card.innerHTML = `<h2>Who is it?</h2><p class="hub-sub">This ID is shared</p><div class="hub-err" hidden></div>
           <button type="button" class="hub-btn" data-name="Aion">Aion</button>
           <button type="button" class="hub-btn alt" data-name="Maria">Maria</button>
           <button type="button" class="hub-btn ghost">Cancel</button>`;
-        card.querySelectorAll('[data-name]').forEach(b => b.onclick = () => {
-          if (me.roll === '138' && me.name === b.dataset.name) return error("That's you! Pick the other one.");
-          chooseView('138', b.dataset.name);
-        });
+        card.querySelectorAll('[data-name]').forEach(b => b.onclick = () => take('138', b.dataset.name));
         $('.ghost').onclick = () => finish(null);
       }
       function keys(e) {
@@ -1731,9 +1764,23 @@ const Hub = (() => {
         else if (e.key === 'Escape') finish(null);
       }
       document.addEventListener('keydown', keys);
-      entry();
       // the button that opened this keypad must not react to the Enter key
       document.activeElement && document.activeElement.blur();
+    });
+  }
+
+  async function friend() {
+    if (FREE) return { id: '', name: 'Player 2', view: FREE_VIEW };   // no ID, no names
+    if (isOpen()) return null;
+    const found = await readId('You vs Friend', "Enter your friend's ID", [me.name]);
+    if (!found) return null;
+    return new Promise(resolve => {
+      const [el, card] = overlay();
+      viewStep(card, me.name, found.name, saved(), 'Cancel', view => {
+        if (view) save(view);
+        el.remove();
+        resolve(view ? { ...found, view } : null);
+      });
     });
   }
 
@@ -1755,74 +1802,6 @@ const Hub = (() => {
     parent.appendChild(n);
     return n;
   };
-
-  // step 1: the logged-in player is already in, friends are added by ID
-  function askIds() {
-    return new Promise(resolve => {
-      const [el, card] = overlay();
-      const names = [me.name];
-      let id = '', checking = false;
-      const finish = result => { document.removeEventListener('keydown', keys); el.remove(); resolve(result); };
-      const error = msg => { const e = card.querySelector('.hub-err'); e.textContent = msg; e.hidden = false; };
-
-      function entry() {
-        card.innerHTML = `<h2>Add Players</h2><p class="hub-sub">Enter friend ${names.length}'s ID (5 means 005)</p>
-          <div class="hub-names"></div>
-          <div class="hub-boxes"><b></b><b></b><b></b></div><div class="hub-err" hidden></div>
-          <div class="hub-keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map(k =>
-            `<button type="button" class="hub-key ${k.length > 1 ? k : ''}" data-k="${k}">${k === 'del' ? icon(DEL, 26) : k === 'ok' ? 'OK' : k}</button>`).join('')}</div>
-          ${names.length === 3 ? '<button type="button" class="hub-btn go">Play with 3</button>' : ''}
-          <button type="button" class="hub-btn ghost">Cancel</button>`;
-        names.forEach((n, i) => make(card.querySelector('.hub-names'), 'span', '', `P${i + 1} ${n}`));
-        card.querySelectorAll('.hub-key').forEach(b => b.onclick = () => press(b.dataset.k));
-        card.querySelector('.ghost').onclick = () => finish(null);
-        const go = card.querySelector('.go');
-        if (go) go.onclick = () => finish(names);
-        id = '';
-      }
-      function press(k) {
-        if (checking || !card.querySelector('.hub-keys')) return;
-        if (k === 'ok') return submit();
-        card.querySelector('.hub-err').hidden = true;
-        if (k === 'del') id = id.slice(0, -1);
-        else if (id.length < 3) id += k;
-        const shown = id ? id.padStart(3, '0') : '';
-        card.querySelectorAll('.hub-boxes b').forEach((box, i) => { box.textContent = shown[i] || ''; });
-      }
-      function add(name) {
-        if (names.includes(name)) { entry(); return error(name + ' is already in'); }
-        names.push(name);
-        if (names.length === 4) return finish(names);
-        entry();
-      }
-      async function submit() {
-        if (!id) return error('Enter an ID number');
-        const value = id.padStart(3, '0');
-        if (value === '138') return shared();
-        checking = true;
-        await studentsReady;
-        checking = false;
-        if (!el.isConnected) return;
-        if (!STUDENTS[value]) return error('ID not found!');
-        add(STUDENTS[value]);
-      }
-      function shared() {
-        card.innerHTML = `<h2>Who is it?</h2><p class="hub-sub">ID 138 is shared</p>
-          <button type="button" class="hub-btn" data-name="Aion">Aion</button>
-          <button type="button" class="hub-btn alt" data-name="Maria">Maria</button>`;
-        card.querySelectorAll('[data-name]').forEach(b => b.onclick = () => add(b.dataset.name));
-      }
-      function keys(e) {
-        if (/^[0-9]$/.test(e.key)) press(e.key);
-        else if (e.key === 'Backspace') press('del');
-        else if (e.key === 'Enter') { e.preventDefault(); press('ok'); }
-        else if (e.key === 'Escape') finish(null);
-      }
-      document.addEventListener('keydown', keys);
-      entry();
-      document.activeElement && document.activeElement.blur();
-    });
-  }
 
   // step 2: each corner chooses its own name; the last one is filled in
   function pickCorners(names) {
@@ -1860,10 +1839,16 @@ const Hub = (() => {
     });
   }
 
-  async function group() {
+  // the logged-in player is already in; friends are added by ID
+  async function group(count) {
     if (FREE || isOpen()) return null;
-    const names = await askIds();
-    return names ? pickCorners(names) : null;
+    const names = [me.name];
+    while (names.length < count) {
+      const found = await readId('Add Players', `Enter player ${names.length + 1}'s ID`, names);
+      if (!found) return null;
+      names.push(found.name);
+    }
+    return pickCorners(names);
   }
 
   // the P screen: drag a name onto another corner (or tap one, then tap where it goes)
@@ -1943,7 +1928,7 @@ const Hub = (() => {
     });
   }
 
-  return { FREE, me, VIEWS, friend, group, arrange, pickView, saved, save, isOpen: () => isOpen() || !!document.querySelector('.seat-screen') };
+  return { FREE, me, VIEWS, friend, ask, group, arrange, pickView, saved, save, isOpen: () => isOpen() || !!document.querySelector('.seat-screen') };
 })();
 </script>
 
@@ -2133,6 +2118,12 @@ const Hub = (() => {
         gameBtn.classList.toggle('sfx-on', on);
         gameBtn.classList.toggle('sfx-off', !on);
       }
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      setTheme(dark);
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
     }
 
     function toggleSound() {
@@ -2509,6 +2500,8 @@ const Hub = (() => {
     const SAFE_SPOTS = [0, 8, 13, 21, 26, 34, 39, 47];
 
     let pawns = { 1: [-1, -1], 2: [-1, -1] };
+    let tokens = 2;                           // per player: 2 or 4
+    const askTokens = () => Hub.ask('Tokens per player', [[2, '2 Tokens'], [4, '4 Tokens']]);
 
     const later = (fn, ms) => { const id = game; setTimeout(() => { if (id === game) fn(); }, ms); };
     const nameOf = p => mode === 'group' ? groupNames[p] : p === 1 ? p1Name : p2Name;
@@ -2525,14 +2518,19 @@ const Hub = (() => {
     async function openFriend() {
       SFX.click();
       const choice = await Hub.friend();
-      if (choice) {
+      const count = choice && await askTokens();
+      if (count) {
+        tokens = count;
         p1Name = me.name;
         begin('friend', choice.name, choice.view);
       }
     }
 
-    function startAI() {
+    async function startAI() {
       SFX.click();
+      const count = await askTokens();
+      if (!count) return;
+      tokens = count;
       p1Name = me.name;
       begin('ai', 'Computer', Hub.saved('side-left'));
     }
@@ -2560,8 +2558,11 @@ const Hub = (() => {
     async function openGroup() {
       if (Hub.FREE) return;
       SFX.click();
-      const list = await Hub.group();                 // [{ name, corner }]
-      if (!list) return;
+      const players = await Hub.ask('How many players?', [[3, '3 Players'], [4, '4 Players']]);
+      const list = players && await Hub.group(players);      // [{ name, corner }]
+      const count = list && await askTokens();
+      if (!count) return;
+      tokens = count;
       mode = 'group';
       groupNames = {};
       cornerOf = {};
@@ -2585,7 +2586,8 @@ const Hub = (() => {
     function newGame(waitForIntro) {
       game++;
       pawns = {};
-      roster.forEach(p => { pawns[p] = [-1, -1]; });
+      roster.forEach(p => { pawns[p] = Array(tokens).fill(-1); });
+      document.querySelectorAll('.of').forEach(el => { el.textContent = tokens; });
       turn = mode === 'group' ? roster[0] : 1;
       hasRolled = false;
       isRolling = false;
@@ -2756,7 +2758,8 @@ const Hub = (() => {
     function renderBoard(hopping) {
       document.querySelectorAll('.pawn:not(.ghost)').forEach(p => p.remove());
       document.querySelectorAll('.base-inner').forEach(b => {
-        b.innerHTML = '<div class="slot"></div><div class="slot"></div>';
+        b.innerHTML = '<div class="slot"></div>'.repeat(tokens);
+        b.classList.toggle('four', tokens === 4);
       });
 
       const placePawn = (pathIndex, player, pIdx) => {
@@ -2789,11 +2792,13 @@ const Hub = (() => {
       document.querySelectorAll('.cell').forEach(cell => {
         const group = cell.querySelectorAll('.pawn');
         if (group.length < 2) return;
-        const spots = group.length === 2
-          ? [[-26, 0], [26, 0]]
-          : [[-26, -18], [26, -18], [-26, 22], [26, 22]];
+        const cols = group.length <= 4 ? 2 : group.length <= 9 ? 3 : 4;
+        const rows = Math.ceil(group.length / cols);
+        const gap = cols === 2 ? 52 : cols === 3 ? 36 : 27;
         group.forEach((p, i) => {
-          p.style.transform = `translate(${spots[i][0]}%, ${spots[i][1]}%) scale(0.74)`;
+          const x = (i % cols - (cols - 1) / 2) * gap;
+          const y = (Math.floor(i / cols) - (rows - 1) / 2) * (cols === 2 ? 40 : gap);
+          p.style.transform = `translate(${x}%, ${y}%) scale(${cols === 2 ? 0.74 : cols === 3 ? 0.52 : 0.42})`;
         });
       });
 
@@ -2921,7 +2926,8 @@ const Hub = (() => {
         notes[turn] = `Rolled ${dice} · no move`;
         updateTurnUI();
         later(nextTurn, 860);
-      } else if (validMoves.length === 1) {
+      } else if (validMoves.every(i => myPawns[i] === myPawns[validMoves[0]])) {
+        // one move, or identical tokens: no need to ask
         later(() => executeMove(validMoves[0], dice), 310);
       } else {
         if (mode === 'ai' && turn === 2) {
@@ -3108,7 +3114,7 @@ const Hub = (() => {
           G66.buzz(60);
         }
 
-        if (myPawns[0] === HOME_INDEX && myPawns[1] === HOME_INDEX) {
+        if (myPawns.every(x => x === HOME_INDEX)) {
           return triggerWin(player);
         }
 
@@ -3156,7 +3162,7 @@ const Hub = (() => {
         const key = nameOf(p) + active;
         if (nameEl.dataset.key !== key) {
           nameEl.dataset.key = key;
-          if (active) G66.wave(nameEl, nameOf(p));
+          if (active) nameEl.textContent = nameOf(p);
           else nameEl.textContent = nameOf(p);
         }
 
@@ -3177,10 +3183,10 @@ const Hub = (() => {
       later(() => {
         const aiWon = mode === 'ai' && winner === 2;
         $('win-icon').innerHTML = aiWon ? ICONS.bot : ICONS.crown;
-        G66.wave($('win-text'), `${nameOf(winner)} wins!`);
+        $('win-text').textContent = `${nameOf(winner)} wins!`;
         $('win-sub').textContent = aiWon
-          ? 'Computer reached the crown sanctuary first.'
-          : 'Both royal tokens reached the crown sanctuary.';
+          ? 'Computer got every token home first.'
+          : `All ${tokens} tokens reached home.`;
         $('win-overlay').classList.toggle('rot', turnedAround(winner));
         $('win-overlay').classList.add('active');
         SFX.victory();
@@ -3194,7 +3200,7 @@ const Hub = (() => {
     };
   </script>
 <style>.hub-user[hidden]{display:none}</style>
-<script>if (Hub.FREE) { document.getElementById('fourBtn').remove(); document.getElementById('pBtn').style.display = 'none'; document.querySelectorAll('.spec-pill, .hero-sub').forEach(e => e.style.display = 'none'); }</script>
+<script>if (Hub.FREE) { document.getElementById('fourBtn').remove(); document.getElementById('pBtn').style.display = 'none'; document.querySelector('.controls').style.gridTemplateColumns = '1fr 1fr 44px 44px'; document.querySelectorAll('.spec-pill, .hero-sub').forEach(e => e.style.display = 'none'); }</script>
 <script>if (new URLSearchParams(location.search).get('free') === '1') document.querySelectorAll('a[href="index.html"]').forEach(a => a.setAttribute('href', '66free.html'));</script>
 <style id="lite-menu">
 :root{--m-bg:#f4f7fc;--m-card:#fff;--m-line:#e0e6ef;--m-text:#0d2b4e;--m-muted:#64748b;--m-accent:#123cf3}
@@ -3226,7 +3232,6 @@ const Hub = (() => {
 </style>
 <script>
 (() => {
-  try { if (localStorage.getItem('66games_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
   const back = document.querySelector('.hub-back');
   if (back) {
     let bar = back;
@@ -3260,6 +3265,61 @@ const Hub = (() => {
 .seat-btn{min-width:130px;height:42px;border-radius:12px;border:1.5px solid #c99a32;background:#d9a73e;color:#2b1903;font:800 .9rem system-ui,sans-serif;cursor:pointer}
 .seat-btn.ghost{background:transparent;color:#f8f3e6;border-color:#3a4358}
 #setup-screen .emblem-wrap{display:flex!important;justify-content:center}
+</style>
+<style id="themes">
+:root:not([data-theme="dark"]){color-scheme:only light}
+:root[data-theme="dark"]{color-scheme:dark}
+.of{font-style:normal}
+.base-inner.four .slot{grid-area:auto}
+.to-dark,.to-light{display:flex}
+:root:not([data-theme="dark"]) .to-light,:root[data-theme="dark"] .to-dark{display:none}
+.controls{grid-template-columns:1.35fr 1fr 1fr 44px 44px;gap:6px}
+.ctl.theme svg{color:inherit}
+html,body{background:var(--m-bg);color:var(--m-text)}
+.app-shell{background:var(--m-bg)}
+#topBar{background:var(--m-card)!important;border-bottom:1px solid var(--m-line)!important;box-shadow:none!important}
+#topBar .brand-logo{color:var(--m-text)!important;background:none!important;border:0!important}
+#topBar .brand-logo span{color:var(--m-accent)!important}
+#topBar .brand-pill{background:var(--m-bg)!important;color:var(--m-accent)!important;border:1px solid var(--m-line)!important}
+#topBar .hub-back,#topBar .icon-btn{background:var(--m-card)!important;color:var(--m-text)!important;border:1px solid var(--m-line)!important}
+#topBar .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;flex-shrink:0}
+#topBar .icon-btn svg{width:20px;height:20px}
+:root[data-theme="dark"] #game-screen{background:#0e1320}
+.hub-boxes.five{gap:7px}
+.hub-boxes.five b{width:48px;min-width:0;height:58px;font-size:1.6rem}
+a.hub-free{text-decoration:none;line-height:26px;margin:0 0 10px}
+a.hub-free[hidden]{display:none}
+.hub-names:empty{display:none}
+:root[data-theme="dark"] .hub-card{background:#151a22;color:#e2e8f0}
+:root[data-theme="dark"] .hub-card h2,:root[data-theme="dark"] .hub-view strong,:root[data-theme="dark"] .hub-boxes b{color:#e2e8f0}
+:root[data-theme="dark"] .hub-key:not(.ok),:root[data-theme="dark"] .hub-view,:root[data-theme="dark"] .hub-btn.alt{background:#1d2430;border-color:#2f3a4c;color:#e2e8f0}
+:root[data-theme="dark"] .hub-key.del{color:#f87171}
+:root[data-theme="dark"] .hub-boxes b{border-color:#2f3a4c}
+:root[data-theme="dark"] .hub-boxes b.typed,:root[data-theme="dark"] .hub-view.on{border-color:#3b6cff;background:#1e2a4d}
+:root[data-theme="dark"] .hub-err{background:#3f0f0f;color:#fca5a5}
+:root:not([data-theme="dark"]) #game-screen{background:var(--m-bg)}
+:root:not([data-theme="dark"]) .panel{background:#fff;border-color:#d5deea;box-shadow:0 2px 8px rgba(15,40,80,.08)}
+:root:not([data-theme="dark"]) .panel.turn{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+:root:not([data-theme="dark"]) .turn-pip{background:#cbd5e1}
+:root:not([data-theme="dark"]) .panel.turn .turn-pip{background:#eab308;box-shadow:none}
+:root:not([data-theme="dark"]) .p-name,:root:not([data-theme="dark"]) .panel.turn .p-name{color:#0d2b4e}
+:root:not([data-theme="dark"]) .tracker-box{background:#eef2f8;border-color:#d5deea}
+:root:not([data-theme="dark"]) .tracker-item.play{color:var(--c)}
+:root:not([data-theme="dark"]) .tracker-item.home,:root:not([data-theme="dark"]) .panel.turn .msg{color:#8c6318}
+:root:not([data-theme="dark"]) .msg{color:#5b6b82}
+:root:not([data-theme="dark"]) .ctl:not(.pkey){background:#fff;border-color:#c5d0e0;color:#0d2b4e}
+:root:not([data-theme="dark"]) .ctl:not(.pkey) svg{color:#0d2b4e}
+:root:not([data-theme="dark"]) .ctl.sfx-off,:root:not([data-theme="dark"]) .ctl.sfx-off svg{color:#64748b}
+:root:not([data-theme="dark"]) .board-wrapper{box-shadow:0 6px 18px rgba(15,40,80,.22)}
+:root:not([data-theme="dark"]) .modal-card,:root:not([data-theme="dark"]) .win-card,:root:not([data-theme="dark"]) .vs-card{background:#fff;box-shadow:0 18px 44px rgba(15,40,80,.3)}
+:root:not([data-theme="dark"]) .modal-title,:root:not([data-theme="dark"]) .win-heading,:root:not([data-theme="dark"]) .vs-name,:root:not([data-theme="dark"]) .vs-badge{color:#0d2b4e}
+:root:not([data-theme="dark"]) .modal-sub,:root:not([data-theme="dark"]) .win-sub,:root:not([data-theme="dark"]) .vs-seat{color:#5b6b82}
+:root:not([data-theme="dark"]) .modal-card .btn-ghost,:root:not([data-theme="dark"]) .win-card .btn-ghost,:root:not([data-theme="dark"]) .modal-card .btn-sapphire{background:#f1f5f9;border:1px solid #c5d0e0;color:#0d2b4e}
+:root:not([data-theme="dark"]) .g66-banner{background:#fff;color:#0d2b4e;box-shadow:0 8px 20px rgba(15,40,80,.25)}
+:root:not([data-theme="dark"]) .seat-screen{background:#f4f7fc;color:#0d2b4e}
+:root:not([data-theme="dark"]) .seat-box{background:#fff}
+:root:not([data-theme="dark"]) .seat-box p,:root:not([data-theme="dark"]) .seat-help{color:#5b6b82}
+:root:not([data-theme="dark"]) .seat-btn.ghost{color:#0d2b4e;border-color:#c5d0e0}
 </style>
 </body>
 </html>
