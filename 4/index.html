@@ -145,8 +145,8 @@
         .copy-btn.copied-flash { background: #d1fae5; color: #065f46; }
         .join-btn { flex-shrink: 0; padding: 0.15rem 0.7rem; border-radius: 30px; font-weight: 600; font-size: 0.55rem; border: none; background: var(--accent); color: #fff; min-height: 26px; display: flex; align-items: center; gap: 0.25rem; text-decoration: none; }
 
-        .drive-grid { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem; }
-        .drive-card { background: var(--surface); border-radius: var(--radius-lg); padding: 1.2rem 1rem; border: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .drive-card { background: var(--surface); border-radius: var(--radius-lg); padding: 0.9rem 1rem 1.2rem; border: 1px solid var(--border); box-shadow: var(--shadow-sm); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-top: 0.8rem; }
+        .page .tag-pill { align-self: flex-start; display: inline-block; font-size: 0.9rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 30px; padding: 5px 18px; margin: 0; line-height: 1.5; }
         .drive-icon { font-size: 2.5rem; color: var(--accent); display: flex; align-items: center; justify-content: center; height: 52px; }
         .drive-icon img { width: 52px; height: 52px; object-fit: contain; display: block; }
         .drive-title { font-weight: 600; font-size: 1rem; color: var(--text); }
@@ -155,18 +155,18 @@
         .btn--filled { background: var(--accent); color: #fff; }
         .btn--large { height: 48px; padding: 0 32px; font-size: 16px; width: 100%; justify-content: center; }
 
-        .small-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.8rem; }
-        .small-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem 0.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; color: var(--text); box-shadow: var(--shadow-sm); transition: transform 0.15s, background var(--transition), border-color var(--transition); }
-        .small-card:active { transform: scale(0.97); background: var(--accent-light); }
-        .small-card-icon { font-size: 2rem; color: var(--accent); display: flex; align-items: center; justify-content: center; height: 42px; }
-        .small-card-title { font-weight: 600; font-size: 0.8rem; color: var(--navy); line-height: 1.2; }
-        .new-badge { position: absolute; top: -6px; left: -6px; background: var(--accent); color: #fff; font-size: 0.5rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(18, 60, 243, 0.4); z-index: 2; }
+        .small-cards-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.8rem; }
+        .small-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 0.2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text); box-shadow: var(--shadow-sm); }
+        .small-card:active, .community-card:active { background: var(--accent-light); }
+        .small-card-icon { font-size: 1.9rem; color: var(--accent); display: flex; align-items: center; justify-content: center; height: 38px; }
+        .small-card-title { font-weight: 600; font-size: 0.75rem; color: var(--navy); line-height: 1.25; }
 
-        .community-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 1.5rem; }
-        .community-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem 0.4rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-decoration: none; box-shadow: var(--shadow-sm); }
-        .c-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #fff; background: transparent; overflow: hidden; }
-        .c-icon img { width: 34px; height: 34px; object-fit: contain; display: block; }
-        .c-title { font-weight: 600; font-size: 0.66rem; color: var(--text); }
+        .community-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 0.8rem; }
+        .community-card { background: var(--surface); border: 1px solid var(--border); border-radius: 40px; min-height: 52px; padding: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.6rem; text-decoration: none; box-shadow: var(--shadow-sm); }
+        .c-icon { font-size: 1.6rem; }
+        .c-messenger { color: var(--accent); }
+        .c-whatsapp { color: #25D366; }
+        .c-title { font-weight: 600; font-size: 0.85rem; color: var(--text); }
 
         .faculty-list { display: flex; flex-direction: column; gap: 0.7rem; }
         .faculty-item { background: #f9fafb; border-radius: 12px; border: 1px solid var(--border); padding: 0.75rem 0.8rem; }
@@ -176,7 +176,17 @@
         .faculty-subject { font-size: 0.72rem; color: var(--text-secondary); font-weight: 500; margin: 2px 0 4px; line-height: 1.3; }
         .faculty-number-link { font-size: 0.78rem; font-weight: 600; color: #1e40af; background: #eff6ff; padding: 0.15rem 0.65rem; border-radius: 8px; border: 1px solid #dbeafe; white-space: nowrap; text-decoration: none; display: inline-block; }
         .faculty-number-link:active { background: #dbeafe; }
-        .faculty-actions { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .faculty-actions { margin-top: 0.5rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+        .faculty-contact { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.3rem; }
+        .contact-line { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.75rem; }
+        .contact-line .label { width: 40px; flex-shrink: 0; font-weight: 600; color: var(--text-secondary); }
+        .copyable { min-width: 0; font-weight: 600; color: var(--text); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+
+        .sk { display: block; border-radius: 8px; background: var(--border-strong); margin: 0 auto; animation: sk 1.2s ease-in-out infinite alternate; }
+        .events-list > .sk, #routineContent > .sk { margin-bottom: 8px; }
+        .sk-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; }
+        .sk-card .sk { margin: 0; }
+        @keyframes sk { from { opacity: 0.8; } to { opacity: 0.35; } }
         .btn-fac { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.22rem 0.95rem; border-radius: 40px; font-weight: 600; font-size: 0.68rem; border: none; cursor: pointer; min-height: 32px; text-decoration: none; min-width: 64px; }
         .btn-fac:active { transform: scale(0.96); opacity: 0.92; }
         .btn-call { background: var(--accent); color: #fff; }
@@ -265,7 +275,7 @@
         :root[data-theme="dark"] .community-card { background: var(--surface); border-color: var(--border); }
         :root[data-theme="dark"] .cta-footer { background: var(--surface); border-color: var(--border); }
         :root[data-theme="dark"] .cta-title { color: var(--text); }
-        :root[data-theme="dark"] .page h2 { color: var(--text); }
+        :root[data-theme="dark"] .page h2:not(.tag-pill) { color: var(--text); }
         :root[data-theme="dark"] .faculty-item { background: #0f131a; border-color: var(--border); }
         :root[data-theme="dark"] .faculty-name { color: var(--text); }
         :root[data-theme="dark"] .faculty-subject { color: #8b98a5; }
@@ -330,11 +340,9 @@
             .event-tag { font-size: 0.46rem; padding: 2px 6px; }
             .event-detail-btn { font-size: 0.58rem; padding: 4px 9px; }
             .drive-icon img { width: 46px; height: 46px; }
-            .small-card { padding: 1rem 0.4rem; gap: 0.4rem; }
-            .small-card-icon { font-size: 1.5rem; height: 34px; }
-            .small-card-title { font-size: 0.7rem; }
-            .c-icon img { width: 30px; height: 30px; }
-            .c-icon { width: 34px; height: 34px; }
+            .small-card { padding: 0.8rem 0.15rem; gap: 0.4rem; }
+            .small-card-icon { font-size: 1.5rem; height: 32px; }
+            .small-card-title { font-size: 0.65rem; }
             .modal-footer { gap: 0.4rem; padding: 0.6rem 1rem 1rem; }
             .btn-modal { font-size: 0.62rem; padding: 0.3rem 0.8rem; min-height: 32px; }
         }
@@ -401,8 +409,8 @@
             <div class="glance">
                 <div class="section-title"><span class="live-indicator"></span> AI Reminder</div>
                 <div class="reminder-main">
-                    <div class="message-box" id="messageBox"><div class="message-line active">Loading...</div></div>
-                    <div class="clock-display" id="clockDisplay">Loading...</div>
+                    <div class="message-box" id="messageBox"><div class="message-line active"><span class="sk" style="height:16px;width:65%"></span></div></div>
+                    <div class="clock-display" id="clockDisplay"><span class="sk" style="height:10px;width:60px"></span></div>
                 </div>
                 <div class="next-class-bar">
                     <span class="status-dot" id="barDot"></span>
@@ -416,7 +424,7 @@
                     <i class="fas fa-thumbtack"></i>
                     <span>Pinned Events</span>
                 </div>
-                <div class="events-list" id="eventsList"><div class="events-empty">Loading events...</div></div>
+                <div class="events-list" id="eventsList"><span class="sk" style="height:70px;width:100%"></span><span class="sk" style="height:70px;width:100%"></span></div>
             </div>
 
             <div class="cta-footer">
@@ -428,60 +436,55 @@
         </section>
 
         <section class="page" id="page-pdfs" hidden>
-            <h2>All Resources</h2>
-            <p class="subtitle">Study materials and class communities</p>
-            <div class="drive-grid">
-                <div class="drive-card">
-                    <span class="drive-icon">
-                        <img src="https://img.icons8.com/fluency/96/google-drive--v1.png" alt="Google Drive" loading="lazy" />
-                    </span>
-                    <div class="drive-title">Google Drive</div>
-                    <div class="drive-desc">All PDFs, notes, and study materials</div>
-                    <a href="https://drive.google.com/drive/folders/12XM4WM-wv75OaSk3aC0VH1hOWlWIjsJg?usp=sharing" target="_blank" class="btn btn--filled btn--large" rel="noopener">
-                        <span class="material-symbols-rounded">open_in_new</span> Open Drive
-                    </a>
-                </div>
-                <div class="small-cards-grid">
-                    <a href="https://drive.google.com/drive/folders/1gkCqhrpnW7L-GRLAT8KdDCAG5SHFWtw1" target="_blank" class="small-card" rel="noopener">
-                        <span class="small-card-icon"><i class="fas fa-cloud-upload-alt"></i></span>
-                        <span class="small-card-title">Upload Presentation</span>
-                    </a>
-                    <a href="https://66notes.github.io/pdfslide" target="_blank" class="small-card" rel="noopener">
-                        <span class="new-badge">NEW</span>
-                        <span class="small-card-icon"><i class="fas fa-file-pdf"></i></span>
-                        <span class="small-card-title">PDF Slide Show</span>
-                    </a>
-                    <a href="wifi.html" class="small-card" rel="noopener">
-                        <span class="new-badge">NEW</span>
-                        <span class="small-card-icon"><i class="fas fa-wifi"></i></span>
-                        <span class="small-card-title">WiFi Pass</span>
-                    </a>
-                    <a href="https://66notes.github.io/66games" target="_blank" class="small-card" rel="noopener">
-                        <span class="small-card-icon"><i class="fas fa-gamepad"></i></span>
-                        <span class="small-card-title">66 Games</span>
-                    </a>
-                </div>
+            <h2 class="tag-pill">Tools</h2>
+            <div class="small-cards-grid">
+                <a href="https://drive.google.com/drive/folders/1gkCqhrpnW7L-GRLAT8KdDCAG5SHFWtw1" target="_blank" class="small-card" rel="noopener">
+                    <span class="small-card-icon"><i class="fas fa-cloud-upload-alt"></i></span>
+                    <span class="small-card-title">Upload Slides</span>
+                </a>
+                <a href="https://66notes.github.io/pdfslide" target="_blank" class="small-card" rel="noopener">
+                    <span class="small-card-icon"><i class="fas fa-file-powerpoint"></i></span>
+                    <span class="small-card-title">Slideshow</span>
+                </a>
+                <a href="wifi.html" class="small-card" rel="noopener">
+                    <span class="small-card-icon"><i class="fas fa-wifi"></i></span>
+                    <span class="small-card-title">WiFi</span>
+                </a>
+                <a href="https://66notes.github.io/66games" target="_blank" class="small-card" rel="noopener">
+                    <span class="small-card-icon"><i class="fas fa-gamepad"></i></span>
+                    <span class="small-card-title">66 Games</span>
+                </a>
             </div>
             <div class="community-grid">
+                <a href="https://m.me/j/AbbHXZKjMGMaHt38/?send_source=gc%3Acopy_invite_link_c" target="_blank" class="community-card" rel="noopener">
+                    <i class="fab fa-facebook-messenger c-icon c-messenger" aria-hidden="true"></i>
+                    <span class="c-title">Messenger</span>
+                </a>
                 <a href="https://chat.whatsapp.com/IWyDnjTr5lk5S2nQuSbxvM" target="_blank" class="community-card" rel="noopener">
-                    <span class="c-icon"><img src="https://img.icons8.com/emoji/96/whatsapp.png" alt="WhatsApp" loading="lazy" /></span>
+                    <i class="fab fa-whatsapp c-icon c-whatsapp" aria-hidden="true"></i>
                     <span class="c-title">WhatsApp</span>
                 </a>
-                <a href="https://m.me/j/AbbHXZKjMGMaHt38/?send_source=gc%3Acopy_invite_link_c" target="_blank" class="community-card" rel="noopener">
-                    <span class="c-icon"><img src="https://img.icons8.com/fluency/96/facebook-messenger--v1.png" alt="Messenger" loading="lazy" /></span>
-                    <span class="c-title">Messenger</span>
+            </div>
+            <div class="drive-card">
+                <span class="tag-pill">All PDFs</span>
+                <span class="drive-icon">
+                    <img src="https://img.icons8.com/fluency/96/google-drive--v1.png" alt="" loading="lazy" />
+                </span>
+                <div class="drive-title">Google Drive</div>
+                <a href="https://drive.google.com/drive/folders/12XM4WM-wv75OaSk3aC0VH1hOWlWIjsJg?usp=sharing" target="_blank" class="btn btn--filled btn--large" rel="noopener">
+                    <span class="material-symbols-rounded">open_in_new</span> Open Drive
                 </a>
             </div>
         </section>
 
         <section class="page" id="page-routine" hidden>
-            <div class="routine-section" id="routineContent"><div class="events-empty">Loading routine...</div></div>
+            <div class="routine-section" id="routineContent"><span class="sk" style="height:16px;width:40%"></span><span class="sk" style="height:130px;width:100%"></span><span class="sk" style="height:16px;width:40%"></span><span class="sk" style="height:220px;width:100%"></span></div>
         </section>
 
         <section class="page" id="page-faculty" hidden>
             <h2>Faculty</h2>
             <p class="subtitle">Contact your instructors</p>
-            <div class="faculty-list" id="facultyList"><div class="events-empty">Loading faculty...</div></div>
+            <div class="faculty-list" id="facultyList"><div class="sk-card"><span class="sk" style="height:14px;width:55%"></span><span class="sk" style="height:10px;width:80%"></span><span class="sk" style="height:10px;width:40%"></span></div><div class="sk-card"><span class="sk" style="height:14px;width:55%"></span><span class="sk" style="height:10px;width:80%"></span><span class="sk" style="height:10px;width:40%"></span></div><div class="sk-card"><span class="sk" style="height:14px;width:55%"></span><span class="sk" style="height:10px;width:80%"></span><span class="sk" style="height:10px;width:40%"></span></div></div>
             <div class="faculty-general-note">
                 <i class="fas fa-info-circle"></i>
                 <div>You can visit during the counseling hours listed above. If you'd like to meet outside of these hours, you can still reach out — <strong>just call the teacher in advance to book a suitable time.</strong></div>
@@ -646,6 +649,23 @@
             $('appBarTitle').innerHTML = TITLES[target];
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }));
+
+        /* ═══════════ SWIPE TABS (right = next, left = back) ═══════════ */
+        let sx = 0, sy = 0, st = 0;
+        document.addEventListener('touchstart', e => {
+            const p = e.touches[0];
+            const edge = p.clientX < 24 || p.clientX > window.innerWidth - 24;
+            st = (e.touches.length > 1 || edge || modal.classList.contains('active') || e.target.closest('.copyable')) ? 0 : Date.now();
+            sx = p.clientX; sy = p.clientY;
+        }, { passive: true });
+        document.addEventListener('touchend', e => {
+            if (!st || Date.now() - st > 600 || String(window.getSelection())) return;
+            const p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
+            if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
+            const tabs = Array.from(navItems);
+            const next = tabs[tabs.findIndex(i => i.classList.contains('is-active')) + (dx > 0 ? 1 : -1)];
+            if (next) next.click();
+        }, { passive: true });
 
         /* ═══════════ THEME TOGGLE ═══════════ */
         (function () {
@@ -926,18 +946,17 @@
                 let details = '';
                 if (f.room) details += '<div class="detail-line"><span class="label">Room:</span> <span class="value">' + f.room + '</span></div>';
                 if (f.department) details += '<div class="detail-line"><span class="label">Department:</span> <span class="value">' + f.department + '</span></div>';
-                if (f.email) details += '<div class="detail-line"><span class="label">Email:</span> <span class="value">' + f.email + '</span></div>';
                 details += counsel;
+                const line = (label, v) => v ? '<div class="contact-line"><span class="label">' + label + '</span><span class="copyable">' + v + '</span></div>' : '';
                 return '<div class="faculty-item">' +
-                    '<div class="faculty-row"><span class="faculty-name">' + f.name + ' <span class="course-code">' + f.course + '</span></span>' +
-                    '<a href="tel:' + f.phone + '" class="faculty-number-link">' + f.phone + '</a></div>' +
+                    '<div class="faculty-row"><span class="faculty-name">' + f.name + ' <span class="course-code">' + f.course + '</span></span></div>' +
                     '<div class="faculty-subject">' + f.subject + '</div>' +
-                    '<div class="faculty-actions">' +
-                    '<a href="tel:' + f.phone + '" class="btn-fac btn-call"><i class="fas fa-phone"></i> Call</a>' +
-                    '<a href="https://wa.me/88' + f.phone + '" target="_blank" class="btn-fac btn-whatsapp" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>' +
-                    '<a href="mailto:' + f.email + '" class="btn-fac btn-email"><i class="fas fa-envelope"></i> Email</a>' +
-                    '</div>' +
                     '<div class="faculty-details">' + details + '</div>' +
+                    '<div class="faculty-contact">' + line('Phone', f.phone) + line('Email', f.email) + '</div>' +
+                    '<div class="faculty-actions">' +
+                    '<a href="https://wa.me/88' + f.phone + '" target="_blank" class="btn-fac btn-whatsapp" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>' +
+                    '<a href="tel:' + f.phone + '" class="btn-fac btn-call"><i class="fas fa-phone"></i> Call</a>' +
+                    '</div>' +
                     '</div>';
             }).join('');
         }
