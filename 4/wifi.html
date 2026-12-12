@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>66Notes WiFi Collection</title>
+    <meta name="description" content="66Notes WiFi Collection – shared WiFi credentials for BUBT Intake 66 students." />
+
+    <!-- Apply saved theme before paint (no flash) -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('66notes_theme') === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --bg: #f4f7fc;
+            --surface: #ffffff;
+            --border: #eef2f6;
+            --text: #1e2a3e;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --navy: #0d2b4e;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --green: #22c55e;
+            --green-light: #dcfce7;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+            --purple: #8b5cf6;
+            --purple-light: #f3e8ff;
+            --radius-sm: 10px;
+            --radius: 14px;
+            --radius-lg: 18px;
+            --radius-xl: 20px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ── DARK THEME ──────────────────────── */
+        :root[data-theme="dark"] {
+            --bg: #0f0f10;
+            --surface: #1a1a1c;
+            --border: #2a2a2d;
+            --text: #eaeaea;
+            --text-secondary: #a0a0a3;
+            --text-muted: #6e6e72;
+            --navy: #e6e8ee;
+            --accent: #7bb0ff;
+            --accent-light: #242428;
+            --green: #4ade80;
+            --green-light: rgba(34, 197, 94, 0.15);
+            --red: #f87171;
+            --red-light: rgba(220, 38, 38, 0.15);
+            --purple: #a78bfa;
+            --purple-light: rgba(139, 92, 246, 0.15);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 100px;
+            min-height: 100vh;
+            line-height: 1.5;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        /* ── TOP BAR ─────────────────────────── */
+        .top-app-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            padding: 0 14px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: background-color var(--transition), border-color var(--transition);
+        }
+        .top-app-bar__title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.3px;
+        }
+        .top-app-bar__title span { color: var(--accent); }
+        .top-app-bar__title small {
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-left: 0.2rem;
+            letter-spacing: 0;
+        }
+        .top-app-bar__actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-app-bar__back {
+            background: var(--accent-light);
+            border: 1px solid #dbeafe;
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            min-height: 32px;
+            transition: all var(--transition);
+        }
+        .top-app-bar__back.visible { display: inline-flex; }
+        .top-app-bar__back .material-symbols-rounded { font-size: 16px; }
+
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s, color var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .theme-toggle-btn:active { transform: scale(0.92); }
+        :root[data-theme="dark"] .theme-toggle-btn { color: #fbbf24; }
+
+        /* ── CONTENT ─────────────────────────── */
+        .content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 16px 14px 40px;
+        }
+
+        .page-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.15rem;
+        }
+        .page-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* ── BUILDING GRID ───────────────────── */
+        .building-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.7rem;
+            margin-bottom: 1.2rem;
+        }
+        @media (min-width: 560px) {
+            .building-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .building-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            min-height: 120px;
+        }
+        .building-card:hover {
+            border-color: #d0d7e2;
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+        :root[data-theme="dark"] .building-card:hover { border-color: #3a3a3e; }
+        .building-card:active { transform: scale(0.97); }
+
+        .building-card .building-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-light);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .building-card.outside .building-icon {
+            background: var(--purple-light);
+            color: var(--purple);
+        }
+        .building-card.no-wifi .building-icon {
+            background: #f3f4f6;
+            color: #9ca3af;
+        }
+        :root[data-theme="dark"] .building-card.no-wifi .building-icon {
+            background: #232326;
+            color: #6e6e72;
+        }
+
+        .building-card .building-name {
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .building-card .building-status {
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 0.15rem 0.55rem;
+            border-radius: 8px;
+            letter-spacing: 0.02em;
+        }
+        .building-status.available {
+            background: var(--green-light);
+            color: #166534;
+        }
+        .building-status.unavailable {
+            background: var(--red-light);
+            color: #991b1b;
+        }
+        :root[data-theme="dark"] .building-status.available { color: #4ade80; }
+        :root[data-theme="dark"] .building-status.unavailable { color: #f87171; }
+
+        /* ── CONTENT VIEW ───────────────────── */
+        .content-view { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wifis-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .wifi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.9rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+        }
+        .wifi-card:hover {
+            border-color: #d0d7e2;
+            box-shadow: var(--shadow);
+        }
+        :root[data-theme="dark"] .wifi-card:hover { border-color: #3a3a3e; }
+        .wifi-card:active { transform: scale(0.985); }
+
+        .wifi-card .wifi-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.05rem;
+        }
+        .wifi-card.outside-card .wifi-icon-box {
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+        }
+
+        .wifi-card .wifi-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .wifi-card .wifi-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--navy);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .wifi-card .wifi-note {
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 0.1rem;
+        }
+
+        .wifi-card .wifi-arrow {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        /* ── EMPTY STATE ─────────────────────── */
+        .empty-state {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .empty-state .empty-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--red-light);
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.8rem;
+            font-size: 1.5rem;
+        }
+        .empty-state .empty-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--red);
+            margin-bottom: 0.3rem;
+        }
+        .empty-state .empty-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ── ACTION BUTTONS (Report / Add New) ─ */
+        .action-section { margin-top: 1.2rem; }
+        .action-note {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 0.6rem;
+            line-height: 1.45;
+        }
+        .action-note strong { color: var(--navy); font-weight: 700; }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+
+        .action-card {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.8rem 0.85rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            text-decoration: none;
+            transition: all var(--transition);
+            box-shadow: var(--shadow-sm);
+            min-height: 62px;
+        }
+        .action-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-1px);
+            border-color: #d0d7e2;
+        }
+        :root[data-theme="dark"] .action-card:hover { border-color: #3a3a3e; }
+        .action-card:active { transform: scale(0.98); }
+
+        .action-card .ac-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.92rem;
+        }
+        .action-card .ac-icon.report { background: var(--red-light); color: var(--red); }
+        .action-card .ac-icon.add { background: var(--accent-light); color: var(--accent); }
+
+        .action-card .ac-text {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+        .action-card .ac-text small {
+            display: block;
+            font-size: 0.62rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* ── PDF BUTTON ──────────────────────── */
+        .pdf-btn {
+            width: 100%;
+            margin-top: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid #dbeafe;
+            background: linear-gradient(135deg, #eff6ff 0%, #f3e8ff 100%);
+            color: var(--navy);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition);
+            min-height: 48px;
+        }
+        .pdf-btn i { color: var(--accent); font-size: 1rem; }
+        .pdf-btn:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+        .pdf-btn:active { transform: scale(0.98); }
+        .pdf-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+        :root[data-theme="dark"] .pdf-btn {
+            background: linear-gradient(135deg, #1b1b21 0%, #241d2e 100%);
+            border-color: #2a2a2d;
+        }
+
+        /* ── FLOATING BACK BUTTON ────────────── */
+        .floating-back {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            z-index: 40;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: none;
+            background: var(--navy);
+            color: var(--surface);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transition: transform 0.15s, box-shadow var(--transition), background-color var(--transition), color var(--transition);
+        }
+        .floating-back.visible { display: flex; animation: fab-in 0.25s ease; }
+        .floating-back:active { transform: translateX(-50%) scale(0.92); }
+        .floating-back .material-symbols-rounded { font-size: 26px; }
+
+        @keyframes fab-in {
+            from { opacity: 0; transform: translateX(-50%) translateY(14px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* ── MODAL ───────────────────────────── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 1rem;
+            backdrop-filter: blur(2px);
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: modal-in 0.25s ease;
+            position: relative;
+        }
+        @keyframes modal-in {
+            from { opacity: 0; transform: scale(0.94) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 0.7rem;
+            right: 0.7rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.06);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            font-size: 1rem;
+            transition: background var(--transition);
+            z-index: 2;
+        }
+        .modal-close:hover { background: rgba(0, 0, 0, 0.12); }
+        :root[data-theme="dark"] .modal-close { background: rgba(255, 255, 255, 0.1); color: #d1d5db; }
+        :root[data-theme="dark"] .modal-close:hover { background: rgba(255, 255, 255, 0.18); }
+
+        .modal-body {
+            padding: 1.5rem 1.3rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .modal-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.7rem;
+        }
+
+        .qr-container {
+            width: 200px;
+            height: 200px;
+            background: #fff;
+            padding: 8px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .qr-container img, .qr-container canvas {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .wifi-detail {
+            width: 100%;
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 0.55rem;
+            text-align: left;
+        }
+        :root[data-theme="dark"] .wifi-detail { background: #202024; }
+        .wifi-detail .d-label {
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.15rem;
+        }
+        .wifi-detail .d-value {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy);
+            font-family: 'Poppins', monospace;
+            word-break: break-all;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        .modal-actions .btn-action {
+            flex: 1;
+            padding: 0.65rem 0.8rem;
+            border-radius: 40px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: all var(--transition);
+            text-decoration: none;
+            min-height: 42px;
+        }
+        .btn-copy {
+            background: var(--navy);
+            color: #ffffff;
+            box-shadow: 0 3px 12px rgba(13, 43, 78, 0.2);
+        }
+        :root[data-theme="dark"] .btn-copy { color: #101012; }
+        .btn-copy:active { transform: scale(0.97); }
+        .btn-copy.copied {
+            background: var(--green);
+            color: #ffffff;
+            box-shadow: 0 3px 12px rgba(34, 197, 94, 0.3);
+        }
+        :root[data-theme="dark"] .btn-copy.copied { color: #08130a; }
+
+        @media (max-width: 480px) {
+            .content { padding: 12px 10px 30px; }
+            .building-grid { gap: 0.55rem; }
+            .building-card { min-height: 106px; padding: 0.8rem 0.6rem; }
+            .building-card .building-icon { width: 38px; height: 38px; font-size: 1rem; }
+            .building-card .building-name { font-size: 0.75rem; }
+            .building-card .building-status { font-size: 0.55rem; }
+            .qr-container { width: 180px; height: 180px; }
+            .action-card { padding: 0.7rem 0.65rem; gap: 0.5rem; }
+            .action-card .ac-icon { width: 32px; height: 32px; font-size: 0.85rem; }
+            .action-card .ac-text { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── TOP BAR ─────────────────────────── -->
+    <header class="top-app-bar">
+        <div class="top-app-bar__title">
+            66<span>Notes</span> <small>WiFi Collection</small>
+        </div>
+        <div class="top-app-bar__actions">
+            <button class="top-app-bar__back" id="backBtn" onclick="goHome()">
+                <span class="material-symbols-rounded">arrow_back</span> Back
+            </button>
+            <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Switch to dark mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <!-- ── BUILDING SELECTION VIEW ─────────── -->
+        <section id="view-home">
+            <div class="page-title">Select a location</div>
+            <div class="page-subtitle">Tap on a location to view its available WiFi networks</div>
+
+            <div class="building-grid" id="buildingGrid"></div>
+
+            <!-- Report / Add New WiFi + PDF -->
+            <div class="action-section">
+                <div class="action-note">
+                    If any WiFi password is wrong or you want to add one —
+                    <strong>message us on Facebook!</strong>
+                </div>
+                <div class="action-grid">
+                    <a class="action-card" href="https://www.facebook.com/profile.php?id=61594792364808" target="_blank" rel="noopener">
+                        <span class="ac-icon report"><i class="fas fa-flag"></i></span>
+                        <span class="ac-text">Report<small>wrong password</small></span>
+                    </a>
+                    <a class="action-card" href="https://www.facebook.com/profile.php?id=61594792364808" target="_blank" rel="noopener">
+                        <span class="ac-icon add"><i class="fas fa-plus"></i></span>
+                        <span class="ac-text">Add<small>new WiFi</small></span>
+                    </a>
+                </div>
+
+                <button class="pdf-btn" id="pdfBtn" onclick="downloadPdf()" type="button">
+                    <i class="fas fa-file-pdf"></i> Save all passwords offline (PDF)
+                </button>
+            </div>
+        </section>
+
+        <!-- ── BUILDING CONTENT VIEW ───────────── -->
+        <section id="view-content" hidden class="content-view">
+            <div id="contentBody"></div>
+
+            <div class="action-section">
+                <div class="action-note">
+                    If any WiFi password is wrong or you want to add one —
+                    <strong>message us on Facebook!</strong>
+                </div>
+                <div class="action-grid">
+                    <a class="action-card" href="https://www.facebook.com/profile.php?id=61594792364808" target="_blank" rel="noopener">
+                        <span class="ac-icon report"><i class="fas fa-flag"></i></span>
+                        <span class="ac-text">Report<small>wrong password</small></span>
+                    </a>
+                    <a class="action-card" href="https://www.facebook.com/profile.php?id=61594792364808" target="_blank" rel="noopener">
+                        <span class="ac-icon add"><i class="fas fa-plus"></i></span>
+                        <span class="ac-text">Add<small>new WiFi</small></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── FLOATING BACK BUTTON ────────────── -->
+    <button class="floating-back" id="floatingBack" onclick="goHome()" aria-label="Back to locations" title="Back">
+        <span class="material-symbols-rounded">arrow_back</span>
+    </button>
+
+    <!-- ── WIFI MODAL ──────────────────────── -->
+    <div class="modal-overlay" id="wifiModal" onclick="if(event.target === this) closeWifiModal()">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeWifiModal()">✕</button>
+            <div class="modal-body">
+                <div class="modal-label">Scan to Connect</div>
+
+                <div class="qr-container" id="qrContainer"></div>
+
+                <div class="wifi-detail">
+                    <div class="d-label">WiFi Name</div>
+                    <div class="d-value" id="modalSsid">—</div>
+                </div>
+
+                <div class="wifi-detail">
+                    <div class="d-label">Password</div>
+                    <div class="d-value" id="modalPass">—</div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-action btn-copy" id="copyBtn" onclick="copyCredentials()">
+                        <i class="fas fa-copy"></i> Copy password
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code + PDF Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        // ══════════════════════════════════════════════
+        //  📝 WiFi DATA  (N = network name, P = password)
+        // ══════════════════════════════════════════════
+        const WIFI_DATA = {
+            b1: {
+                name: 'Building 1',
+                hasWifi: true,
+                wifis: [
+                    { ssid: 'Online_Payments', pass: 'bubt1234', note: 'Building 1 • Online Payments' }
+                ]
+            },
+            b2: {
+                name: 'Building 2',
+                hasWifi: false
+            },
+            b3: {
+                name: 'Building 3',
+                hasWifi: true,
+                wifis: [
+                    { ssid: 'WiFi_BUBT Library 1', pass: 'bubt1234', note: 'BUBT Library' }
+                ]
+            },
+            b4: {
+                name: 'Building 4',
+                hasWifi: true,
+                wifis: [
+                    { ssid: 'Cafeteria', pass: 'bubt1234', note: 'B4 2nd Floor • BBA Cafeteria' },
+                    { ssid: 'ROOM-501', pass: 'bubt1234', note: 'Room 501' },
+                    { ssid: 'Room-702', pass: 'Room@702', note: 'Faculty Room 702' },
+                    { ssid: 'Room-903', pass: 'Room@903', note: 'Room 903' },
+                    { ssid: 'Room-803', pass: 'Room@803', note: 'Room 803' }
+                ]
+            },
+            b5: {
+                name: 'Building 5',
+                hasWifi: false
+            },
+            outside: {
+                name: 'Outside Bubt',
+                hasWifi: true,
+                isOutside: true,
+                wifis: [
+                    { ssid: 'lp', pass: '26262626@', note: "Learner's Point" }
+                ]
+            }
+        };
+
+        const FB_URL = 'https://www.facebook.com/profile.php?id=61594792364808';
+
+        // ── THEME ────────────────────────────────────
+        const themeBtn = document.getElementById('themeToggle');
+
+        function applyTheme(dark) {
+            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            themeBtn.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', dark ? '#0f0f10' : '#ffffff');
+            try { localStorage.setItem('66notes_theme', dark ? 'dark' : 'light'); } catch (e) { }
+        }
+
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark');
+
+        themeBtn.addEventListener('click', () => {
+            applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+        });
+
+        // ── RENDER BUILDING GRID ─────────────────────
+        function renderBuildings() {
+            const grid = document.getElementById('buildingGrid');
+            let html = '';
+            Object.entries(WIFI_DATA).forEach(([key, b]) => {
+                const isOutside = b.isOutside ? ' outside' : '';
+                const noWifi = !b.hasWifi ? ' no-wifi' : '';
+                const statusClass = b.hasWifi ? 'available' : 'unavailable';
+                const statusText = b.hasWifi ? 'Available' : 'No passwords';
+                const icon = b.isOutside ? 'fa-mug-hot' : 'fa-building';
+                html += `
+                    <button class="building-card${isOutside}${noWifi}" onclick="openBuilding('${key}')">
+                        <div class="building-icon"><i class="fas ${icon}"></i></div>
+                        <div class="building-name">${b.name}</div>
+                        <div class="building-status ${statusClass}">${statusText}</div>
+                    </button>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        // ── OPEN BUILDING ────────────────────────────
+        function openBuilding(key) {
+            const b = WIFI_DATA[key];
+            const body = document.getElementById('contentBody');
+            let html = '';
+
+            html += `<div class="page-title">${b.name}</div>`;
+            html += `<div class="page-subtitle">${b.hasWifi ? 'Tap a WiFi to view QR code and credentials' : 'No WiFi info yet'}</div>`;
+
+            if (!b.hasWifi) {
+                html += `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="empty-title">No passwords available for now</div>
+                        <div class="empty-desc">You can add one by messaging us on Facebook — use the buttons below.</div>
+                    </div>
+                `;
+            } else {
+                html += `<div class="wifis-list">`;
+                b.wifis.forEach((w, idx) => {
+                    const cardClass = b.isOutside ? 'wifi-card outside-card' : 'wifi-card';
+                    html += `
+                        <div class="${cardClass}" onclick="openWifiModal('${key}', ${idx})">
+                            <div class="wifi-icon-box"><i class="fas fa-wifi"></i></div>
+                            <div class="wifi-info">
+                                <div class="wifi-name">${escapeHtml(w.ssid)}</div>
+                                <div class="wifi-note">${escapeHtml(w.note)}</div>
+                            </div>
+                            <div class="wifi-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            body.innerHTML = html;
+
+            // Switch views
+            document.getElementById('view-home').hidden = true;
+            document.getElementById('view-content').hidden = false;
+            document.getElementById('backBtn').classList.add('visible');
+            document.getElementById('floatingBack').classList.add('visible');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ── GO HOME ─────────────────────────────────
+        function goHome() {
+            document.getElementById('view-home').hidden = false;
+            document.getElementById('view-content').hidden = true;
+            document.getElementById('backBtn').classList.remove('visible');
+            document.getElementById('floatingBack').classList.remove('visible');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ── OPEN WIFI MODAL ──────────────────────────
+        let currentWifi = null;
+
+        function openWifiModal(buildingKey, wifiIndex) {
+            const wifi = WIFI_DATA[buildingKey].wifis[wifiIndex];
+            currentWifi = wifi;
+
+            document.getElementById('modalSsid').textContent = wifi.ssid;
+            document.getElementById('modalPass').textContent = wifi.pass;
+
+            // Generate WiFi QR code
+            const qrString = `WIFI:T:WPA;S:${escapeWifi(wifi.ssid)};P:${escapeWifi(wifi.pass)};;`;
+            const container = document.getElementById('qrContainer');
+            container.innerHTML = '';
+            new QRCode(container, {
+                text: qrString,
+                width: 180,
+                height: 180,
+                colorDark: '#0d2b4e',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+
+            // Reset copy button
+            const copyBtn = document.getElementById('copyBtn');
+            copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy password';
+            copyBtn.classList.remove('copied');
+
+            document.getElementById('wifiModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWifiModal() {
+            document.getElementById('wifiModal').classList.remove('active');
+            document.body.style.overflow = '';
+            currentWifi = null;
+        }
+
+        // ── COPY PASSWORD ONLY ───────────────────────
+        function copyCredentials() {
+            if (!currentWifi) return;
+            const text = currentWifi.pass;   // only the password
+
+            const onSuccess = () => {
+                const btn = document.getElementById('copyBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copy password';
+                    btn.classList.remove('copied');
+                }, 2000);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+            } else {
+                fallbackCopy(text, onSuccess);
+            }
+        }
+
+        function fallbackCopy(text, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                cb();
+            } catch (e) {
+                alert('Could not copy. Please copy manually.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ── SAVE ALL PASSWORDS AS PDF ────────────────
+        function downloadPdf() {
+            const btn = document.getElementById('pdfBtn');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF…';
+
+            try {
+                const jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || null;
+                if (!jsPDFCtor) throw new Error('jsPDF not available');
+
+                const doc = new jsPDFCtor({ unit: 'mm', format: 'a4' });
+                const pageW = doc.internal.pageSize.getWidth();
+                const pageH = doc.internal.pageSize.getHeight();
+                const margin = 16;
+                let y = 22;
+
+                // Header
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(20);
+                doc.setTextColor(13, 43, 78);
+                doc.text('66Notes WiFi Collection', margin, y);
+                y += 8;
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(10);
+                doc.setTextColor(110, 116, 128);
+                doc.text('BUBT Intake 66 — shared WiFi credentials', margin, y);
+                y += 5;
+                doc.text('Generated: ' + new Date().toLocaleString(), margin, y);
+                y += 11;
+
+                Object.values(WIFI_DATA).forEach(b => {
+                    if (!b.hasWifi || !b.wifis || !b.wifis.length) return;
+
+                    if (y > pageH - 34) { doc.addPage(); y = 22; }
+
+                    doc.setDrawColor(226, 232, 240);
+                    doc.setLineWidth(0.3);
+                    doc.line(margin, y, pageW - margin, y);
+                    y += 7;
+
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(13);
+                    doc.setTextColor(13, 43, 78);
+                    doc.text(b.name, margin, y);
+                    y += 7;
+
+                    b.wifis.forEach(w => {
+                        if (y > pageH - 30) { doc.addPage(); y = 22; }
+
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(10.5);
+                        doc.setTextColor(30, 42, 62);
+                        doc.text('WiFi Name : ' + w.ssid, margin + 4, y);
+                        y += 5.5;
+
+                        doc.setFont('helvetica', 'normal');
+                        doc.setTextColor(37, 99, 235);
+                        doc.text('Password  : ' + w.pass, margin + 4, y);
+                        y += 5.5;
+
+                        if (w.note) {
+                            doc.setFontSize(8.5);
+                            doc.setTextColor(140, 146, 158);
+                            doc.text(w.note, margin + 4, y);
+                            y += 4.8;
+                        }
+                        y += 1.8;
+                    });
+
+                    y += 3;
+                });
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(150, 156, 168);
+                doc.text('Shared by students — verify passwords before use. Report issues via our Facebook page.', margin, pageH - 12);
+
+                doc.save('66notes-wifi-passwords.pdf');
+            } catch (err) {
+                console.warn('PDF generation failed, falling back to print:', err);
+                fallbackPrintPasswords();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        // Fallback if jsPDF could not load — open a printable page
+        function fallbackPrintPasswords() {
+            let rows = '';
+            Object.values(WIFI_DATA).forEach(b => {
+                if (!b.hasWifi || !b.wifis || !b.wifis.length) return;
+                rows += `<h2>${escapeHtml(b.name)}</h2><table>`;
+                b.wifis.forEach(w => {
+                    rows += `<tr><td><b>${escapeHtml(w.ssid)}</b><br><small>${escapeHtml(w.note || '')}</small></td>
+                             <td class="pass">${escapeHtml(w.pass)}</td></tr>`;
+                });
+                rows += `</table>`;
+            });
+
+            const win = window.open('', '_blank');
+            if (!win) { alert('Please allow pop-ups to save the PDF.'); return; }
+
+            win.document.write(`<!DOCTYPE html><html><head><title>66Notes WiFi Passwords</title>
+                <style>
+                    body{font-family:Arial,Helvetica,sans-serif;padding:24px;color:#1e2a3e;}
+                    h1{color:#0d2b4e;margin-bottom:4px;}
+                    h2{color:#0d2b4e;font-size:16px;margin:22px 0 8px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;}
+                    table{width:100%;border-collapse:collapse;font-size:13px;}
+                    td{padding:8px 6px;border-bottom:1px solid #eef2f6;vertical-align:top;}
+                    td.pass{font-family:monospace;font-weight:bold;color:#2563eb;text-align:right;}
+                    small{color:#6b7280;}
+                    p.meta{color:#6b7280;font-size:12px;}
+                </style></head><body>
+                <h1>66Notes WiFi Collection</h1>
+                <p class="meta">BUBT Intake 66 — shared WiFi credentials<br>Generated: ${new Date().toLocaleString()}</p>
+                ${rows}
+                <script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script>
+                </body></html>`);
+            win.document.close();
+        }
+
+        // ── HELPERS ──────────────────────────────────
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        function escapeWifi(s) {
+            return String(s).replace(/([\\;,:"])/g, '\\$1');
+        }
+
+        // ── INIT ─────────────────────────────────────
+        renderBuildings();
+    </script>
+</body>
+</html>
