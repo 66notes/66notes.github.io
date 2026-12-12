@@ -350,6 +350,11 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
+        .dl-btn { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: -0.35rem auto 1.1rem; padding: 0 1.2rem; min-height: 38px; border-radius: 40px; border: none; background: var(--accent-light); color: var(--accent); font-family: 'Poppins', sans-serif; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+        .dl-btn:active { transform: scale(0.96); }
+        .save-box { padding: 0.8rem; text-align: center; max-width: 420px; }
+        .save-box img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+        .save-box p { font-size: 0.75rem; font-weight: 600; margin: 0.6rem 0; }
     </style>
 </head>
 <body>
@@ -870,6 +875,128 @@
             slideTimer = rotate(box.children, 4000);
         }
 
+        /* ═══════════ ROUTINE IMAGE DOWNLOAD ═══════════ */
+        const dlButton = type => '<button class="dl-btn" type="button" data-dl="' + type + '"><i class="fas fa-download"></i> Download</button>';
+
+        function routineData(type) {
+            if (type === 'exam') {
+                return {
+                    title: 'Exam Routine', file: '66Notes-exam-routine.png',
+                    cols: [20, 30, 24, 26], head: ['Date', 'Time', 'Course', 'Room'],
+                    rows: (DATA.routine.examSchedule || []).map(e => [e.day + ' ' + e.month + (e.dow ? '\n' + e.dow : ''), e.time, e.course, e.room])
+                };
+            }
+            return {
+                title: 'Class Routine', file: '66Notes-class-routine.png',
+                cols: [14, 30, 14, 24, 18], head: ['Day', 'Time', 'Room', 'Course', 'Faculty'], merge: true,
+                rows: DATA.classes.map(c => [DAYS[c.day].slice(0, 3).toUpperCase(), to12p(c.sh, c.sm) + ' – ' + to12p(c.eh, c.em), c.room, c.course, c.fac])
+            };
+        }
+
+        /* Draws on a 1080 grid, exported at 2160 x 2160 */
+        function drawRoutine(d) {
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 2160;
+            const g = canvas.getContext('2d');
+            g.scale(2, 2);
+            const font = (weight, size) => { g.font = weight + ' ' + size + 'px Poppins, sans-serif'; };
+            const fill = (color, x, y, w, h) => { g.fillStyle = color; g.fillRect(x, y, w, h); };
+            /* Text centred vertically in a cell, shrunk if too wide */
+            const text = (str, x, cy, w, weight, size, color) => {
+                const lines = String(str == null ? '' : str).split('\n');
+                const lh = size * 1.35;
+                lines.forEach((line, i) => {
+                    const wt = i ? 500 : weight;
+                    let fs = i ? size * 0.8 : size;
+                    font(wt, fs);
+                    const tw = g.measureText(line).width;
+                    if (tw > w) font(wt, fs * w / tw);
+                    g.fillStyle = i ? '#9ca3af' : color;
+                    g.fillText(line, x, cy + (i - (lines.length - 1) / 2) * lh);
+                });
+            };
+
+            fill('#ffffff', 0, 0, 1080, 1080);
+            g.textBaseline = 'middle';
+
+            /* Logo, top left */
+            font(700, 46);
+            g.fillStyle = '#0d2b4e'; g.fillText('66', 60, 92);
+            const w66 = g.measureText('66').width;
+            g.fillStyle = '#123cf3'; g.fillText('Notes', 60 + w66, 92);
+
+            /* Title */
+            g.textAlign = 'center';
+            font(700, 34);
+            g.fillStyle = '#1e2a3e'; g.fillText(d.title.toUpperCase(), 540, 190);
+            fill('#123cf3', 496, 224, 88, 6);
+
+            /* Table, sized to fit and centred in the remaining space */
+            const X = 60, W = 960, TOP = 270, BOTTOM = 990, HEAD = 62;
+            const n = d.rows.length;
+            const rowH = Math.min(108, (BOTTOM - TOP - HEAD) / n);
+            const size = Math.min(24, rowH * (d.rows.some(r => r.join('').indexOf('\n') > -1) ? 0.3 : 0.44));
+            const H = HEAD + rowH * n;
+            const y0 = TOP + (BOTTOM - TOP - H) / 2;
+            const total = d.cols.reduce((a, b) => a + b, 0);
+            const widths = d.cols.map(c => c / total * W);
+            const xs = widths.map((w, i) => X + widths.slice(0, i).reduce((a, b) => a + b, 0));
+
+            g.textAlign = 'left';
+            fill('#f5f6f9', X, y0, W, HEAD);
+            d.head.forEach((h, i) => text(h.toUpperCase(), xs[i] + 16, y0 + HEAD / 2, widths[i] - 24, 700, 19, '#0d2b4e'));
+            fill('#dde1e8', X, y0 + HEAD - 2, W, 2);
+
+            d.rows.forEach((row, r) => {
+                const y = y0 + HEAD + r * rowH;
+                const newGroup = !d.merge || r === 0 || d.rows[r - 1][0] !== row[0];
+                if (r > 0) fill('#e0e5ec', newGroup ? X : xs[1], y, newGroup ? W : X + W - xs[1], 1.5);
+                row.forEach((cell, i) => {
+                    if (d.merge && i === 0) {
+                        if (!newGroup) return;
+                        const span = d.rows.filter(x => x[0] === cell).length;
+                        text(cell, xs[0] + 16, y + span * rowH / 2, widths[0] - 24, 700, size, '#1f2a3e');
+                        return;
+                    }
+                    text(cell, xs[i] + 16, y + rowH / 2, widths[i] - 24, i === 0 ? 700 : 500, size, '#1f2a3e');
+                });
+            });
+
+            g.strokeStyle = '#e0e5ec';
+            g.lineWidth = 2;
+            g.strokeRect(X, y0, W, H);
+            return canvas;
+        }
+
+        /* iPhone and in-app browsers cannot save straight to the gallery */
+        function showSaveImage(src) {
+            const el = document.createElement('div');
+            el.className = 'modal-overlay active';
+            el.innerHTML = '<div class="modal-box save-box"><img alt="Routine" src="' + src + '"><p>Press and hold the image to save it</p><button class="btn-modal" type="button">Close</button></div>';
+            el.addEventListener('click', e => { if (e.target === el || e.target.closest('button')) el.remove(); });
+            document.body.appendChild(el);
+        }
+
+        async function downloadRoutine(type) {
+            const d = routineData(type);
+            if (document.fonts) {
+                try { await Promise.all([500, 700].map(w => document.fonts.load(w + ' 24px Poppins'))); } catch (e) {}
+            }
+            const canvas = drawRoutine(d);
+            if (/iPhone|iPad|iPod|FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent)) {
+                showSaveImage(canvas.toDataURL('image/png'));
+                return;
+            }
+            canvas.toBlob(blob => {
+                if (!blob) return showSaveImage(canvas.toDataURL('image/png'));
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = d.file;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 10000);
+            }, 'image/png');
+        }
+
         /* ═══════════ ROUTINE RENDER ═══════════ */
         function buildRoutine() {
             const root = $('routineContent');
@@ -909,15 +1036,19 @@
                 '<colgroup><col style="width:20%"><col style="width:30%"><col style="width:24%"><col style="width:26%"></colgroup>' +
                 '<thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Room</th></tr></thead>' +
                 '<tbody>' + examRows + '</tbody></table></div>' +
+                (examSchedule.length ? dlButton('exam') : '') +
                 '<div class="section-label"><i class="fas fa-table"></i> Class Routine</div>' +
                 '<div class="routine-table-wrap"><table class="routine-table">' +
                 '<colgroup><col style="width:14%"><col style="width:26%"><col style="width:14%"><col style="width:22%"><col style="width:24%"></colgroup>' +
                 '<thead><tr><th>Day</th><th>Time</th><th>Room</th><th>Course</th><th>Faculty</th></tr></thead>' +
                 '<tbody>' + classRows + '</tbody></table></div>' +
+                (DATA.classes.length ? dlButton('class') : '') +
                 '<div class="codes-section"><div class="codes-label"><i class="fas fa-key"></i> Classroom Codes</div>' +
                 '<div class="codes-grid">' + (codeCards || '<div class="events-empty">No codes available.</div>') + '</div></div>';
 
             root.addEventListener('click', e => {
+                const dl = e.target.closest('.dl-btn');
+                if (dl) { downloadRoutine(dl.dataset.dl); return; }
                 const btn = e.target.closest('.copy-btn');
                 if (!btn || btn.classList.contains('copied-flash')) return;
                 const orig = btn.innerHTML;
