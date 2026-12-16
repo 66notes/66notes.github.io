@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14271a" />
+  <title>JungleEscape · Carrot Games</title>
+  <style>
+    :root {
+      --bg-outer: #0e1f14;
+      --surface: #ffffff;
+      --glass: rgba(255, 255, 255, 0.92);
+      --border: #cde5d4;
+      --border-strong: #9cc7ab;
+      --navy: #143320;
+      --blue: #e8620c;
+      --blue-dark: #15803d;
+      --gold: #d97706;
+      --crimson: #dc2626;
+      --emerald: #059669;
+      --text: #13261a;
+      --muted: #4b6956;
+      --shadow-lg: 0 16px 36px rgba(14, 31, 20, 0.22);
+      --shadow-sm: 0 3px 10px rgba(14, 31, 20, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1b3b26 0%, var(--bg-outer) 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button, a {
+      font: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: none;
+    }
+
+    .ic {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #e8f8ed 0%, #d2eedb 100%);
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 520px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      }
+      .app {
+        height: min(94vh, 850px);
+        height: min(94dvh, 850px);
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+    }
+
+    [hidden] { display: none !important; }
+    .canvas-wrap { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; background: #1e4d32; }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+    /* ══════════ TOP BAR (start screen): CarrotGames | JungleEscape | sound ══════════ */
+    .header {
+      position: absolute; z-index: 9; left: 10px; right: 10px; top: max(10px, env(safe-area-inset-top));
+      height: 50px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm);
+    }
+    .brand-left { font-size: 0.98rem; font-weight: 800; color: var(--navy); justify-self: start; padding: 8px 4px; }
+    .brand-left span { color: var(--blue); }
+    .brand-center { font-size: 1.28rem; font-weight: 900; letter-spacing: -0.4px; }
+    .brand-center .uni { color: #15803d; }
+    .brand-center .escape { color: var(--blue); }
+    .icon-btn { width: 36px; height: 36px; justify-self: end; border-radius: 10px; background: #f1f8f3; border: 1px solid var(--border); color: var(--navy); display: grid; place-items: center; }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.muted { color: var(--muted); opacity: 0.7; }
+
+    /* ══════════ IN-GAME HUD: progress, draining hearts, carrots, score, 0/100 + timer ══════════ */
+    .hud { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+    .hud-top { position: absolute; left: 10px; right: 10px; top: max(10px, env(safe-area-inset-top)); }
+    .progress-box { background: var(--glass); border: 1px solid var(--border); border-radius: 13px; padding: 9px 12px; box-shadow: var(--shadow-sm); }
+    .progress-track { height: 8px; border-radius: 99px; background: #d8efe0; overflow: hidden; position: relative; }
+    .progress-track::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), rgba(255,255,255,0.85) calc(10% - 2px) 10%); }
+    .progress-fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #16a34a, #f59e0b); transition: transform 0.22s ease; }
+    .hud-row { display: flex; align-items: center; gap: 6px; margin-top: 9px; }
+    .hearts { display: flex; gap: 4px; margin-right: auto; align-items: center; }
+    .hearts svg { width: 29px; height: 26px; shape-rendering: crispEdges; }
+    .carrot-pill { height: 38px; padding: 0 9px; display: flex; align-items: center; gap: 4px; background: var(--glass); border: 2px solid var(--border-strong); border-radius: 12px; font-size: 0.82rem; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .carrot-pill b { color: var(--blue); font-size: 0.95rem; }
+    .score-pill { min-width: 92px; height: 38px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--glass); border: 2px solid var(--border-strong); border-radius: 12px; font-size: 0.86rem; font-weight: 800; color: var(--navy); }
+    .score-pill b { font-size: 1.15rem; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .pause-btn { pointer-events: auto; width: 38px; height: 38px; border-radius: 12px; background: var(--glass); border: 2px solid var(--border-strong); color: var(--navy); display: grid; place-items: center; }
+    .pause-btn:active { transform: scale(0.92); }
+    .bottom-bar { position: absolute; left: 14px; right: 14px; bottom: max(8px, env(safe-area-inset-bottom)); height: 40px; padding: 0 14px; gap: 10px; white-space: nowrap; display: flex; align-items: center; justify-content: space-between; background: var(--surface); border: 2px solid var(--border-strong); border-radius: 12px; font-size: 1.02rem; font-weight: 900; color: var(--navy); box-shadow: var(--shadow-sm); font-variant-numeric: tabular-nums; }
+    .bottom-bar .tree-count b { color: #15803d; }
+    .bottom-bar .time-readout { color: var(--blue); }
+
+    /* ══════════ START SCREEN ══════════ */
+    .start-ui { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 9px; padding: 10px 10px max(10px, env(safe-area-inset-bottom)); pointer-events: none; }
+    .picker { pointer-events: auto; background: rgba(255, 255, 255, 0.93); border: 1px solid var(--border-strong); border-radius: 16px; padding: 6px 8px 8px; text-align: center; max-width: 100%; }
+    .picker small { display: block; font-size: 0.68rem; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .swatches { display: flex; justify-content: center; gap: clamp(4px, 1.6vw, 8px); }
+    .swatch { width: clamp(28px, 8.2vw, 33px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--border-strong); transition: transform 0.15s; }
+    .swatch.on { transform: scale(1.18); box-shadow: 0 0 0 3px var(--navy); }
+    .tap-btn { pointer-events: auto; background: var(--navy); color: #fff; border: 2px solid #4ade80; padding: 11px 34px; border-radius: 999px; font-size: 1rem; font-weight: 900; letter-spacing: 0.6px; box-shadow: 0 8px 20px rgba(14, 31, 20, 0.38); animation: pulseTap 1.3s ease-in-out infinite; }
+    @keyframes pulseTap { 50% { transform: scale(1.06); } }
+
+    @media (max-height: 700px) {
+      .tap-btn { padding: 8px 28px; font-size: 0.9rem; }
+      .start-ui { gap: 6px; }
+      .picker { padding: 4px 8px 6px; }
+      .picker small { margin-bottom: 3px; }
+    }
+    @media (max-height: 600px) {
+      .picker small { display: none; }
+      .swatch { width: 26px; }
+      .tap-btn { padding: 6px 24px; font-size: 0.82rem; }
+      .start-ui { gap: 5px; padding-bottom: 6px; }
+    }
+
+    .save-note { font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+
+    /* ══════════ MODALS (PAUSE / END) ══════════ */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 26, 17, 0.78);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay[hidden] { display: none; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      max-height: 92%;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .modal-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .modal-detail {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .score-box {
+      background: #f3fbf6;
+      border: 1px solid #d5eee0;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .acad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .acad-cell {
+      background: #ffffff;
+      border: 1px solid #dcefe4;
+      border-radius: 10px;
+      padding: 7px 4px;
+    }
+    .acad-cell small {
+      display: block;
+      font-size: 0.54rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .acad-cell b {
+      display: block;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--blue); color: #ffffff; }
+    .btn-gold { background: var(--gold); color: #ffffff; }
+    .btn-secondary { background: #ffffff; color: var(--navy); border: 2px solid var(--border); }
+  </style>
+<style>
+.lan-btns{display:flex;gap:8px;width:100%;pointer-events:auto}.lan-btns .btn{margin:0;flex:1}
+.lan-list{display:grid;gap:6px;margin:8px 0}.lan-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid var(--border);font-weight:800}
+.lan-row i{width:16px;height:16px;border-radius:50%}
+.lan-code{width:100%;height:42px;margin-top:8px;border-radius:12px;border:2px solid var(--border);text-align:center;font-size:1rem}
+.modal-card{max-height:100%;overflow-y:auto}#endDetail{white-space:pre-line}.btn:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- TOP BAR (start screen) -->
+    <header class="header" id="header">
+      <div class="brand-left">Carrot<span>Games</span></div>
+      <div class="brand-center"><span class="uni">Jungle</span><span class="escape">Escape</span></div>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound"></button>
+    </header>
+
+    <!-- IN-GAME HUD -->
+    <div class="hud" id="hud" hidden>
+      <div class="hud-top">
+        <div class="progress-box"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+        <div class="hud-row">
+          <div class="hearts" id="hearts"></div>
+          <div class="carrot-pill" aria-label="Carrots collected"><span>🥕</span><b id="carrotVal">0</b>/10</div>
+          <button class="pause-btn" id="pauseBtn" aria-label="Pause game"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg></button>
+          <div class="score-pill">Score: <b id="scoreVal">0</b></div>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <span class="tree-count"><b id="progressCount">0</b> / 100</span>
+        <b class="time-readout" id="timeVal" aria-label="Time">0:00</b>
+      </div>
+    </div>
+
+    <!-- START SCREEN -->
+    <div class="start-ui" id="startUI">
+      <div class="picker" id="picker">
+        <small id="playerTag">Pick your bird</small>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <button class="tap-btn" id="tapBtn">TAP TO START</button>
+      <p id="myBest" style="margin:0;font-weight:800;text-align:center;color:#ffffff;text-shadow:0 1px 4px rgba(0,0,0,0.65)"></p>
+      <div class="lan-btns">
+        <button class="btn btn-primary" id="hostBtn" type="button">Create room</button>
+        <button class="btn btn-secondary" id="joinBtn" type="button">Join room</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE OVERLAY -->
+  <div class="overlay" id="pauseOverlay" hidden>
+    <div class="modal-card">
+      <h2 class="modal-title">Game Paused</h2>
+      <p class="modal-sub">Catch your breath in the jungle canopy.</p>
+      <button class="btn btn-primary" id="resumeBtn">Resume</button>
+      <button class="btn btn-secondary" id="pauseSound">Sound: On</button>
+      <button class="btn btn-secondary" id="restartBtn">Restart</button>
+      <button class="btn btn-secondary menu-btn">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- END / VICTORY OVERLAY -->
+  <div class="overlay" id="endOverlay" hidden>
+    <div class="modal-card">
+      <h2 class="modal-title" id="endTitle">Game Over</h2>
+      <p class="modal-sub" id="endSub"></p>
+      <p class="modal-detail" id="endDetail"></p>
+
+      <div class="score-box">
+        <div class="acad-grid">
+          <div class="acad-cell"><small>Score</small><b id="endScore" style="color:var(--blue)">0</b></div>
+          <div class="acad-cell"><small>Time</small><b id="endTime">0:00</b></div>
+          <div class="acad-cell"><small>Your best</small><b id="endBest" style="color:var(--emerald)">0</b></div>
+        </div>
+      </div>
+      <p class="save-note" id="saveNote"></p>
+
+      <button class="btn btn-primary" id="againBtn">Play Again</button>
+      <button class="btn btn-secondary menu-btn">Main Menu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     PLAYER (Carrot Games login — web fallback: Guest)
+     ========================================================= */
+  const FREE = new URLSearchParams(location.search).get('free') === '1';
+  let user = null;
+  if (FREE) {
+    user = { roll: 'free', name: 'Guest' };
+  } else {
+    try { user = JSON.parse(localStorage.getItem('66games_user')); } catch {}
+  }
+  if (!user || !user.name) user = { roll: '', name: 'Guest' };
+  const playerName = user.name;
+  const playerId = String(user.roll || '');
+
+  const STORAGE_BEST = 'jungleescape_best_app';
+  const STORAGE_BIRD = 'uniescape_bird_v1';
+  const STORAGE_MUTE = 'uniescape_muted_v4';
+
+  const $ = id => document.getElementById(id);
+  const canvas = $('gameCanvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  if (!CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      this.moveTo(x + r, y);
+      this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r);
+      this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r);
+      this.closePath();
+      return this;
+    };
+  }
+
+  $('playerTag').textContent = FREE ? 'To rank on the leaderboard you need 66Games Pro' : `${playerName}, pick your bird`;
+  if (FREE) $('swatches').hidden = true;
+
+  function saveVal(key, val) {
+    try { localStorage.setItem(key, String(val)); } catch {}
+  }
+  function loadRun(key) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key));
+      if (typeof v === 'number' && v > 0) return { score: v, time: null };
+      if (v && v.score > 0) return v;
+    } catch {}
+    return null;
+  }
+  function beats(a, b) {
+    if (!b) return true;
+    if (a.score !== b.score) return a.score > b.score;
+    if (a.time == null) return false;
+    return b.time == null || a.time < b.time;
+  }
+  const clock = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+
+  /* =========================================================
+     BIRD COLOURS
+     ========================================================= */
+  const BIRDS = {
+    orange: { body: '#f97316', line: '#7c2d12', belly: '#fed7aa' },
+    blue:   { body: '#2563eb', line: '#15241a', belly: '#bfdbfe' },
+    red:    { body: '#ef4444', line: '#7f1d1d', belly: '#fecaca' },
+    green:  { body: '#22c55e', line: '#14532d', belly: '#bbf7d0' },
+    yellow: { body: '#facc15', line: '#713f12', belly: '#fef9c3' },
+    pink:   { body: '#ec4899', line: '#831843', belly: '#fbcfe8' },
+    purple: { body: '#8b5cf6', line: '#4c1d95', belly: '#dff5e6' },
+    cyan:   { body: '#06b6d4', line: '#275235', belly: '#daf3e2' },
+    black:  { body: '#334155', line: '#07120b', belly: '#94a3b8' }
+  };
+  let birdName = 'orange';
+  try { const b = localStorage.getItem(STORAGE_BIRD); if (!FREE && BIRDS[b]) birdName = b; } catch {}
+
+  function fetchLeaderboard() {}
+  function submitScore() { $('saveNote').textContent = ''; }
+
+  /* =========================================================
+     WEB AUDIO SOUND EFFECTS
+     ========================================================= */
+  const Sound = (() => {
+    let ac = null, noise = null;
+    let muted = true;
+    try { muted = localStorage.getItem(STORAGE_MUTE) !== '0'; } catch {}
+
+    function ctxA() {
+      if (muted) return null;
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        return ac;
+      } catch { return null; }
+    }
+
+    function tone(f1, f2, dur, type = 'sine', vol = 0.09, delay = 0) {
+      const a = ctxA();
+      if (!a) return;
+      const t = a.currentTime + delay;
+      const o = a.createOscillator();
+      const g = a.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f1, t);
+      if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(a.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+
+    function makeNoise(a) {
+      const len = Math.floor(a.sampleRate * 0.24);
+      const buf = a.createBuffer(1, len, a.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.42));
+      return buf;
+    }
+
+    function crash() {
+      const a = ctxA();
+      if (!a) return;
+      if (!noise) noise = makeNoise(a);
+      const src = a.createBufferSource(); src.buffer = noise;
+      const flt = a.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 950;
+      const g = a.createGain(); g.gain.setValueAtTime(0.18, a.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.24);
+      src.connect(flt); flt.connect(g); g.connect(a.destination);
+      src.start();
+    }
+
+    return {
+      isMuted: () => muted,
+      warmUp() { const a = ctxA(); if (a && !noise) noise = makeNoise(a); },
+      toggle() { muted = !muted; saveVal(STORAGE_MUTE, muted ? 1 : 0); this.warmUp(); return muted; },
+      flap: () => tone(310, 520, 0.08, 'triangle', 0.08),
+      pass: () => tone(640, 860, 0.06, 'sine', 0.05),
+      hit: () => { crash(); tone(185, 70, 0.2, 'sawtooth', 0.11); },
+      lifeUp: () => { tone(523, 659, 0.11, 'triangle', 0.1, 0); tone(659, 880, 0.16, 'triangle', 0.11, 0.09); },
+      victory: () => [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, n, i === 3 ? 0.45 : 0.15, 'triangle', 0.12, i * 0.1)),
+      gameOver: () => { tone(310, 220, 0.16, 'sawtooth', 0.09, 0); tone(220, 120, 0.34, 'sawtooth', 0.1, 0.16); }
+    };
+  })();
+
+  function syncSoundIcon() {
+    const btn = $('soundBtn');
+    const m = Sound.isMuted();
+    btn.classList.toggle('muted', m);
+    btn.innerHTML = m
+      ? '<svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>'
+      : '<svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    $('pauseSound').textContent = m ? 'Sound: Off' : 'Sound: On';
+  }
+
+  /* =========================================================
+     JUNGLE ATMOSPHERE & GAME CONSTANTS
+     ========================================================= */
+  const TOTAL_TREES = 100;
+  const MAX_LIVES = 3;
+  // Without carrots, 3.0 lives drain over 90 trees (30 trees per full life).
+  // Each carrot restores 2 trees worth of life (2/30 = 1/15 of a heart), capped at 3.0 lives.
+  const BASE_SURVIVAL_TREES = 90;
+  const LIFE_PER_TREE = MAX_LIVES / BASE_SURVIVAL_TREES;
+  const CARROT_TREE_BONUS = 2;
+  const CARROT_LIFE_GAIN = CARROT_TREE_BONUS * LIFE_PER_TREE;
+  const TREE_SPACING = 335;
+  const WALL_TRAVEL = 410;
+  const TREE_W = 72;
+
+  // 10 carrots per game: 1 per 10-tree zone, alternating risky edge spots and middle spots
+  const CARROT_PLAN = [
+    { tree: 7,  risky: true,  side: -1 },
+    { tree: 16, risky: false, side: 0  },
+    { tree: 25, risky: true,  side: 1  },
+    { tree: 34, risky: false, side: 0  },
+    { tree: 43, risky: true,  side: -1 },
+    { tree: 52, risky: false, side: 0  },
+    { tree: 61, risky: true,  side: 1  },
+    { tree: 70, risky: false, side: 0  },
+    { tree: 79, risky: true,  side: -1 },
+    { tree: 88, risky: true,  side: 1  }
+  ];
+
+  const JUNGLE_ZONES = [
+    // 0: Sunlit Jungle Canopy
+    { top: [52, 148, 126], mid: [134, 212, 168], bot: [218, 245, 206], ridge: [34, 112, 74], canopy: [22, 84, 52], nearTree: [15, 62, 38], sunBeam: 0.24, mist: 0.22, star: 0, rain: 0, sunY: 112, sunR: 24, sunCol: [254, 243, 150], moon: false },
+    // 1: Emerald Rainforest
+    { top: [26, 118, 92], mid: [82, 178, 134], bot: [182, 232, 188], ridge: [24, 96, 62], canopy: [16, 72, 44], nearTree: [11, 52, 32], sunBeam: 0.16, mist: 0.30, star: 0, rain: 0, sunY: 96, sunR: 20, sunCol: [254, 249, 195], moon: false },
+    // 2: Golden Sunbeams
+    { top: [46, 132, 108], mid: [148, 204, 146], bot: [246, 236, 178], ridge: [38, 104, 66], canopy: [24, 78, 46], nearTree: [16, 56, 33], sunBeam: 0.34, mist: 0.18, star: 0, rain: 0, sunY: 155, sunR: 26, sunCol: [253, 224, 102], moon: false },
+    // 3: Tropical Monsoon Mist
+    { top: [34, 68, 76], mid: [68, 116, 112], bot: [132, 174, 158], ridge: [28, 66, 56], canopy: [19, 50, 42], nearTree: [13, 38, 32], sunBeam: 0.04, mist: 0.42, star: 0, rain: 0.9, sunY: 120, sunR: 0, sunCol: [200, 220, 215], moon: false },
+    // 4: Amber Jungle Dusk (approaching tree 90)
+    { top: [48, 34, 78], mid: [176, 86, 54], bot: [248, 186, 86], ridge: [54, 42, 62], canopy: [34, 28, 44], nearTree: [22, 18, 30], sunBeam: 0.22, mist: 0.20, star: 0.25, rain: 0, sunY: 318, sunR: 34, sunCol: [254, 215, 102], moon: false },
+    // 5: Moonlit Clearing (final stretch 90..100)
+    { top: [10, 24, 42], mid: [18, 48, 66], bot: [34, 82, 92], ridge: [14, 38, 44], canopy: [9, 28, 32], nearTree: [6, 20, 24], sunBeam: 0.08, mist: 0.24, star: 0.9, rain: 0, sunY: 104, sunR: 20, sunCol: [241, 245, 249], moon: true }
+  ];
+
+  /* =========================================================
+     CANVAS SCALING & STATE
+     ========================================================= */
+  const H = 700;
+  const GROUND_H = 44;
+  const CEILING = 112;
+  let W = 420;
+  let scale = 1;
+
+  let startY = H * 0.3;
+  function placeStartBird() {
+    if ($('startUI').hidden || !scale) return;
+    const top = $('header').getBoundingClientRect().bottom, bottom = $('picker').getBoundingClientRect().top;
+    const box = canvas.getBoundingClientRect();
+    const middle = ((top + bottom) / 2 - box.top) * (H / box.height);
+    const next = Math.max(CEILING + 20, Math.min(H * 0.36, middle));
+    if (Math.abs(next - startY) < 1) return;
+    skyBirds.forEach(b => { b.y += next - startY; });
+    player.y += next - startY;
+    startY = next;
+  }
+
+  let paintedScale = 0;
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    W = Math.max(350, Math.min(500, Math.round(H * (rect.width / rect.height))));
+    scale = canvas.height / H;
+    if (scale !== paintedScale) { paintedScale = scale; buildSprites(); }
+  }
+
+  let state = 'start'; // 'start' | 'playing' | 'paused' | 'dying' | 'over' | 'victory_anim' | 'won'
+  let rafId = 0;
+  let lastTime = 0;
+  let elapsed = 0;
+
+  let lives = MAX_LIVES;
+  let score = 0;          // 1 point per tree skipped, 100 to escape
+  let carrotsGot = 0;     // 0..10 carrots collected
+  let runTime = 0;        // seconds of play (no hit penalty)
+  let scoreTime = 0;      // timer reading when latest point was earned
+  let failReason = 'crash'; // 'time' | 'crash'
+
+  let spawnedTrees = 0;
+  let spawnTimer = 0.72;
+  let leadInGrace = 0;
+
+  let themePos = 0;
+  let worldScroll = 0;
+  let shakeTimer = 0;
+  let flashAlpha = 0;
+  let invulnerable = 0;
+  let stunTimer = 0;
+  let cutsceneTimer = 0;
+
+  let player = { x: 112, y: H * 0.3, vy: 0, rot: 0, wingPhase: 0, dizzyAngle: 0 };
+
+  let obstacles = [];
+  let particles = [];
+  let debris = [];
+  let confetti = [];
+  let banners = [];
+  let popups = [];
+  let skyBirds = [];
+
+  const stars = Array.from({ length: 42 }, (_, i) => ({
+    x: ((i * 73) % 100) / 100,
+    y: ((i * 41) % 58) / 100,
+    r: 0.9 + (i % 3) * 0.55,
+    phase: i * 1.1
+  }));
+
+  const raindrops = Array.from({ length: 65 }, () => ({
+    x: Math.random() * 520,
+    y: Math.random() * H,
+    len: 10 + Math.random() * 12,
+    spd: 460 + Math.random() * 200
+  }));
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rgbLerp = (c1, c2, t) =>
+    `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
+
+  function getCurrentSpeed() {
+    return 188 + Math.min(1, score / TOTAL_TREES) * 50;
+  }
+
+  /* =========================================================
+     UI & DRAINING HEARTS HUD
+     ========================================================= */
+  const HEART_PATH = 'M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z';
+
+  function buildHeartsDom() {
+    const hearts = $('hearts');
+    hearts.innerHTML = '';
+    for (let i = 0; i < MAX_LIVES; i++) {
+      hearts.insertAdjacentHTML('beforeend',
+        `<svg viewBox="-0.5 -0.5 10 9" aria-hidden="true">` +
+          `<defs><clipPath id="hclip${i}"><rect id="hrect${i}" x="-0.5" y="-0.5" width="10" height="9"/></clipPath></defs>` +
+          `<path d="${HEART_PATH}" fill="rgba(255,255,255,0.45)" stroke="#3f1014" stroke-width="0.55"/>` +
+          `<path d="${HEART_PATH}" fill="#e11d2a" stroke="#3f1014" stroke-width="0.55" clip-path="url(#hclip${i})"/>` +
+        `</svg>`
+      );
+    }
+  }
+
+  function syncHeartsVisual(animate = false) {
+    const hearts = $('hearts');
+    if (hearts.children.length !== MAX_LIVES) buildHeartsDom();
+    for (let i = 0; i < MAX_LIVES; i++) {
+      const fill = clamp(lives - i, 0, 1);
+      const rect = $('hrect' + i);
+      if (rect) rect.setAttribute('width', (fill * 10).toFixed(2));
+    }
+    if (animate && hearts.animate) {
+      hearts.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], 320);
+    }
+  }
+
+  function setText(id, value) {
+    const el = $(id);
+    if (el && el.textContent !== String(value)) el.textContent = value;
+  }
+
+  function updateHud(animateLives = false) {
+    if (state === 'playing' && score > 0 && !LAN.on) {
+      const run = { score, time: Math.max(1, Math.round(scoreTime)) };
+      if (beats(run, loadRun(STORAGE_BEST))) saveVal(STORAGE_BEST, JSON.stringify(run));
+    }
+    const best = loadRun(STORAGE_BEST);
+    setText('myBest', best ? `Your best: ${best.score} / 100 in ${clock(best.time)}` : '');
+    setText('scoreVal', score);
+    setText('progressCount', score);
+    setText('carrotVal', carrotsGot);
+    setText('timeVal', clock(runTime));
+
+    syncHeartsVisual(animateLives);
+
+    $('progressFill').style.transform = `scaleX(${clamp(score / TOTAL_TREES, 0, 1)})`;
+  }
+
+  function pushBanner(title, subtitle = '', accent = '#e8620c') {
+    banners.push({ title, subtitle, accent, life: 2.3, maxLife: 2.3 });
+  }
+
+  function addPopup(text, x, y, color = '#ffffff', bg = '#143320', big = false) {
+    popups.push({ text, x, y, vy: big ? -38 : -54, color, bg, big, width: 0, life: big ? 1.8 : 1.1, maxLife: big ? 1.8 : 1.1 });
+  }
+
+  /* =========================================================
+     SKY BIRDS (INTRO / DEATH / VICTORY)
+     ========================================================= */
+  const rivals = (names, count) => names.filter(n => n !== birdName).slice(0, count).map(n => ({ color: BIRDS[n].body, stroke: BIRDS[n].line }));
+
+  function spawnIntroBirds() {
+    const spots = [[48, -54, 120, 0], [86, 42, 138, 1.5], [28, 72, 112, 3.1]];
+    skyBirds = rivals(['red', 'green', 'yellow', 'purple'], 3).map((c, i) => {
+      const [dx, dy, vx, wing] = spots[i];
+      return Object.assign({ x: player.x + dx, y: player.y + dy, vx, wing, mode: 'intro' }, c);
+    });
+  }
+
+  function spawnDeathSkyBirds() {
+    const spots = [[-30, 0.25, 165, 0], [-75, 0.36, 175, 1.2], [-120, 0.29, 158, 2.5], [-165, 0.42, 168, 3.8]];
+    skyBirds = rivals(['red', 'green', 'yellow', 'blue', 'pink'], 4).map((c, i) => {
+      const [x, y, vx, wing] = spots[i];
+      return Object.assign({ x, y: H * y, vx, wing, mode: 'death' }, c);
+    });
+  }
+
+  function spawnVictoryBirds() {
+    const spots = [[0.62, 0.34, -52, 0], [0.74, 0.48, -46, 1.6], [0.85, 0.40, -58, 3.0]];
+    skyBirds = rivals(['cyan', 'pink', 'black', 'purple'], 3).map((c, i) => {
+      const [x, y, vx, wing] = spots[i];
+      return Object.assign({ x: W * x, y: H * y, vx, wing, mode: 'outro' }, c);
+    });
+  }
+
+  /* =========================================================
+     PARTICLES, TREE CRASH SPLINTERS/LEAVES & CONFETTI
+     ========================================================= */
+  function spawnFlapFeathers() {
+    for (let i = 0; i < 4; i++) {
+      particles.push({
+        x: player.x - 14, y: player.y + rand(-5, 6),
+        vx: rand(-85, -35), vy: rand(-20, 40),
+        size: rand(2.5, 4.2), color: i % 2 === 0 ? BIRDS[birdName].belly : '#ffffff',
+        life: rand(0.25, 0.45), maxLife: 0.45
+      });
+    }
+  }
+
+  function spawnPassSparkles(x, y, color = '#4ade80', count = 6) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x, y: y + rand(-26, 26), vx: rand(-40, 70), vy: rand(-80, 40),
+        size: rand(2.4, 4.6), color, life: rand(0.32, 0.65), maxLife: 0.65
+      });
+    }
+  }
+
+  function spawnConfetti(count = 34, spreadY = H * 0.25) {
+    const colors = ['#f59e0b', '#22c55e', '#f97316', '#dc2626', '#ec4899'];
+    for (let i = 0; i < count; i++) {
+      confetti.push({
+        x: rand(W * 0.1, W * 0.9), y: rand(-20, spreadY),
+        vx: rand(-90, 90), vy: rand(-130, 40),
+        w: rand(6, 10), h: rand(4, 6.5),
+        rot: rand(0, Math.PI * 2), vrot: rand(-7, 7),
+        color: colors[i % colors.length], life: rand(1.4, 2.6), maxLife: 2.6
+      });
+    }
+  }
+
+  // Tree bark chunks, wood splinters, and jungle leaves when crashing into a tree
+  function spawnTreeCrashDebris(o, hitTop) {
+    const impactY = hitTop ? Math.max(24, o.gapY - o.gap / 2 - 14) : Math.min(H - GROUND_H - 18, o.gapY + o.gap / 2 + 14);
+    for (let i = 0; i < 20; i++) {
+      const kind = i % 3 === 0 ? 'leaf' : (i % 3 === 1 ? 'splinter' : 'bark');
+      debris.push({
+        x: o.x + rand(4, o.w - 4), y: impactY + rand(-34, 34),
+        vx: rand(-95, 220), vy: hitTop ? rand(-240, -50) : rand(-170, 50),
+        w: kind === 'splinter' ? rand(18, 28) : rand(12, 20),
+        h: kind === 'splinter' ? 5 : rand(9, 15),
+        rot: rand(0, Math.PI * 2), vrot: rand(-11, 11),
+        kind,
+        fill: kind === 'leaf' ? (i % 2 ? '#16a34a' : '#22c55e') : (i % 2 ? '#7c4a21' : '#5c3415'),
+        stroke: kind === 'leaf' ? '#14532d' : '#2e1708',
+        life: rand(0.75, 1.35), maxLife: 1.35
+      });
+    }
+  }
+
+  /* =========================================================
+     GAME LIFECYCLE
+     ========================================================= */
+  function resetToStart() {
+    lives = MAX_LIVES;
+    score = 0;
+    carrotsGot = 0;
+    runTime = scoreTime = 0;
+    failReason = 'crash';
+    spawnedTrees = 0;
+    spawnTimer = 0.72;
+    leadInGrace = 0.95;
+    themePos = 0;
+    worldScroll = 0;
+    shakeTimer = 0;
+    flashAlpha = 0;
+    invulnerable = 0;
+    stunTimer = 0;
+    cutsceneTimer = 0;
+
+    obstacles = [];
+    particles = [];
+    debris = [];
+    confetti = [];
+    banners = [];
+    popups = [];
+
+    boostSeq = 0;
+    player = { x: Math.round(W * 0.27), y: startY, vy: 0, rot: 0, wingPhase: 0, dizzyAngle: 0 };
+    spawnIntroBirds();
+
+    state = 'start';
+    $('startUI').hidden = false;
+    $('header').hidden = false;
+    $('hud').hidden = true;
+    $('pauseOverlay').hidden = true;
+    $('endOverlay').hidden = true;
+    updateHud();
+    placeStartBird();
+    fetchLeaderboard();
+  }
+
+  function startRunFromTap() {
+    state = 'playing';
+    $('startUI').hidden = true;
+    $('header').hidden = true;
+    $('hud').hidden = false;
+    Sound.warmUp();
+    player.vy = -410;
+    player.rot = -0.4;
+    Sound.flap();
+    spawnFlapFeathers();
+    pushBanner('ESCAPE THE JUNGLE!', '100 TREES · GRAB CARROTS TO STAY ALIVE!', '#16a34a');
+    updateHud();
+  }
+
+  function flap() {
+    if (state === 'start') {
+      startRunFromTap();
+      return;
+    }
+    if (state !== 'playing' || stunTimer > 0) return;
+    player.vy = -410;
+    player.rot = -0.4;
+    player.wingPhase = 0.2;
+    Sound.flap();
+    spawnFlapFeathers();
+  }
+
+  function pauseGame() {
+    if (state !== 'playing') return;
+    state = 'paused';
+    $('pauseOverlay').hidden = false;
+  }
+
+  function resumeGame() {
+    if (state !== 'paused') return;
+    $('pauseOverlay').hidden = true;
+    state = 'playing';
+    lastTime = performance.now();
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function triggerDeathCutscene(reason) {
+    failReason = reason;
+    if (LAN.on) { Sound.gameOver(); LAN.out(); return; }
+    obstacles = [];
+    state = 'dying';
+    cutsceneTimer = 2.0;
+    spawnDeathSkyBirds();
+    Sound.gameOver();
+  }
+
+  function openEndModal(won) {
+    state = won ? 'won' : 'over';
+
+    const run = { score, time: score > 0 ? Math.max(1, Math.round(scoreTime)) : 0 };
+    if (score > 0 && beats(run, loadRun(STORAGE_BEST))) saveVal(STORAGE_BEST, JSON.stringify(run));
+    updateHud();
+
+    const mine = loadRun(STORAGE_BEST);
+    $('endScore').textContent = `${score}/100`;
+    $('endTime').textContent = clock(run.time);
+    $('endBest').textContent = mine ? `${mine.score}/100` : '0/100';
+
+    if (won) {
+      $('endTitle').textContent = `${playerName}, Jungle Escaped!`;
+      $('endSub').textContent = `${playerName}, you survived all 100 trees and escaped the jungle!`;
+      $('endDetail').textContent = `100 / 100 trees passed · Carrots collected: ${carrotsGot} / 10`;
+      $('againBtn').className = 'btn btn-gold';
+    } else if (failReason === 'time') {
+      $('endTitle').textContent = "Life's Finished!";
+      $('endSub').textContent = 'You failed to escape the jungle.';
+      $('endDetail').textContent = `Passed ${score} / 100 trees · Carrots collected: ${carrotsGot} / 10 (collect at least 5 carrots to reach 100!)`;
+      $('againBtn').className = 'btn btn-primary';
+    } else {
+      $('endTitle').textContent = `${playerName}, Jungle Crash!`;
+      $('endSub').textContent = 'You failed to escape the jungle.';
+      $('endDetail').textContent = `Passed ${score} / 100 trees · Carrots collected: ${carrotsGot} / 10`;
+      $('againBtn').className = 'btn btn-primary';
+    }
+
+    $('endOverlay').hidden = false;
+    submitScore(run);
+  }
+
+  /* =========================================================
+     TREES, CARROTS & DAMAGE
+     ========================================================= */
+  let boostSeq = 0;
+
+  function spawnNextTree(offset = 0) {
+    if (spawnedTrees >= TOTAL_TREES) return;
+    spawnedTrees++;
+    const idx = spawnedTrees; // 1..100
+    const rng = () => (LAN.on ? LAN.random() : Math.random());
+
+    const carrotSpec = CARROT_PLAN.find(c => c.tree === idx);
+    const moving = (carrotSpec && carrotSpec.risky) || (idx % 5 === 0) || (idx > 50 && idx % 3 === 0);
+
+    let gap = 194 - Math.floor(idx / 25) * 6;
+    if (moving) gap -= 6;
+    if (idx > 50) gap -= 10;
+    gap = Math.max(idx > 50 ? 152 : 164, gap);
+
+    const minCenter = 136 + gap * 0.5;
+    const maxCenter = H - GROUND_H - 92 - gap * 0.5;
+    const gapY = minCenter + rng() * (maxCenter - minCenter);
+    const amp = moving ? (idx > 50 ? 54 : 36) + rng() * 14 : 0;
+
+    const treeObj = {
+      x: Math.max(W + 42, player.x + WALL_TRAVEL) + offset,
+      w: TREE_W,
+      treeNum: idx,
+      gapY, baseY: gapY, gap,
+      moving,
+      phase: rng() * Math.PI * 2,
+      amp,
+      passed: false,
+      topBroken: false,
+      bottomBroken: false,
+      topBreakAnim: 0,
+      bottomBreakAnim: 0,
+      carrot: null,
+      boost: null
+    };
+
+    if (carrotSpec) {
+      let cy;
+      if (carrotSpec.risky) {
+        const edgeOffset = carrotSpec.side * (gap * 0.34);
+        cy = clamp(gapY + edgeOffset, 132, H - GROUND_H - 36);
+      } else {
+        cy = clamp(gapY + (rng() - 0.5) * 18, 145, H - GROUND_H - 45);
+      }
+      treeObj.carrot = {
+        dx: carrotSpec.risky ? (TREE_W * 0.5) : (TREE_W + 78),
+        y: cy,
+        risky: carrotSpec.risky,
+        taken: false
+      };
+    }
+
+    if (LAN.on && !carrotSpec) {
+      const roll = rng(), side = rng() < 0.5 ? -1 : 1;
+      if (roll < 0.28) {
+        treeObj.boost = {
+          id: ++boostSeq, dx: TREE_W + 34, taken: false,
+          y: clamp(gapY + side * (gap / 2 + 26), 150, H - GROUND_H - 40)
+        };
+      }
+    }
+
+    obstacles.push(treeObj);
+  }
+
+  function handleJungleEscaped() {
+    if (LAN.on) { LAN.out(); return; }
+    obstacles = [];
+    state = 'victory_anim';
+    cutsceneTimer = 3.2;
+    spawnVictoryBirds();
+    spawnConfetti(85, H * 0.35);
+    Sound.victory();
+    pushBanner('100 / 100 · JUNGLE ESCAPED!', 'YOU SURVIVED THE WILD!', '#16a34a');
+    updateHud();
+  }
+
+  function applyTreeCrash(obstacle = null, hitTop = false) {
+    if (invulnerable > 0) return;
+
+    lives = Math.max(0, lives - 1);
+    invulnerable = 2.4;
+    if (LAN.on) LAN.step(-1);
+    stunTimer = 0.38;
+    shakeTimer = 0.3;
+    flashAlpha = 0.38;
+    Sound.hit();
+
+    addPopup('-1 ♥ TREE HIT', player.x + 20, player.y - 30, '#ffffff', '#dc2626', false);
+
+    if (obstacle) {
+      if (hitTop) obstacle.topBroken = true;
+      else obstacle.bottomBroken = true;
+      spawnTreeCrashDebris(obstacle, hitTop);
+      player.vy = hitTop ? 135 : -235;
+    } else {
+      player.vy = -260;
+    }
+
+    updateHud(true);
+
+    if (lives <= 0) {
+      triggerDeathCutscene('crash');
+    }
+  }
+
+  /* =========================================================
+     UPDATE LOOP
+     ========================================================= */
+  function update(dt) {
+    elapsed += dt;
+
+    const targetZone = (score / TOTAL_TREES) * (JUNGLE_ZONES.length - 1);
+    themePos += (targetZone - themePos) * Math.min(1, dt * 1.4);
+
+    const curRain = JUNGLE_ZONES[clamp(Math.round(themePos), 0, JUNGLE_ZONES.length - 1)].rain;
+    if (curRain > 0.05) {
+      for (const r of raindrops) {
+        r.y += r.spd * dt * curRain;
+        r.x -= 95 * dt;
+        if (r.y > H) { r.y = -20; r.x = Math.random() * (W + 120); }
+        if (r.x < -20) r.x = W + 40;
+      }
+    }
+
+    for (const c of confetti) { c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 240 * dt; c.rot += c.vrot * dt; c.life -= dt; }
+    confetti = confetti.filter(c => c.life > 0);
+
+    for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 180 * dt; p.life -= dt; }
+    particles = particles.filter(p => p.life > 0);
+
+    for (const d of debris) { d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 540 * dt; d.rot += d.vrot * dt; d.life -= dt; }
+    debris = debris.filter(d => d.life > 0);
+
+    for (const pop of popups) { pop.y += pop.vy * dt; pop.life -= dt; }
+    popups = popups.filter(pop => pop.life > 0);
+
+    if (banners.length > 0) {
+      banners[0].life -= dt;
+      if (banners[0].life <= 0) banners.shift();
+    }
+
+    if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.25);
+
+    if (state === 'start') {
+      worldScroll += 85 * dt;
+      player.x = Math.round(W * 0.27);
+      player.y = startY + Math.sin(elapsed * 4.5) * 10;
+      player.rot = Math.sin(elapsed * 4.5) * 0.08;
+      player.wingPhase += dt * 11;
+      for (const b of skyBirds) {
+        b.wing += dt * 11;
+        b.y += Math.sin(elapsed * 3.5 + b.wing) * 0.45;
+      }
+      return;
+    }
+
+    if (state === 'dying') {
+      worldScroll += 65 * dt;
+      player.vy += 900 * dt;
+      player.y = Math.min(H - GROUND_H - 12, player.y + player.vy * dt);
+      player.rot = Math.min(1.4, player.rot + dt * 4);
+      for (const b of skyBirds) {
+        b.x += b.vx * dt;
+        b.wing += dt * 13;
+        b.y += Math.sin(elapsed * 5 + b.wing) * 0.6;
+      }
+      cutsceneTimer -= dt;
+      if (cutsceneTimer <= 0) openEndModal(false);
+      return;
+    }
+
+    if (state === 'victory_anim') {
+      worldScroll += 210 * dt;
+      player.y += (H * 0.40 - player.y) * Math.min(1, dt * 3);
+      player.x = Math.min(W * 0.78, player.x + 115 * dt);
+      player.rot = -0.08 + Math.sin(elapsed * 6) * 0.05;
+      player.wingPhase += dt * 16;
+      for (const b of skyBirds) {
+        b.x += b.vx * dt;
+        b.wing += dt * 12;
+        b.y += Math.sin(elapsed * 4 + b.wing) * 0.5;
+      }
+      cutsceneTimer -= dt;
+      if (cutsceneTimer <= 0) openEndModal(true);
+      return;
+    }
+
+    LAN.tick(dt);
+    if (state === 'ready') return LAN.ready(dt);
+    if (state === 'watch') return LAN.watch(dt);
+    if (state !== 'playing') return;
+
+    runTime += dt;
+    setText('timeVal', clock(runTime));
+
+    for (const b of skyBirds) {
+      b.x += b.vx * dt;
+      b.wing += dt * 14;
+    }
+    skyBirds = skyBirds.filter(b => b.x < W + 80);
+
+    const speed = getCurrentSpeed();
+    worldScroll += speed * dt;
+
+    // Automatic passive life drain:
+    // 3.0 lives last for 90 trees without carrots (each carrot adds +2 trees of life, max 3.0).
+    if (leadInGrace > 0) {
+      leadInGrace = Math.max(0, leadInGrace - dt);
+    } else {
+      const treesPerSec = speed / TREE_SPACING;
+      lives = Math.max(0, lives - treesPerSec * LIFE_PER_TREE * dt);
+      syncHeartsVisual(false);
+      if (lives <= 0) {
+        addPopup("LIFE'S FINISHED!", player.x + 24, player.y - 28, '#fef08a', '#991b1b', true);
+        triggerDeathCutscene('time');
+        return;
+      }
+    }
+
+    if (invulnerable > 0) {
+      invulnerable = Math.max(0, invulnerable - dt);
+      player.dizzyAngle += dt * 9;
+    }
+
+    if (stunTimer > 0) {
+      stunTimer = Math.max(0, stunTimer - dt);
+      player.vy += 760 * dt;
+      player.y += player.vy * dt;
+      player.rot = Math.sin(elapsed * 26) * 0.45;
+    } else {
+      player.vy += 1240 * dt;
+      player.vy = Math.min(player.vy, 590);
+      player.y += player.vy * dt;
+      const targetRot = clamp(player.vy / 460, -0.45, 0.92);
+      player.rot += (targetRot - player.rot) * Math.min(1, dt * 10);
+      player.wingPhase += dt * (player.vy < 0 ? 18 : 9);
+    }
+
+    if (player.y < CEILING) { player.y = CEILING; player.vy = Math.max(0, player.vy); }
+    const floorY = H - GROUND_H - 15;
+    if (player.y >= floorY) {
+      player.y = floorY;
+      if (invulnerable <= 0) {
+        applyTreeCrash();
+        if (state !== 'playing') return;
+      } else {
+        player.vy = -240;
+      }
+    }
+
+    if (spawnedTrees < TOTAL_TREES) {
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnNextTree(speed * (dt + spawnTimer));
+        spawnTimer += TREE_SPACING / speed;
+      }
+    }
+
+    const hitR = 13.5;
+    for (const o of obstacles) {
+      o.x -= speed * dt;
+      if (o.moving) {
+        const freq = o.treeNum >= 70 ? 2.55 : 2.1;
+        o.phase += dt * freq;
+        o.gapY = clamp(o.baseY + Math.sin(o.phase) * o.amp, 126 + o.gap * 0.5, H - GROUND_H - 86 - o.gap * 0.5);
+        if (o.carrot && !o.carrot.taken && o.carrot.risky) {
+          o.carrot.y = clamp(o.gapY + (o.carrot.y >= o.baseY ? 1 : -1) * (o.gap * 0.32), 130, H - GROUND_H - 34);
+        }
+      }
+
+      if (o.carrot && !o.carrot.taken) {
+        const cx = o.x + o.carrot.dx;
+        const cy = o.carrot.y;
+        if (Math.hypot(player.x - cx, player.y - cy) < 28) {
+          o.carrot.taken = true;
+          carrotsGot++;
+          const before = lives;
+          lives = Math.min(MAX_LIVES, lives + CARROT_LIFE_GAIN);
+          Sound.lifeUp();
+          spawnPassSparkles(cx, cy, '#fb923c', 10);
+          const gained = lives - before;
+          addPopup(
+            gained > 0.005 ? '+2 TREES LIFE 🥕' : 'MAX LIFE 🥕',
+            player.x + 22, player.y - 28, '#ffffff', '#15803d', false
+          );
+          updateHud(true);
+        }
+      }
+
+      if (LAN.on && o.boost && !o.boost.taken && Math.hypot(player.x - (o.x + o.boost.dx), player.y - o.boost.y) < 26) {
+        LAN.collect(o.boost.id);
+      }
+      if (o.topBroken) o.topBreakAnim = Math.min(1, o.topBreakAnim + dt * 4.5);
+      if (o.bottomBroken) o.bottomBreakAnim = Math.min(1, o.bottomBreakAnim + dt * 4.5);
+
+      if (!o.passed && o.x + o.w < player.x - 10) {
+        o.passed = true;
+        score = Math.min(TOTAL_TREES, score + 1);
+        scoreTime = runTime;
+        Sound.pass();
+        addPopup(`+1 (${score}/100)`, player.x + 18, player.y - 24, '#ffffff', '#15803d', false);
+        spawnPassSparkles(o.x + o.w, o.gapY, score % 10 === 0 ? '#f59e0b' : '#4ade80', score % 10 === 0 ? 12 : 5);
+        updateHud();
+
+        if (score >= TOTAL_TREES) {
+          handleJungleEscaped();
+          return;
+        }
+      }
+
+      if (player.x + hitR > o.x + 4 && player.x - hitR < o.x + o.w - 4) {
+        const topBottom = o.gapY - o.gap / 2;
+        const bottomTop = o.gapY + o.gap / 2;
+
+        if (!o.topBroken && player.y - hitR < topBottom) {
+          applyTreeCrash(o, true);
+          if (state !== 'playing') return;
+        } else if (!o.bottomBroken && player.y + hitR > bottomTop) {
+          applyTreeCrash(o, false);
+          if (state !== 'playing') return;
+        }
+      }
+    }
+
+    obstacles = obstacles.filter(o => o.x + o.w > -60);
+  }
+
+  /* =========================================================
+     RENDERING: JUNGLE SKY, CANOPY, TREES, CARROTS & BIRDS
+     ========================================================= */
+  function drawBackground() {
+    const maxIdx = JUNGLE_ZONES.length - 1;
+    const idxA = Math.floor(clamp(themePos, 0, maxIdx));
+    const idxB = Math.min(maxIdx, idxA + 1);
+    const t = clamp(themePos - idxA, 0, 1);
+    const A = JUNGLE_ZONES[idxA], B = JUNGLE_ZONES[idxB];
+
+    const sky = ctx.createLinearGradient(0, 0, 0, H - GROUND_H);
+    sky.addColorStop(0, rgbLerp(A.top, B.top, t));
+    sky.addColorStop(0.55, rgbLerp(A.mid, B.mid, t));
+    sky.addColorStop(1, rgbLerp(A.bot, B.bot, t));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    const starAlpha = lerp(A.star, B.star, t);
+    if (starAlpha > 0.02) {
+      for (const s of stars) {
+        const tw = 0.45 + 0.55 * Math.sin(elapsed * 3 + s.phase);
+        ctx.fillStyle = `rgba(255, 255, 220, ${starAlpha * tw})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const sunR = lerp(A.sunR, B.sunR, t);
+    if (sunR > 2) {
+      const sunY = lerp(A.sunY, B.sunY, t);
+      const sunX = W * 0.76;
+      const sunCol = rgbLerp(A.sunCol, B.sunCol, t);
+      const glow = ctx.createRadialGradient(sunX, sunY, sunR * 0.3, sunX, sunY, sunR * 2.6);
+      glow.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
+      glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunR * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = sunCol;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+      ctx.fill();
+      if ((A.moon && t < 0.5) || (B.moon && t >= 0.5)) {
+        ctx.fillStyle = rgbLerp(A.top, B.top, t);
+        ctx.beginPath();
+        ctx.arc(sunX + 7, sunY - 4, sunR * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const beamAlpha = lerp(A.sunBeam, B.sunBeam, t);
+    if (beamAlpha > 0.02) {
+      ctx.save();
+      ctx.fillStyle = `rgba(254, 249, 195, ${beamAlpha * 0.38})`;
+      for (let i = 0; i < 4; i++) {
+        const bx = ((i * 135 - worldScroll * 0.05) % (W + 180) + (W + 180)) % (W + 180) - 60;
+        ctx.beginPath();
+        ctx.moveTo(bx, 0);
+        ctx.lineTo(bx + 36, 0);
+        ctx.lineTo(bx + 120, H - GROUND_H);
+        ctx.lineTo(bx + 55, H - GROUND_H);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Distant misty jungle ridges
+    ctx.fillStyle = rgbLerp(A.ridge, B.ridge, t);
+    ctx.beginPath();
+    ctx.moveTo(0, H - GROUND_H);
+    for (let x = 0; x <= W + 20; x += 20) {
+      ctx.lineTo(x, H - GROUND_H - 125 - Math.sin((x + worldScroll * 0.12) * 0.014) * 22 - Math.cos((x + worldScroll * 0.12) * 0.03) * 10);
+    }
+    ctx.lineTo(W, H - GROUND_H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Midground rainforest trees, palms & bush crowns
+    const canopyCol = rgbLerp(A.canopy, B.canopy, t);
+    const tileW = 280;
+    const baseY = H - GROUND_H;
+    const offMid = ((worldScroll * 0.24) % tileW + tileW) % tileW;
+    ctx.fillStyle = canopyCol;
+    for (let sx = -offMid - tileW; sx < W + tileW; sx += tileW) {
+      ctx.fillRect(sx + 34, baseY - 135, 14, 135);
+      ctx.beginPath();
+      ctx.arc(sx + 41, baseY - 142, 34, 0, Math.PI * 2);
+      ctx.arc(sx + 18, baseY - 128, 24, 0, Math.PI * 2);
+      ctx.arc(sx + 64, baseY - 128, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillRect(sx + 148, baseY - 112, 10, 112);
+      for (let a = -2.4; a <= 0.6; a += 0.6) {
+        ctx.beginPath();
+        ctx.ellipse(sx + 153 + Math.cos(a) * 24, baseY - 115 + Math.sin(a) * 14, 24, 6, a, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(sx + 215, baseY - 45, 42, Math.PI, 0);
+      ctx.arc(sx + 252, baseY - 36, 32, Math.PI, 0);
+      ctx.fill();
+    }
+
+    // Near jungle ferns
+    const nearCol = rgbLerp(A.nearTree, B.nearTree, t);
+    const offNear = ((worldScroll * 0.42) % 240 + 240) % 240;
+    ctx.fillStyle = nearCol;
+    for (let sx = -offNear - 240; sx < W + 240; sx += 240) {
+      for (let f = 0; f < 4; f++) {
+        const fx = sx + 22 + f * 58;
+        ctx.beginPath();
+        ctx.arc(fx, baseY - 10, 26, Math.PI, 0);
+        ctx.fill();
+      }
+    }
+
+    // Monsoon rain overlay
+    const rainAmt = lerp(A.rain, B.rain, t);
+    if (rainAmt > 0.05) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(214, 236, 228, ${Math.min(0.6, rainAmt * 0.52)})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (const r of raindrops) {
+        ctx.moveTo(r.x, r.y);
+        ctx.lineTo(r.x - 4, r.y + r.len);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawGround() {
+    const y = H - GROUND_H;
+    ctx.fillStyle = '#15803d';
+    ctx.fillRect(0, y, W, 13);
+    ctx.fillStyle = '#22c55e';
+    const sw = 26;
+    const off = ((worldScroll) % (sw * 2) + sw * 2) % (sw * 2);
+    for (let x = -off - sw * 2; x < W + sw * 2; x += sw * 2) {
+      ctx.fillRect(x, y, sw, 11);
+      ctx.beginPath();
+      ctx.moveTo(x + 6, y); ctx.lineTo(x + 10, y - 6); ctx.lineTo(x + 14, y);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#4a2c14';
+    ctx.fillRect(0, y + 13, W, GROUND_H - 13);
+    ctx.fillStyle = '#2f1a0a';
+    ctx.fillRect(0, y + 13, W, 3);
+  }
+
+  /* =========================================================
+     TREE TRUNK SPRITES (Cylindrical logs with bark lines & wood-ring end caps)
+     ========================================================= */
+  const PAD = 4;
+  let sprites = {};
+  function sprite(key, w, h, paint) {
+    if (sprites[key]) return sprites[key];
+    const c = document.createElement('canvas');
+    c.width = Math.ceil(w * scale);
+    c.height = Math.ceil(h * scale);
+    const g = c.getContext('2d');
+    g.scale(scale, scale);
+    paint(g);
+    return (sprites[key] = { c, w: c.width / scale, h: c.height / scale });
+  }
+
+  function treeTrunkSprite(isMoving) {
+    const w = TREE_W;
+    return sprite(`trunk-${isMoving ? 'mov' : 'std'}`, w + PAD * 2, H, g => {
+      const x = PAD;
+      const grad = g.createLinearGradient(x, 0, x + w, 0);
+      if (isMoving) {
+        grad.addColorStop(0, '#5a3214');
+        grad.addColorStop(0.28, '#8a5226');
+        grad.addColorStop(0.65, '#6e3f1b');
+        grad.addColorStop(1, '#47250d');
+      } else {
+        grad.addColorStop(0, '#633918');
+        grad.addColorStop(0.28, '#965c2c');
+        grad.addColorStop(0.65, '#78471f');
+        grad.addColorStop(1, '#4f2b10');
+      }
+      g.fillStyle = grad;
+      g.fillRect(x, 0, w, H);
+
+      // Vertical bark grain lines
+      g.strokeStyle = '#381c09';
+      g.lineWidth = 1.8;
+      g.lineCap = 'round';
+      const cols = [13, 27, 44, 58];
+      for (let cIdx = 0; cIdx < cols.length; cIdx++) {
+        const bx = x + cols[cIdx];
+        for (let by = (cIdx * 37) % 60; by < H; by += 84) {
+          g.beginPath();
+          g.moveTo(bx, by);
+          g.quadraticCurveTo(bx + (cIdx % 2 === 0 ? 2.5 : -2.5), by + 26, bx, by + 52);
+          g.stroke();
+        }
+      }
+
+      // Subtle jungle moss patches along the trunk
+      g.fillStyle = '#16a34a';
+      for (let vy = 40; vy < H; vy += 130) {
+        g.beginPath();
+        g.ellipse(x + 8, vy, 5, 11, 0.2, 0, Math.PI * 2);
+        g.ellipse(x + w - 9, vy + 55, 5, 10, -0.2, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      g.strokeStyle = '#2d1506';
+      g.lineWidth = 2.4;
+      g.beginPath();
+      g.moveTo(x, 0); g.lineTo(x, H);
+      g.moveTo(x + w, 0); g.lineTo(x + w, H);
+      g.stroke();
+    });
+  }
+
+  function buildSprites() {
+    sprites = {};
+    treeTrunkSprite(false);
+    treeTrunkSprite(true);
+  }
+
+  // Oval wood-ring end cap at the cut end of each tree trunk
+  function drawTrunkEndCap(cx, cy, w) {
+    const rx = w * 0.5 + 1.5;
+    const ry = 10;
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    ctx.fillStyle = '#deb887';
+    ctx.strokeStyle = '#2d1506';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = '#8a5526';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx * 0.68, ry * 0.62, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx * 0.34, ry * 0.30, 0, 0, Math.PI * 1.65);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawTreeTrunk(o, x, y, w, h, isTop) {
+    if (h <= 2) return;
+    const ba = isTop ? o.topBreakAnim : o.bottomBreakAnim;
+    if (ba > 0) {
+      const retract = ba * 56;
+      if (isTop) h = Math.max(0, h - retract);
+      else { y += retract; h = Math.max(0, h - retract); }
+      if (h <= 6) return;
+      ctx.globalAlpha = Math.max(0.22, 1 - ba * 0.7);
+    }
+
+    const s = treeTrunkSprite(o.moving);
+    const from = isTop ? Math.max(0, H - h) : 0;
+    const part = Math.min(h, H);
+    ctx.drawImage(s.c, 0, from * scale, s.c.width, part * scale, x - PAD, y, s.w, part);
+
+    const capY = isTop ? (y + h - 4) : (y + 4);
+    if (h > 12) drawTrunkEndCap(x + w / 2, capY, w);
+
+    ctx.globalAlpha = 1;
+  }
+
+  function drawCarrot(cx, cy) {
+    const bob = Math.sin(elapsed * 5.2 + cx * 0.03) * 3.5;
+    ctx.save();
+    ctx.translate(cx, cy + bob);
+
+    const glow = ctx.createRadialGradient(0, 0, 3, 0, 0, 22);
+    glow.addColorStop(0, 'rgba(254, 240, 138, 0.75)');
+    glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.rotate(-0.42);
+
+    ctx.fillStyle = '#16a34a';
+    ctx.strokeStyle = '#14532d';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(-3, -15, 3.2, 7.5, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(0, -16.5, 3.2, 8.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(3, -15, 3.2, 7.5, 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#f97316';
+    ctx.strokeStyle = '#7c2d12';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-7.5, -9);
+    ctx.quadraticCurveTo(0, -12, 7.5, -9);
+    ctx.lineTo(1.8, 15);
+    ctx.quadraticCurveTo(0, 17.5, -1.8, 15);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = '#c2410c';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-4, -3); ctx.lineTo(1, -3);
+    ctx.moveTo(-1, 3); ctx.lineTo(3.5, 3);
+    ctx.moveTo(-2, 8.5); ctx.lineTo(1.5, 8.5);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawObstacle(o) {
+    if (o.x > W + 90) return;
+    const topH = Math.max(0, o.gapY - o.gap / 2);
+    const botY = o.gapY + o.gap / 2;
+    const botH = Math.max(0, H - GROUND_H - botY);
+
+    if (o.moving) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(254, 240, 138, 0.45)';
+      ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(o.x + o.w + 7, o.baseY - o.amp); ctx.lineTo(o.x + o.w + 7, o.baseY + o.amp); ctx.stroke();
+      ctx.restore();
+    }
+
+    drawTreeTrunk(o, o.x, 0, o.w, topH, true);
+    drawTreeTrunk(o, o.x, botY, o.w, botH, false);
+
+    if (o.carrot && !o.carrot.taken) {
+      drawCarrot(o.x + o.carrot.dx, o.carrot.y);
+    }
+    drawBoost(o);
+  }
+
+  function drawBoost(o) {
+    const b = o.boost;
+    if (!b || b.taken) return;
+    const x = o.x + b.dx, y = b.y + Math.sin(elapsed * 5) * 3;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = '#e8620c'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+    ctx.fillRect(-10, -10, 20, 20); ctx.strokeRect(-10, -10, 20, 20);
+    ctx.restore();
+  }
+
+  function drawBirdModel(x, y, rot, wingPhase, bodyCol, outlineCol, bellyCol, isPlayer = false) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (isPlayer && invulnerable > 0 && Math.floor(invulnerable * 12) % 2 === 0) {
+      ctx.globalAlpha = 0.55;
+    }
+    ctx.rotate(rot);
+
+    // Tail feathers
+    ctx.fillStyle = bodyCol;
+    ctx.strokeStyle = outlineCol;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-15, -3); ctx.lineTo(-26, -8); ctx.lineTo(-22, 0); ctx.lineTo(-26, 6); ctx.lineTo(-14, 4);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Main body
+    ctx.fillStyle = bodyCol;
+    ctx.strokeStyle = outlineCol;
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 19, 14.5, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Belly highlight
+    ctx.fillStyle = bellyCol;
+    ctx.beginPath();
+    ctx.ellipse(1, 4.5, 11, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Jungle crest feather
+    ctx.fillStyle = bodyCol;
+    ctx.strokeStyle = outlineCol;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-1, -13);
+    ctx.quadraticCurveTo(-6, -21, -11, -18);
+    ctx.quadraticCurveTo(-6, -14, -4, -12);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Flapping wing
+    const flapAng = Math.sin(wingPhase) * 0.6;
+    ctx.save();
+    ctx.translate(-5, 2);
+    ctx.rotate(-0.2 + flapAng);
+    ctx.fillStyle = bodyCol;
+    ctx.strokeStyle = outlineCol;
+    ctx.lineWidth = 2.3;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 10, 6, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+
+    // Beak
+    ctx.fillStyle = '#f97316';
+    ctx.strokeStyle = '#7c2d12';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(15, -3.5); ctx.lineTo(27.5, 1); ctx.lineTo(15, 5.5); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Eye
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#15241a';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(8, -5, 5.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    if (isPlayer && invulnerable > 0) {
+      ctx.save();
+      ctx.translate(8, -5);
+      ctx.rotate(player.dizzyAngle);
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 3.5; a += 0.35) {
+        const r = a * 0.4;
+        if (a === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      ctx.fillStyle = '#15241a';
+      ctx.beginPath(); ctx.arc(10, -5, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(10.8, -6, 0.9, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawEffects() {
+    for (const p of particles) {
+      ctx.save();
+      ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    for (const d of debris) {
+      ctx.save();
+      ctx.globalAlpha = clamp(d.life / d.maxLife, 0, 1);
+      ctx.translate(d.x, d.y);
+      ctx.rotate(d.rot);
+      ctx.fillStyle = d.fill;
+      ctx.strokeStyle = d.stroke;
+      ctx.lineWidth = 1.4;
+      if (d.kind === 'leaf') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, d.w * 0.55, d.h * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.roundRect(-d.w / 2, -d.h / 2, d.w, d.h, 2);
+        ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    for (const c of confetti) {
+      ctx.save();
+      ctx.globalAlpha = clamp(c.life / c.maxLife, 0, 1);
+      ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      ctx.restore();
+    }
+
+    if (flashAlpha > 0) {
+      ctx.fillStyle = `rgba(220, 38, 38, ${flashAlpha * 0.45})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    for (const pop of popups) {
+      ctx.save();
+      ctx.globalAlpha = clamp(pop.life / pop.maxLife, 0, 1);
+      ctx.font = pop.big ? '900 13px system-ui' : '900 11px system-ui';
+      const tw = pop.width || (pop.width = ctx.measureText(pop.text).width + 16);
+      const th = pop.big ? 26 : 21;
+      ctx.fillStyle = pop.bg;
+      ctx.beginPath(); ctx.roundRect(pop.x - tw / 2, pop.y - th / 2, tw, th, th / 2); ctx.fill();
+      ctx.fillStyle = pop.color;
+      ctx.textAlign = 'center';
+      ctx.fillText(pop.text, pop.x, pop.y + (pop.big ? 4.5 : 4));
+      ctx.restore();
+    }
+
+    if (banners.length > 0) {
+      const b = banners[0];
+      const prog = 1 - b.life / b.maxLife;
+      let slideY = 128, alpha = 1;
+      if (prog < 0.14) { const k = prog / 0.14; slideY = lerp(72, 128, 1 - Math.pow(1 - k, 3)); alpha = k; }
+      else if (prog > 0.82) { const k = (prog - 0.82) / 0.18; slideY = lerp(128, 92, k); alpha = 1 - k; }
+
+      ctx.save();
+      ctx.globalAlpha = clamp(alpha, 0, 1);
+      const bw = Math.min(W - 28, 326), bh = b.subtitle ? 52 : 38, bx = (W - bw) / 2;
+      ctx.fillStyle = '#143320'; ctx.strokeStyle = b.accent; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(bx, slideY, bw, bh, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 13px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText(b.title, W / 2, slideY + (b.subtitle ? 22 : 24));
+      if (b.subtitle) {
+        ctx.fillStyle = '#fde68a'; ctx.font = '800 10px system-ui';
+        ctx.fillText(b.subtitle, W / 2, slideY + 40);
+      }
+      ctx.restore();
+    }
+  }
+
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    let sx = 0, sy = 0;
+    if (shakeTimer > 0) { sx = rand(-shakeTimer * 16, shakeTimer * 16); sy = rand(-shakeTimer * 16, shakeTimer * 16); }
+
+    ctx.scale(scale, scale);
+    ctx.translate(sx, sy);
+
+    drawBackground();
+    obstacles.forEach(drawObstacle);
+    drawGround();
+
+    for (const b of skyBirds) {
+      drawBirdModel(b.x, b.y, 0, b.wing, b.color, b.stroke, 'rgba(255, 255, 255, 0.35)', false);
+    }
+
+    const bird = BIRDS[birdName];
+    if (state !== 'watch') drawBirdModel(player.x, player.y, player.rot, player.wingPhase, bird.body, bird.line, bird.belly, true);
+    LAN.draw();
+
+    drawEffects();
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.035, (now - lastTime) / 1000 || 0);
+    lastTime = now;
+    if (state !== 'paused' && state !== 'over' && state !== 'won') {
+      update(dt);
+      render();
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  /* =========================================================
+     SAME WI-FI MATCH (2 to 4 players) — needs the app shell
+     ========================================================= */
+  const LAN = (() => {
+    const net = () => window.CarrotApp;
+    let on = false, isHost = false, myId = 0, seed = 1, countdown = 0, sendIn = 0, age = 0;
+    const timeNow = () => score ? Math.max(1, Math.round(scoreTime)) : 0;
+    let players = {};
+    let box = null, rooms = [];
+    let lane = 0;
+    const LANE_W = 34, laneX = n => Math.round(W * 0.27) + n * LANE_W;
+
+    const myName = () => (window.CG && CG.name()) || playerName || 'Player';
+    const post = (msg, to = -1) => net() && net().send(to, JSON.stringify(msg));
+    const list = () => Object.values(players).sort((a, b) => a.id - b.id);
+    const el = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls || ''; n.textContent = text || ''; return n; };
+
+    function random() {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
+    function panel(title, sub) {
+      if (!box) { box = el('div', 'overlay'); box.appendChild(el('div', 'modal-card')); document.querySelector('.app').appendChild(box); }
+      box.hidden = false;
+      const card = box.firstChild;
+      card.textContent = '';
+      card.append(el('h2', 'modal-title', title), el('p', 'modal-sub', sub));
+      return card;
+    }
+    const button = (card, text, cls, fn) => { const b = el('button', 'btn ' + cls, text); b.onclick = fn; card.appendChild(b); return b; };
+    const hide = () => { if (box) box.hidden = true; };
+
+    function leave() {
+      if (net()) net().leave();
+      on = false; isHost = false; players = {}; countdown = 0;
+      hide();
+      $('pauseBtn').hidden = false;
+    }
+    function fail(text) {
+      leave();
+      resetToStart();
+      restartLoop();
+      const card = panel('Room closed', text);
+      button(card, 'OK', 'btn-primary', hide);
+    }
+    function restartLoop() {
+      lastTime = performance.now();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function lobby(ip) {
+      const ps = list();
+      const card = panel(isHost ? 'Your room' : 'Joined', isHost ? 'Friends on the same Wi-Fi tap Join room. Last bird flying wins.' : 'Waiting for the host to start');
+      const names = el('div', 'lan-list');
+      ps.forEach(p => {
+        const row = el('div', 'lan-row');
+        const dot = el('i');
+        dot.style.background = (BIRDS[p.bird] || BIRDS.orange).body;
+        row.append(dot, el('span', '', p.name + (p.id === myId ? ' (you)' : '')));
+        names.appendChild(row);
+      });
+      card.appendChild(names);
+      if (isHost) {
+        if (ip !== undefined) card.dataset.ip = ip;
+        card.appendChild(el('p', 'modal-detail', card.dataset.ip ? 'Room code: ' + card.dataset.ip : 'Turn on Wi-Fi or hotspot first'));
+        const go = button(card, ps.length < 2 ? 'Waiting for players' : 'Start match', 'btn-primary', start);
+        go.disabled = ps.length < 2;
+      }
+      button(card, 'Leave room', 'btn-secondary', () => { leave(); resetToStart(); restartLoop(); });
+    }
+
+    function create() {
+      if (!net()) return fail('Rooms only work inside the app.');
+      leave();
+      isHost = true; myId = 0;
+      players = { 0: { id: 0, name: myName(), bird: birdName } };
+      net().host(myName());
+    }
+
+    function search() {
+      if (!net()) return fail('Rooms only work inside the app.');
+      leave();
+      rooms = [];
+      roomsPanel(true);
+      net().find();
+    }
+    function roomsPanel(busy) {
+      const card = panel('Join room', busy ? 'Looking for rooms on this Wi-Fi...' : rooms.length ? 'Tap a room' : 'No room found. Join the same Wi-Fi or hotspot.');
+      rooms.forEach(r => button(card, r.name + "'s room", 'btn-primary', () => connect(r.ip)));
+      if (!busy) {
+        button(card, 'Search again', 'btn-secondary', search);
+        const input = el('input', 'lan-code');
+        input.placeholder = 'Or type the room code';
+        input.inputMode = 'decimal';
+        card.appendChild(input);
+        button(card, 'Join with code', 'btn-secondary', () => {
+          if (/^(\d{1,3}\.){3}\d{1,3}$/.test(input.value.trim())) connect(input.value.trim());
+        });
+      }
+      button(card, 'Cancel', 'btn-secondary', () => { leave(); });
+    }
+    function connect(ip) { panel('Joining', 'One moment...'); net().join(ip); }
+
+    function sendRoom() {
+      list().forEach(p => { if (p.id) post({ t: 'room', you: p.id, players: list().map(q => ({ id: q.id, name: q.name, bird: q.bird })) }, p.id); });
+    }
+
+    function start() {
+      if (!isHost || list().length < 2) return;
+      net().lock(true);
+      const msg = { t: 'go', seed: (Math.random() * 1e9) | 0, players: list().map(p => ({ id: p.id, name: p.name, bird: p.bird })) };
+      post(msg);
+      begin(msg);
+    }
+
+    function begin(msg) {
+      const mine = msg.players.find(p => p.id === myId);
+      if (mine) birdName = mine.bird;
+      resetToStart();
+      players = {};
+      msg.players.forEach(p => { players[p.id] = Object.assign({ y: player.y, inv: false, seen: 0, out: false, score: 0, time: 0 }, p); });
+      lane = 0; on = true; seed = msg.seed; countdown = 3; age = 0; sendIn = 0;
+      state = 'ready';
+      $('startUI').hidden = true;
+      $('header').hidden = true;
+      $('hud').hidden = false;
+      $('pauseBtn').hidden = true;
+      skyBirds = [];
+      hide();
+      restartLoop();
+    }
+
+    function takeBoost(i) { obstacles.forEach(o => { if (o.boost && o.boost.id === i) o.boost.taken = true; }); }
+    function collect(i) { takeBoost(i); post({ t: 'b', i }); step(1); addPopup('BOOST', player.x + 20, player.y - 30, '#ffffff', '#e8620c', false); }
+    function step(d) { lane = Math.max(0, Math.min(2, lane + d)); }
+
+    function out() {
+      const me = players[myId];
+      if (!on || !me || me.out) return;
+      state = 'watch';
+      me.out = true; me.score = score; me.time = score ? Math.max(1, Math.round(scoreTime)) : 0;
+      post({ t: 'out', id: myId, score: me.score, time: me.time });
+      pushBanner(score >= TOTAL_TREES ? 'JUNGLE ESCAPED!' : 'YOU ARE OUT', 'WATCHING UNTIL THE MATCH ENDS', '#143320');
+      finishIfDone();
+    }
+
+    function finishIfDone() {
+      if (!isHost || !on) return;
+      const done = p => p.out && p.score >= TOTAL_TREES;
+      if (!list().some(done) && list().filter(p => !p.out).length > 1) return;
+      const rank = p => done(p) ? 2 : p.out ? 0 : 1;
+      const results = list().sort((a, b) => rank(b) - rank(a) || b.score - a.score || a.time - b.time)
+        .map(p => ({ id: p.id, name: p.name, score: p.score, time: p.time }));
+      post({ t: 'end', results });
+      end(results);
+    }
+
+    function end(results) {
+      on = false;
+      state = 'over';
+      net().lock(false);
+      obstacles = [];
+      $('endTitle').textContent = results[0].name + ' wins';
+      $('endSub').textContent = isHost ? 'Same room, ready for another round' : 'Waiting for the host to play again';
+      $('endDetail').textContent = results.map((r, i) => `${i + 1}.  ${r.name}   ${r.score}/100   ${clock(r.time)}`).join('\n');
+      document.querySelector('#endOverlay .score-box').hidden = true;
+      $('saveNote').textContent = '';
+      $('againBtn').hidden = !isHost;
+      $('endOverlay').hidden = false;
+      render();
+    }
+
+    function tick(dt) {
+      if (!on || countdown > 0) return;
+      age += dt; sendIn -= dt;
+      const me = players[myId];
+      if (me && !me.out) player.x += (laneX(lane) - player.x) * Math.min(1, dt * 6);
+      if (me && !me.out) { me.y = player.y; me.score = score; me.time = timeNow(); }
+      if (sendIn <= 0 && me && !me.out) {
+        sendIn = 0.05;
+        post({ t: 's', id: myId, y: Math.round(player.y), score: me.score, time: me.time, ln: lane });
+      }
+    }
+
+    function ready(dt) {
+      countdown -= dt;
+      player.y = startY + Math.sin(elapsed * 4.5) * 6;
+      player.wingPhase += dt * 11;
+      if (countdown <= 0) { countdown = 0; startRunFromTap(); }
+    }
+
+    function watch(dt) {
+      const speed = getCurrentSpeed();
+      worldScroll += speed * dt;
+      spawnTimer -= dt;
+      if (spawnTimer <= 0 && spawnedTrees < TOTAL_TREES) {
+        spawnNextTree(speed * (dt + spawnTimer));
+        spawnTimer += TREE_SPACING / speed;
+      }
+      for (const o of obstacles) {
+        o.x -= speed * dt;
+        if (o.moving) { o.phase += dt * 2.2; o.gapY = clamp(o.baseY + Math.sin(o.phase) * o.amp, 126 + o.gap * 0.5, H - GROUND_H - 86 - o.gap * 0.5); }
+        if (!o.passed && o.x + o.w < player.x - 10) o.passed = true;
+      }
+      obstacles = obstacles.filter(o => o.x + o.w > -60);
+    }
+
+    function draw() {
+      if (!on) return;
+      ctx.textAlign = 'center';
+      ctx.font = '800 13px system-ui, sans-serif';
+      list().forEach(p => {
+        if (p.id === myId || p.out) return;
+        const c = BIRDS[p.bird] || BIRDS.orange;
+        ctx.globalAlpha = 0.55;
+        drawBirdModel(laneX(p.lane || 0), p.y, 0, elapsed * 11 + p.id, c.body, c.line, c.belly, false);
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffff';
+        ctx.strokeText(p.name, laneX(p.lane || 0), p.y - 22);
+        ctx.fillStyle = '#143320';
+        ctx.fillText(p.name, laneX(p.lane || 0), p.y - 22);
+      });
+      if (countdown > 0) {
+        ctx.font = '900 76px system-ui, sans-serif';
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#143320';
+        ctx.strokeText(Math.ceil(countdown), W / 2, H * 0.45);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(Math.ceil(countdown), W / 2, H * 0.45);
+      }
+    }
+
+    window.cgNet = (type, id, data) => {
+      if (type === 'hosting') return lobby(data);
+      if (type === 'found') { const [ip, name] = data.split(/\|(.*)/); if (!name.includes(': ')) rooms.push({ ip, name }); return roomsPanel(true); }
+      if (type === 'findDone') return roomsPanel(false);
+      if (type === 'joined') { isHost = false; return post({ t: 'hi', name: myName(), bird: birdName }); }
+      if (type === 'error') return fail(data);
+      if (type === 'closed') return fail('The host left the room.');
+      if (type === 'gone') {
+        if (on && players[id]) { players[id].out = true; post({ t: 'out', id, score: players[id].score, time: players[id].time }); finishIfDone(); }
+        else { delete players[id]; sendRoom(); if (box && !box.hidden) lobby(); }
+        return;
+      }
+      if (type !== 'msg') return;
+      let m;
+      try { m = JSON.parse(data); } catch (e) { return; }
+      if (isHost) {
+        if (m.t === 'hi') {
+          let name = String(m.name).slice(0, 14) || 'Player';
+          if (list().some(p => p.name === name)) name += ' ' + (id + 1);
+          const used = list().filter(p => p.id !== id).map(p => p.bird);
+          const bird = BIRDS[m.bird] && !used.includes(m.bird) ? m.bird : Object.keys(BIRDS).find(b => !used.includes(b));
+          players[id] = { id, name, bird };
+          sendRoom();
+          if (!on && $('endOverlay').hidden) lobby();
+          return;
+        }
+        const p = players[id];
+        if (!p) return;
+        if (m.t === 'b') { takeBoost(m.i); list().forEach(q => { if (q.id && q.id !== id) post({ t: 'b', i: m.i }, q.id); }); }
+        if (m.t === 's') { p.lane = +m.ln || 0; p.y = +m.y; p.score = +m.score || 0; p.time = +m.time || 0; m.id = id; list().forEach(q => { if (q.id && q.id !== id) post(m, q.id); }); }
+        if (m.t === 'out' && on && !p.out) {
+          p.out = true; p.score = +m.score || 0; p.time = +m.time || 0;
+          list().forEach(q => { if (q.id && q.id !== id) post({ t: 'out', id, score: p.score, time: p.time }, q.id); });
+          finishIfDone();
+        }
+      } else {
+        if (m.t === 'full') return fail('That room is full or already playing.');
+        if (m.t === 'room') {
+          myId = m.you; players = {};
+          m.players.forEach(p => { players[p.id] = p; });
+          if ($('endOverlay').hidden) lobby();
+        }
+        if (m.t === 'go') begin(m);
+        if (m.t === 's' && players[m.id]) { players[m.id].y = m.y; players[m.id].lane = +m.ln || 0; }
+        if (m.t === 'b') takeBoost(m.i);
+        if (m.t === 'out' && players[m.id]) players[m.id].out = true;
+        if (m.t === 'end') end(m.results);
+      }
+    };
+
+    addEventListener('load', () => {
+      if (!net()) return;
+      const h = location.hash;
+      if (h === '#host') create(); else if (h.startsWith('#join=')) { leave(); connect(h.slice(6)); }
+    });
+
+    return { get on() { return on; }, collect, step, random, create, search, leave, start, out, tick, ready, watch, draw };
+  })();
+
+  /* =========================================================
+     CONTROLS
+     ========================================================= */
+  canvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    flap();
+  });
+
+  $('pauseBtn').addEventListener('click', pauseGame);
+  $('resumeBtn').addEventListener('click', resumeGame);
+  $('restartBtn').addEventListener('click', () => {
+    resetToStart();
+    lastTime = performance.now();
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  });
+  document.querySelectorAll('.menu-btn').forEach(b => b.addEventListener('click', () => {
+    LAN.leave();
+    $('againBtn').hidden = false;
+    document.querySelector('#endOverlay .score-box').hidden = false;
+    resetToStart();
+    lastTime = performance.now();
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }));
+  $('hostBtn').addEventListener('click', LAN.create);
+  $('joinBtn').addEventListener('click', LAN.search);
+  $('againBtn').addEventListener('click', () => {
+    if (window.CarrotApp && document.querySelector('#endOverlay .score-box').hidden) { LAN.start(); return; }
+    resetToStart();
+    startRunFromTap();
+    lastTime = performance.now();
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  });
+  const toggleSound = () => { Sound.toggle(); syncSoundIcon(); };
+  $('soundBtn').addEventListener('click', toggleSound);
+  $('pauseSound').addEventListener('click', toggleSound);
+  $('tapBtn').addEventListener('click', e => { e.currentTarget.blur(); if (state === 'start') startRunFromTap(); });
+
+  Object.entries(BIRDS).forEach(([name, c]) => {
+    const b = document.createElement('button');
+    b.className = 'swatch' + (name === birdName ? ' on' : '');
+    b.style.background = c.body;
+    b.dataset.bird = name;
+    b.setAttribute('aria-label', name + ' bird');
+    b.onclick = () => {
+      b.blur();
+      birdName = name;
+      saveVal(STORAGE_BIRD, name);
+      [...$('swatches').children].forEach(x => x.classList.toggle('on', x === b));
+      if (state === 'start') spawnIntroBirds();
+    };
+    $('swatches').appendChild(b);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' || e.code === 'ArrowUp') {
+      if (state === 'start' || state === 'playing') { e.preventDefault(); flap(); }
+    } else if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (state === 'playing' && !LAN.on) pauseGame();
+      else if (state === 'paused') resumeGame();
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && LAN.on) LAN.out();
+    else if (document.hidden && state === 'playing') pauseGame();
+  });
+
+  window.addEventListener('resize', () => { resizeCanvas(); placeStartBird(); render(); });
+
+  window.addEventListener('load', () => {
+    // LAN lobby is only available inside the Carrot Games app shell
+    if (!window.CarrotApp) {
+      const lb = document.querySelector('.lan-btns');
+      if (lb) lb.hidden = true;
+    }
+    buildHeartsDom();
+    syncSoundIcon();
+    resizeCanvas();
+    resetToStart();
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
