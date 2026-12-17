@@ -19,11 +19,12 @@ try { if (localStorage.getItem('66notes_theme') === 'dark') document.documentEle
 :root[data-theme="dark"]{--bg:#0f0f10;--surface:#1a1a1c;--border:#333338;--text:#eaeaea;--muted:#a0a0a3;--navy:#eaeaea;--accent:#7bb0ff;--button:#2563eb}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 button,select{font-family:inherit}
-a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}
 
 .screen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 20px 16px}
 header{display:flex;align-items:center;justify-content:space-between;height:60px;flex-shrink:0}
@@ -36,29 +37,62 @@ header{display:flex;align-items:center;justify-content:space-between;height:60px
 .moon{display:block}
 .sun,:root[data-theme="dark"] .moon{display:none}
 :root[data-theme="dark"] .sun{display:block}
-.top-notices{display:none}
+.top-notices{display:inline-flex}
 
-main{flex:1;display:grid;grid-template-columns:1fr minmax(0,400px) 1fr;grid-template-areas:"new card side";align-items:center;gap:24px;width:100%;max-width:1100px;margin:0 auto;padding:8px 0 16px}
-.card{grid-area:card;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px}
-h1{text-align:center;font-size:1.8rem;color:var(--navy);line-height:1.3}
-.card p{text-align:center;font-size:.83rem;color:var(--muted);margin:4px 0 20px}
-label{display:block;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
-.field{position:relative;margin-bottom:14px}
-.field::after{content:"";position:absolute;right:18px;bottom:20px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
-select{width:100%;height:48px;padding:0 40px 0 14px;font-size:.9rem;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:14px;appearance:none;-webkit-appearance:none;cursor:pointer}
-.submit{width:100%;height:50px;margin-top:8px;border:0;border-radius:14px;background:var(--button);color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+main{flex:1;display:grid;grid-template-columns:1fr minmax(0,430px) 1fr;grid-template-areas:". center side";align-items:center;gap:24px;width:100%;max-width:1100px;margin:0 auto;padding:8px 0 16px}
+.center-col{grid-area:center;display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px 22px 18px;width:100%}
+h1{text-align:center;font-size:1.55rem;color:var(--navy);line-height:1.25}
+.card p{text-align:center;font-size:.78rem;color:var(--muted);margin:3px 0 12px}
+label{display:block;font-size:.66rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
+.field{position:relative;margin-bottom:10px}
+.field::after{content:"";position:absolute;right:18px;bottom:17px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+select{width:100%;height:42px;padding:0 40px 0 14px;font-size:.9rem;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.submit{width:100%;height:46px;margin-top:6px;border:0;border-radius:12px;background:var(--button);color:#fff;font-size:.98rem;font-weight:600;cursor:pointer}
 
-.new{grid-area:new;align-self:end;justify-self:center;width:100%;max-width:240px;margin-bottom:24px;padding:18px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:18px}
-.new strong{display:block;margin-bottom:10px;color:var(--navy)}
-.side{grid-area:side;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:32px}
-.tool{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--navy);text-align:center}
+/* custom select UI */
+.custom-select{position:relative;margin-bottom:10px}
+.select-btn{position:relative;width:100%;height:42px;padding:0 38px 0 12px;font-size:.86rem;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;text-align:left}
+.select-btn svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted);transition:transform .2s ease}
+.custom-select.open .select-btn svg{transform:translateY(-50%) rotate(180deg)}
+.select-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.custom-select.open-up .select-menu{top:auto;bottom:calc(100% + 6px)}
+.select-option{width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:.84rem;font-weight:600;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.select-option:hover,.select-option[aria-selected="true"]{background:var(--bg);color:var(--accent)}
+.select-option[aria-selected="true"]::after{content:"✓";font-size:.8rem}
+
+/* dock under Continue */
+.dock{width:100%;display:flex;flex-direction:column;gap:10px}
+.dock-row{display:flex;justify-content:center;gap:28px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--navy);text-align:center;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
 .circle{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--accent)}
 .circle svg{width:28px;height:28px}
-.side .pill{height:48px;padding:0 32px;font-size:.9rem}
-.new-mobile{display:none}
+.dock .tool{font-size:.72rem;gap:6px}
+.dock .circle{width:54px;height:54px}
+.dock .circle svg{width:23px;height:23px}
+.dock-new{display:flex;align-items:center;justify-content:center;height:44px;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--accent);font-size:.84rem;font-weight:600}
+.quick-panel{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 14px 14px;animation:panelIn .25s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.quick-close{position:absolute;top:8px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--muted);font-size:1.1rem;line-height:1;cursor:pointer}
+.quick-grid{display:flex;justify-content:center;gap:22px;margin-top:4px}
 
-.scroll{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:1000px;margin:0 auto;height:46px;flex-shrink:0;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--accent);font-size:.85rem;font-weight:600}
+/* login / quick annex slide views */
+.views{display:grid;position:relative;width:100%}
+.view{grid-area:1/1;min-width:0;transition:transform .35s ease,opacity .35s ease}
+.annex-view{transform:translateX(100%);opacity:0;pointer-events:none;z-index:2}
+.views.annex-open .login-view{transform:translateX(-18%);opacity:0;pointer-events:none}
+.views.annex-open .annex-view{transform:none;opacity:1;pointer-events:auto}
+.annex-view h1{font-size:1.48rem}
+.text-input{width:100%;height:42px;padding:0 12px;font:inherit;font-size:.88rem;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;margin-bottom:10px}
+.save-btn{width:100%;height:42px;margin:2px 0 8px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer;font-family:inherit}
+.annex-note{font-size:.68rem!important;margin-top:10px!important;line-height:1.4}
 
+.side{grid-area:side;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:32px}
+.side .tool{font-size:.78rem;max-width:120px}
+.side .circle{width:62px;height:62px}
+.side .circle svg{width:26px;height:26px}
+
+.scroll{display:none}
 .page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:0 20px 16px;border-top:1px solid var(--border)}
 .brand{align-self:flex-start;height:56px;line-height:56px;flex-shrink:0}
 h2{font-size:1.5rem;color:var(--navy);text-align:center}
@@ -187,28 +221,25 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
 @media (max-width:860px){
   .screen{padding:0 14px 14px}
   header{height:56px}
-  .top-notices{display:inline-flex}
   .theme{width:36px;padding:0}
   .theme .text{display:none}
   main{display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:420px}
-  .card{width:100%;padding:24px 20px}
-  .new,.scroll,.side .pill,.pdf{display:none}
-  .side{flex-direction:row;justify-content:center;align-items:flex-start;gap:0;width:100%}
-  .tool{flex:1;font-size:.75rem}
-  .circle{width:58px;height:58px}
-  .circle svg{width:24px;height:24px}
-  .new-mobile{display:flex;order:-1}
+  .center-col{max-width:420px}
+  .card{width:100%;padding:20px 16px 16px}
+  .side{display:none!important}
+  .scroll{display:none}
+  .dock-row{gap:22px}
+  .quick-grid{gap:16px}
 }
 @media (max-height:700px){
-  .card{padding-top:16px;padding-bottom:18px}
-  h1{font-size:1.45rem}
-  .card p{margin-bottom:10px}
-  .field{margin-bottom:8px}
-  select{height:42px}
-  .field::after{bottom:17px}
-  .submit{height:44px;margin-top:4px}
-  main{gap:12px}
-  .circle{width:52px;height:52px}
+  .card{padding-top:14px;padding-bottom:12px}
+  h1{font-size:1.35rem}
+  .card p{margin-bottom:8px}
+  .custom-select{margin-bottom:7px}
+  .select-btn{height:38px}
+  .submit{height:42px;margin-top:4px}
+  main{gap:10px}
+  .dock .circle{width:48px;height:48px}
 }
 
 /* Phone and small tablet: short version, no previews */
@@ -246,7 +277,6 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
   .demo{min-height:0;padding:14px}
   .msg-box{min-height:52px}
   .msg-line{font-size:.86rem}
-  /* phone: previews swipe sideways so the page stays short */
   #about:empty{min-height:60vh}
   #daily .three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:stretch;padding-bottom:6px;gap:12px}
   #daily .col,#daily .faculty{display:flex;flex:0 0 84%;scroll-snap-align:center}
@@ -281,6 +311,9 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
   .plan ul.why{margin:8px 0 10px;font-size:.74rem;line-height:1.4}
   .why li{margin-bottom:5px}
 }
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);background:var(--navy);color:#fff;padding:9px 14px;border-radius:30px;font-size:.75rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -301,45 +334,144 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
   </header>
 
   <main>
-    <section class="card">
-      <h1>Welcome<span>.</span></h1>
-      <p>Choose your intake and section, then tap Continue.</p>
-      <form id="form">
-        <label for="institute">Institute</label>
-        <div class="field"><select id="institute"><option value="DEFAULT">DEFAULT</option></select></div>
-        <label for="intake">Intake</label>
-        <div class="field"><select id="intake"><option value="66">66</option></select></div>
-        <label for="section">Section</label>
-        <div class="field"><select id="section"><option value="4">4</option><option value="DEMO">DEMO</option></select></div>
-        <button class="submit" type="submit">Continue &gt;</button>
-      </form>
-    </section>
+    <div class="center-col">
+      <section class="card">
+        <div class="views" id="views">
 
-    <div class="new">
-      <strong>New to 66Notes?</strong>
-      <a class="pill primary" href="#about">Know More &gt;</a>
+          <div class="view login-view" id="loginView">
+            <h1>Welcome<span>.</span></h1>
+            <p>No Login Just INPUT and GO!</p>
+            <form id="form">
+              <label>Institute</label>
+              <div class="custom-select" data-select="institute">
+                <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="select-value">Default</span>
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="select-menu" role="listbox" hidden>
+                  <button type="button" class="select-option" role="option" data-value="DEFAULT" aria-selected="true">Default</button>
+                  <button type="button" class="select-option" role="option" data-value="OTHER">Other</button>
+                </div>
+                <input type="hidden" id="institute" value="DEFAULT">
+              </div>
+
+              <label>Intake</label>
+              <div class="custom-select" data-select="intake">
+                <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="select-value">66</span>
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="select-menu" role="listbox" hidden>
+                  <button type="button" class="select-option" role="option" data-value="66" aria-selected="true">66</button>
+                  <button type="button" class="select-option" role="option" data-value="64">64</button>
+                  <button type="button" class="select-option" role="option" data-value="65">65</button>
+                  <button type="button" class="select-option" role="option" data-value="67">67</button>
+                  <button type="button" class="select-option" role="option" data-value="68">68</button>
+                </div>
+                <input type="hidden" id="intake" value="66">
+              </div>
+
+              <label>Department</label>
+              <div class="custom-select" data-select="department">
+                <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="select-value">BBA</span>
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="select-menu" role="listbox" hidden>
+                  <button type="button" class="select-option" role="option" data-value="BBA" aria-selected="true">BBA</button>
+                  <button type="button" class="select-option" role="option" data-value="OTHER">Other</button>
+                </div>
+                <input type="hidden" id="department" value="BBA">
+              </div>
+
+              <label>Section</label>
+              <div class="custom-select" data-select="section">
+                <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="select-value">4</span>
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="select-menu" role="listbox" hidden>
+                  <button type="button" class="select-option" role="option" data-value="1">1</button>
+                  <button type="button" class="select-option" role="option" data-value="2">2</button>
+                  <button type="button" class="select-option" role="option" data-value="3">3</button>
+                  <button type="button" class="select-option" role="option" data-value="4" aria-selected="true">4</button>
+                  <button type="button" class="select-option" role="option" data-value="5">5</button>
+                  <button type="button" class="select-option" role="option" data-value="6">6</button>
+                  <button type="button" class="select-option" role="option" data-value="7">7</button>
+                  <button type="button" class="select-option" role="option" data-value="8">8</button>
+                  <button type="button" class="select-option" role="option" data-value="9">9</button>
+                  <button type="button" class="select-option" role="option" data-value="10">10</button>
+                </div>
+                <input type="hidden" id="section" value="4">
+              </div>
+
+              <button class="submit" type="submit">Continue &gt;</button>
+            </form>
+          </div>
+
+          <div class="view annex-view" id="annexView" aria-hidden="true">
+            <h1>Quick <span>Annex</span></h1>
+            <p>Not a direct login. Save your Annex ID and password, then Continue. Only your password is copied to clipboard.</p>
+            <form id="annexForm">
+              <label for="annexId">Annex ID</label>
+              <input class="text-input" id="annexId" type="text" autocomplete="username" placeholder="Student ID">
+              <label for="annexPass">Password</label>
+              <input class="text-input" id="annexPass" type="password" autocomplete="current-password" placeholder="Password">
+              <button class="save-btn" type="button" id="annexSave">Save ID &amp; Password</button>
+              <button class="submit" type="submit">Continue to Annex &gt;</button>
+            </form>
+            <p class="annex-note">Browsers cannot auto-fill another site's login. Continue copies only the password, then opens Annex.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="dock" id="dock">
+        <div class="dock-default" id="dockDefault">
+          <div class="dock-row">
+            <button class="tool" id="quickAccessBtn" type="button">
+              <span class="circle"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <span id="quickAccessLabel">Quick Access</span>
+            </button>
+            <a class="tool" href="wifi.html">
+              <span class="circle"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></span>
+              WiFi Pass
+            </a>
+          </div>
+          <a class="dock-new" href="#about">NEW TO 66Notes?</a>
+        </div>
+
+        <div class="quick-panel" id="quickPanel" hidden>
+          <button class="quick-close" id="quickClose" type="button" aria-label="Close Quick Access">&times;</button>
+          <div class="quick-grid">
+            <button class="tool" id="annexBtn" type="button">
+              <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span>
+              Annex
+            </button>
+            <a class="tool" href="https://bubt.edu.bd/routines" target="_blank" rel="noopener">
+              <span class="circle"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span>
+              Routine
+            </a>
+            <a class="tool" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">
+              <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span>
+              Notices
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
 
     <nav class="side">
-      <a class="tool pdf" href="https://66notes.github.io/pdfslide">
+      <a class="tool" href="https://66notes.github.io/pdfslide">
         <span class="circle"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 21h8M10 7.5l5 2.5-5 2.5z"/></svg></span>
         PDF Slide Show
       </a>
-      <a class="tool" href="wifi.html">
-        <span class="circle"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></span>
-        WiFi Pass
+      <a class="tool" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">
+        <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span>
+        Notices
       </a>
-      <a class="tool new-mobile" href="#about">
-        <span class="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
-        New to 66Notes?
-      </a>
-      <a class="pill primary" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">Notices &gt;&gt;<span class="dot"></span></a>
     </nav>
   </main>
-
-  <a class="scroll" href="#about">Scroll down to know more
-    <svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg>
-  </a>
 </div>
 
 <div id="about"></div>
@@ -458,7 +590,7 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
 </template>
 
 <a class="up" id="up" href="#top" aria-label="Scroll to top" hidden><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></a>
-
+<div class="toast" id="toast"></div>
 
 <script>
 (function () {
@@ -506,7 +638,7 @@ function initDemo() {
 
   var base = Date.now() + 6 * 3600000;
   items = items.map(function (it) {
-    var off = 2 + Math.floor(Math.random() * 10); /* 2 - 11 days ahead */
+    var off = 2 + Math.floor(Math.random() * 10);
     var d = new Date(base + off * 86400000);
     it.day = d.getUTCDate();
     it.mon = MON[d.getUTCMonth()];
@@ -531,6 +663,7 @@ function initDemo() {
     }).join('');
   }
 }
+
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme');
   var themeText = document.getElementById('themeText');
@@ -539,7 +672,7 @@ function initDemo() {
   function showTheme() {
     var dark = root.getAttribute('data-theme') === 'dark';
     themeText.textContent = dark ? 'Light mode' : 'Dark mode';
-    meta.content = dark ? '#0f0f10' : '#f4f7fc';
+    if (meta) meta.content = dark ? '#0f0f10' : '#f4f7fc';
   }
   themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -549,7 +682,212 @@ function initDemo() {
   });
   showTheme();
 
+  /* ===== toast + clipboard ===== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('Password copied'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('Password copied');
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
 
+  /* ===== custom select UI ===== */
+  var selects = Array.prototype.slice.call(document.querySelectorAll('.custom-select'));
+
+  function closeSelect(c) {
+    if (!c) return;
+    c.classList.remove('open', 'open-up');
+    var menu = c.querySelector('.select-menu');
+    var btn = c.querySelector('.select-btn');
+    if (menu) menu.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  function closeAllSelects() {
+    selects.forEach(closeSelect);
+  }
+  function applySelectValue(c, value) {
+    var opt = null;
+    var options = c.querySelectorAll('.select-option');
+    Array.prototype.forEach.call(options, function (o) {
+      if (o.getAttribute('data-value') === value) opt = o;
+    });
+    if (!opt) return false;
+    var hidden = c.querySelector('input[type="hidden"]');
+    var valEl = c.querySelector('.select-value');
+    if (hidden) hidden.value = value;
+    if (valEl) valEl.textContent = opt.textContent.trim();
+    Array.prototype.forEach.call(options, function (o) {
+      o.setAttribute('aria-selected', o === opt ? 'true' : 'false');
+    });
+    return true;
+  }
+  function openSelect(c) {
+    closeAllSelects();
+    var menu = c.querySelector('.select-menu');
+    var btn = c.querySelector('.select-btn');
+    if (!menu || !btn) return;
+    menu.hidden = false;
+    c.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(function () {
+      var rect = btn.getBoundingClientRect();
+      var menuRect = menu.getBoundingClientRect();
+      if (rect.bottom + menuRect.height + 12 > window.innerHeight) {
+        c.classList.add('open-up');
+      }
+    });
+  }
+
+  selects.forEach(function (c) {
+    var btn = c.querySelector('.select-btn');
+    var menu = c.querySelector('.select-menu');
+    var hidden = c.querySelector('input[type="hidden"]');
+    if (hidden && hidden.value) applySelectValue(c, hidden.value);
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (c.classList.contains('open')) closeSelect(c);
+      else openSelect(c);
+    });
+
+    menu.addEventListener('click', function (e) {
+      var opt = e.target.closest('.select-option');
+      if (!opt) return;
+      applySelectValue(c, opt.getAttribute('data-value'));
+      closeSelect(c);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.custom-select')) closeAllSelects();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeAllSelects();
+      closeQuick();
+    }
+  });
+
+  /* ===== Quick Access + Quick Annex ===== */
+  var views = document.getElementById('views');
+  var loginView = document.getElementById('loginView');
+  var annexView = document.getElementById('annexView');
+  var quickAccessBtn = document.getElementById('quickAccessBtn');
+  var quickPanel = document.getElementById('quickPanel');
+  var dockDefault = document.getElementById('dockDefault');
+  var quickClose = document.getElementById('quickClose');
+  var annexBtn = document.getElementById('annexBtn');
+  var annexMode = false;
+
+  var ICON_THUNDER = '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>';
+  var ICON_BACK = '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>';
+
+  function renderQuickButton() {
+    quickAccessBtn.innerHTML =
+      '<span class="circle">' + (annexMode ? ICON_BACK : ICON_THUNDER) + '</span>' +
+      '<span id="quickAccessLabel">' + (annexMode ? 'Back' : 'Quick Access') + '</span>';
+  }
+
+  function openQuick() {
+    closeAllSelects();
+    quickPanel.hidden = false;
+    dockDefault.hidden = true;
+  }
+  function closeQuick() {
+    if (!quickPanel || quickPanel.hidden) return;
+    quickPanel.hidden = true;
+    dockDefault.hidden = false;
+  }
+  function openAnnex() {
+    closeQuick();
+    annexMode = true;
+    views.classList.add('annex-open');
+    annexView.setAttribute('aria-hidden', 'false');
+    loginView.setAttribute('aria-hidden', 'true');
+    renderQuickButton();
+    setTimeout(function () {
+      var idEl = document.getElementById('annexId');
+      if (idEl) idEl.focus();
+    }, 360);
+  }
+  function backToLogin() {
+    annexMode = false;
+    views.classList.remove('annex-open');
+    annexView.setAttribute('aria-hidden', 'true');
+    loginView.setAttribute('aria-hidden', 'false');
+    renderQuickButton();
+  }
+
+  quickAccessBtn.addEventListener('click', function () {
+    if (annexMode) backToLogin();
+    else if (quickPanel.hidden) openQuick();
+    else closeQuick();
+  });
+  quickClose.addEventListener('click', closeQuick);
+  annexBtn.addEventListener('click', openAnnex);
+
+  document.addEventListener('click', function (e) {
+    if (!quickPanel || quickPanel.hidden) return;
+    if (e.target.closest('#quickPanel') || e.target.closest('#quickAccessBtn')) return;
+    closeQuick();
+  });
+
+  /* ===== Quick Annex save + continue ===== */
+  var annexForm = document.getElementById('annexForm');
+  var annexId = document.getElementById('annexId');
+  var annexPass = document.getElementById('annexPass');
+  var annexSave = document.getElementById('annexSave');
+
+  try {
+    var savedAnnex = JSON.parse(localStorage.getItem('66notes_annex')) || {};
+    if (savedAnnex.id) annexId.value = savedAnnex.id;
+    if (savedAnnex.pass) annexPass.value = savedAnnex.pass;
+  } catch (e) {}
+
+  annexSave.addEventListener('click', function () {
+    try {
+      localStorage.setItem('66notes_annex', JSON.stringify({
+        id: annexId.value.trim(),
+        pass: annexPass.value
+      }));
+    } catch (e) {}
+    annexSave.textContent = 'Saved ✓';
+    setTimeout(function () { annexSave.textContent = 'Save ID & Password'; }, 1500);
+  });
+
+  annexForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pass = annexPass.value;
+    if (pass) copyText(pass);
+    var w = window.open('https://annex.bubt.edu.bd/', '_blank');
+    if (w) { try { w.opener = null; } catch (err) {} }
+  });
+
+  /* ===== landing page load/scroll ===== */
   var about = document.getElementById('about');
   var phone = window.matchMedia('(max-width: 860px)');
   var loaded = false;
@@ -578,8 +916,7 @@ function initDemo() {
     var items = about.querySelectorAll(phone.matches ? 'h2, .plan:not(.best)' : 'h2, .col, .feat, .plan:not(.best)');
     Array.prototype.forEach.call(items, function (el) { el.classList.add('rv'); seen.observe(el); });
     var deal = about.querySelector('.best');
-    deal.classList.add('anim');
-    seen.observe(deal);
+    if (deal) { deal.classList.add('anim'); seen.observe(deal); }
   }
 
   /* all "Know More", "Next" and arrow buttons */
@@ -604,24 +941,49 @@ function initDemo() {
   if (!phone.matches) load();
   onScroll();
 
+  /* ===== saved login prefs ===== */
   var KEY = '66notes_login_prefs';
-  var fields = ['institute', 'intake', 'section'];
+  var fields = ['institute', 'intake', 'department', 'section'];
   try {
     var saved = JSON.parse(localStorage.getItem(KEY)) || {};
     fields.forEach(function (id) {
       var el = document.getElementById(id);
-      var found = Array.prototype.some.call(el.options, function (o) { return o.value === saved[id]; });
-      if (found) el.value = saved[id];
+      if (!el) return;
+      var c = el.closest('.custom-select');
+      if (c && saved[id]) applySelectValue(c, saved[id]);
     });
   } catch (e) {}
+
+  function scrollToLanding() {
+    load();
+    setTimeout(function () {
+      var target = document.getElementById('daily') || document.getElementById('about');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
+  }
 
   document.getElementById('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var prefs = {};
-    fields.forEach(function (id) { prefs[id] = document.getElementById(id).value; });
+    fields.forEach(function (id) {
+      var el = document.getElementById(id);
+      prefs[id] = el ? el.value : '';
+    });
     try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (err) {}
-    location.href = prefs.section === 'DEMO' ? 'https://66notes.github.io/demo' : 'https://66notes.github.io/4';
+
+    var isReal = prefs.institute === 'DEFAULT' &&
+                 prefs.intake === '66' &&
+                 prefs.department === 'BBA' &&
+                 prefs.section === '4';
+
+    if (isReal) {
+      location.href = 'https://66notes.github.io/4';
+    } else {
+      scrollToLanding();
+    }
   });
+
+  renderQuickButton();
 })();
 </script>
 </body>
