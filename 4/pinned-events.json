@@ -55,7 +55,7 @@
     ],
     "color": "#166534",
     "items": [
-      "No classes — Victory Day."
+      "No classes - Victory Day."
     ],
     "note": "Enjoy the holiday."
   },
@@ -73,7 +73,7 @@
     ],
     "color": "#991b1b",
     "items": [
-      "Time: 08:45 AM – 10:45 AM",
+      "Time: 08:45 AM - 10:45 AM",
       "Room: 4705 & 4703",
       "Syllabus:",
       "- Planning",
@@ -99,7 +99,7 @@
     ],
     "color": "#991b1b",
     "items": [
-      "Time: 03:00 PM – 05:00 PM",
+      "Time: 03:00 PM - 05:00 PM",
       "Room: 4701",
       "Syllabus:",
       "- Coordinate Geometry",
@@ -124,7 +124,7 @@
     ],
     "color": "#991b1b",
     "items": [
-      "Time: 09:30 AM – 11:30 AM",
+      "Time: 09:30 AM - 11:30 AM",
       "Room: 4505 & 4504",
       "Syllabus:",
       "- Chapter 4",
@@ -133,5 +133,84 @@
       "- Chapter 7"
     ],
     "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
+  },
+  {
+    "title": "ECO Assignment Submit",
+    "day": "26",
+    "month": "Dec",
+    "startDate": "2026-12-26T13:00:00+06:00",
+    "expiresAt": "2026-12-26T16:00:00+06:00",
+    "course": "ECO 1101",
+    "tags": [
+      "Assignment",
+      "01:00 PM",
+      "Saturday"
+    ],
+    "color": "#0f766e",
+    "items": [
+      "26/12/2026 (Saturday)",
+      "ECO Assignment Submit",
+      "Time: 01:00 PM - 01:30 PM",
+      "Event expires: 04:00 PM",
+      "Location: BBA Cafe If cafe is not accessible, wait outside untill i appear and just give it to me.",
+      "or call me if emergency.",
+      "contact----- 01322307081"
+    ],
+    "note": "Contact: 01322307081"
+  },
+  {
+    "title": "Viva",
+    "day": "04",
+    "month": "Jan",
+    "startDate": "2027-01-04T10:00:00+06:00",
+    "expiresAt": "2027-01-04T17:00:00+06:00",
+    "course": "VIVA",
+    "tags": [
+      "Viva",
+      "10:00 AM",
+      "Monday"
+    ],
+    "color": "#5b21b6",
+    "items": [
+      "04/01/2027 (Monday)",
+      "10:00 AM - 05:00 PM",
+      "Room No. 502 of the University Campus (Building 04)",
+      "Students of BBA 66th Intake Section 03 & 04"
+    ],
+    "note": "Room No. 502 of the University Campus (Building 04)"
+  },
+  {
+    "title": "Deadline of Submission of Online Application",
+    "day": "06",
+    "month": "Jan",
+    "startDate": "2027-01-06T00:00:00+06:00",
+    "expiresAt": "2027-01-06T23:59:59+06:00",
+    "tags": [
+      "Deadline",
+      "Wednesday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "06/01/2027 (Wednesday)",
+      "Deadline of Submission of Online Application"
+    ],
+    "note": "Submit online application before the deadline."
+  },
+  {
+    "title": "Supplementary Final Examination Start Date",
+    "day": "13",
+    "month": "Jan",
+    "startDate": "2027-01-13T00:00:00+06:00",
+    "expiresAt": "2027-01-13T23:59:59+06:00",
+    "tags": [
+      "Exam",
+      "Wednesday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "13/01/2027 (Wednesday)",
+      "Supplementary Final Examination Start Date"
+    ],
+    "note": "Supplementary final examinations start."
   }
 ]
