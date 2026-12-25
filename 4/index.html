@@ -875,6 +875,12 @@
             slideTimer = rotate(box.children, 4000);
         }
 
+        /* Extra AI reminder slides */
+        const AI_EXTRA_SLIDES = [
+            '<i class="fas fa-file-alt" style="margin-right:7px"></i><strong>Viva</strong> on 04/01/2027 (Monday), 10:00 AM - 05:00 PM, Room No. 502 of the University Campus (Building 04)',
+            '<i class="fas fa-circle-info" style="margin-right:7px"></i>Thank You Section-4, It\'s a good bye from 66Notes &amp; yk who, until it\'s not'
+        ];
+
         /* ═══════════ ROUTINE IMAGE DOWNLOAD ═══════════ */
         const dlButton = type => '<button class="dl-btn" type="button" data-dl="' + type + '"><i class="fas fa-download"></i> Download</button>';
 
@@ -1166,7 +1172,7 @@
             const t = dhakaNow();
             $('clockDisplay').textContent = to12(t.h, t.m) + (t.h >= 12 ? ' PM' : ' AM');
             const s = getStatus(t);
-            showSlides(s.slides);
+            showSlides(AI_EXTRA_SLIDES.concat(s.slides));
             $('barLabel').textContent = s.label;
             $('barDot').className = 'status-dot' + (s.running ? ' running' : '');
             $('barDetail').innerHTML = s.detail;
