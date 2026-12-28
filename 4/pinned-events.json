@@ -159,6 +159,22 @@
     "note": "Contact: 01322307081"
   },
   {
+    "title": "Final Result",
+    "day": "31",
+    "month": "Dec",
+    "startDate": "2026-12-31T17:00:00+06:00",
+    "expiresAt": "2026-12-31T23:55:00+06:00",
+    "tags": [
+      "Exam",
+      "05:00 PM",
+      "Thursday"
+    ],
+    "color": "#166534",
+    "items": [
+      "Final Result CHK ANNEX AFTER 5:00"
+    ]
+  },
+  {
     "title": "Viva",
     "day": "04",
     "month": "Jan",
