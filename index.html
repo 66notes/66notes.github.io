@@ -33,7 +33,8 @@ header{display:flex;align-items:center;justify-content:space-between;height:60px
 .actions{display:flex;align-items:center;gap:8px}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--accent);cursor:pointer}
 .icon-btn svg{width:17px;height:17px}
-.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:30px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:.75rem;font-weight:600;cursor:pointer}
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:30px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:.75rem;font-weight:600;cursor:pointer;transition:transform .2s ease,opacity .2s ease}
+.pill:active{transform:scale(.96);opacity:.85}
 .primary{background:var(--button);border-color:var(--button);color:#fff}
 .dot{position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:2px solid var(--bg)}
 .moon{display:block}
@@ -49,9 +50,7 @@ h1{text-align:center;font-size:1.55rem;color:var(--navy);line-height:1.25}
 label{display:block;font-size:.66rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 5px}
 
 /* two column form grid */
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:16px}
-
-.submit{width:100%;height:48px;margin-top:18px;border:0;border-radius:14px;background:var(--button);color:#fff;font-size:.98rem;font-weight:600;cursor:pointer}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:14px}
 
 /* custom select UI */
 .custom-select{position:relative;margin-bottom:0}
@@ -132,8 +131,6 @@ label{display:block;font-size:.66rem;font-weight:600;color:var(--muted);text-tra
   height: 220px;
   opacity: 0.12;
 }
-.continue-btn { margin-top: 18px; }
-.annex-submit { margin-top: 8px; }
 
 /* dock under Continue */
 .dock{width:100%;display:flex;flex-direction:column;gap:12px}
@@ -150,13 +147,17 @@ label{display:block;font-size:.66rem;font-weight:600;color:var(--muted);text-tra
 
 /* login / quick annex slide views */
 .views{display:grid;position:relative;width:100%}
-.view{grid-area:1/1;min-width:0;transition:transform .35s ease,opacity .35s ease}
+.view{grid-area:1/1;min-width:0;display:flex;flex-direction:column;height:100%;transition:transform .35s ease,opacity .35s ease}
+.login-view form{display:flex;flex-direction:column;flex:1}
+.continue-btn{margin-top:auto;margin-bottom:2px}
 .annex-view{transform:translateX(100%);opacity:0;pointer-events:none;z-index:2}
 .views.annex-open .login-view{transform:translateX(-18%);opacity:0;pointer-events:none}
 .views.annex-open .annex-view{transform:none;opacity:1;pointer-events:auto}
 .annex-view h1{font-size:1.48rem}
+.annex-view p{margin-bottom:10px}
 .text-input{width:100%;height:42px;padding:0 12px;font:inherit;font-size:.88rem;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;margin-bottom:10px}
 .save-btn{width:100%;height:42px;margin:2px 0 8px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer;font-family:inherit}
+.annex-submit{margin-top:4px}
 .annex-note{font-size:.68rem!important;margin-top:10px!important;line-height:1.4}
 
 .side{grid-area:side;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:32px}
@@ -201,7 +202,7 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
 .up{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--button);color:#fff}
 .up[hidden]{display:none}
 .swipe{display:none;font-size:.7rem;color:var(--muted);margin-top:4px}
-.pill:active,.submit:active,.tool:active,.scroll:active{opacity:.8}
+.submit:active,.tool:active,.scroll:active{opacity:.8}
 
 /* ===== dashboard demo cards ===== */
 #daily .three{align-items:stretch}
@@ -306,7 +307,6 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
   .card p{margin-bottom:10px}
   .field-grid{gap:8px 10px;margin-bottom:10px}
   .select-btn{height:38px}
-  .submit{height:44px;margin-top:2px}
   main{gap:10px}
   .dock .circle{width:42px;height:42px}
 }
@@ -500,7 +500,7 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
 
           <div class="view annex-view" id="annexView" aria-hidden="true">
             <h1>Quick <span>Annex</span></h1>
-            <p>Not a direct login. Save your Annex password, then Annex. Only your password is copied to clipboard.</p>
+            <p>Save your Annex password, then Annex.</p>
             <form id="annexForm">
               <label for="annexPass">Password</label>
               <input class="text-input" id="annexPass" type="password" autocomplete="current-password" placeholder="Password">
