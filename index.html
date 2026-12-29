@@ -154,11 +154,11 @@ h1{text-align:center;font-size:1.46rem;color:var(--navy);line-height:1.25}
 .views.annex-open .annex-view{transform:none;opacity:1;pointer-events:auto;visibility:visible}
 
 /* The <<<<GAP>>>> inside card */
-.card-gap{flex:1;min-height:36px}
+.card-gap{flex:1;min-height:24px}
 
 label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 5px}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:16px}
-.continue-btn{margin-top:4px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:10px}
+.continue-btn{margin-top:22px}
 
 /* custom select UI */
 .custom-select{position:relative}
@@ -244,6 +244,7 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
 .text-input{width:100%;height:42px;padding:0 12px;font:inherit;font-size:.88rem;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;margin-bottom:4px}
 .save-btn{width:100%;height:42px;margin:0 0 8px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--accent);font-weight:600;font-size:.84rem;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
 .save-btn:active{transform:scale(.98);background:var(--bg)}
+.annex-submit{margin-top:10px}
 
 /* Promo card below: New To 66Notes? */
 .promo-card{
@@ -256,7 +257,7 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
   flex-direction:column;
   align-items:center;
   gap:4px;
-  margin-top:2px;
+  margin-top:8px;
 }
 .promo-card h3{font-size:.96rem;font-weight:700;color:var(--navy)}
 .promo-text-wrap{min-height:1.35em;display:flex;align-items:center;justify-content:center;margin-bottom:6px;overflow:hidden}
@@ -328,11 +329,13 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
     min-height:326px;
   }
   h1{font-size:1.34rem}
-  .card-gap{min-height:28px}
-  .field-grid{gap:8px 10px;margin-bottom:14px}
+  .card-gap{min-height:18px}
+  .field-grid{gap:8px 10px;margin-bottom:8px}
   .select-btn{height:40px;font-size:.83rem}
+  /* Push Continue down into the thumb zone where "New to 66Notes?" was */
+  .continue-btn{margin-top:32px;height:46px}
   .animated-button{height:46px}
-  .promo-card{padding:12px 14px 14px;margin-top:0}
+  .promo-card{padding:12px 14px 14px;margin-top:16px}
   .promo-card h3{font-size:.92rem}
   .know-more-btn{height:40px;min-width:164px}
 }
@@ -508,7 +511,7 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
         </div>
       </section>
 
-      <!-- Promo card below -->
+      <!-- Promo card below, shifted down slightly -->
       <section class="promo-card">
         <h3>New To 66Notes?</h3>
         <div class="promo-text-wrap">
