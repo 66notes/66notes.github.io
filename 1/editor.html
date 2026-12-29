@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<title>66Notes Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--border:#eef2f6;--border-strong:#e0e5ec;--text:#1e2a3e;--text-2:#6b7280;--text-3:#9ca3af;--navy:#0d2b4e;--accent:#123cf3;--accent-light:#eef2ff;--green:#166534;--green-bg:#dcfce7;--amber:#92400e;--amber-bg:#fef3c7;--red:#991b1b}
+[data-theme="dark"]{--bg:#0b0e14;--surface:#151a22;--border:#222a35;--border-strong:#313b4c;--text:#f0f4f8;--text-2:#8b98a5;--text-3:#5c6a7a;--navy:#e2e8f0;--accent:#3b6cff;--accent-light:#1e2638;--green:#bbf7d0;--green-bg:#14532d;--amber:#fcd34d;--amber-bg:#422006}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--border)}
+.bar-title{font-size:1.05rem;font-weight:700;color:var(--navy)}.bar-title span{color:var(--accent)}
+.bar-right{display:flex;align-items:center;gap:10px}
+.save-state{font-size:.68rem;font-weight:600;color:var(--text-2)}
+.save-state.ok{color:var(--green)}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-strong);background:var(--accent-light);color:var(--accent);cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.info{display:flex;gap:8px;align-items:flex-start;background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:10px 12px;font-size:.7rem;font-weight:500;margin-bottom:12px}
+.info i{margin-top:3px}
+.top-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.seg{display:flex;flex:1;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:3px}
+.seg button{flex:1;border:none;background:none;padding:6px 4px;border-radius:9px;font-size:.72rem;font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:40px;border:none;background:var(--accent);color:#fff;font-weight:600;font-size:.78rem;cursor:pointer}
+.btn.ghost{background:var(--accent-light);color:var(--accent)}
+.btn.full{width:100%}
+.btn.danger{background:#fee2e2;color:#991b1b}
+.btn:active{opacity:.85}
+.list{display:flex;flex-direction:column;gap:8px}
+.empty{text-align:center;padding:28px 10px;font-size:.78rem;color:var(--text-3)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px}
+.card-row{display:flex;gap:10px;align-items:center}
+.dbox{flex-shrink:0;width:46px;height:46px;border-radius:10px;background:#0d2b4e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dbox b{font-size:1rem;line-height:1}.dbox small{font-size:.44rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;opacity:.85}
+.card-body{flex:1;min-width:0}
+.card-title{font-size:.8rem;font-weight:700;line-height:1.3;word-break:break-word}
+.card-sub{font-size:.62rem;color:var(--text-2);margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:20px;margin-top:4px}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.live{background:var(--green-bg);color:var(--green)}
+.badge.notlive{background:var(--amber-bg);color:var(--amber)}
+.badge.ended{background:var(--border);color:var(--text-2);margin-left:4px}
+.card-actions{display:flex;gap:6px;margin-top:10px}
+.card-actions .btn{flex:1;min-height:34px;font-size:.7rem}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:14px}
+.section h3{font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.section p{font-size:.7rem;color:var(--text-2);margin-bottom:10px}
+.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.66rem;line-height:1.5;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.row2{display:flex;gap:8px;margin-top:10px}
+.row2 .btn{flex:1}
+.msgr{margin-top:10px;background:#0084ff}
+.link-btn{display:block;text-align:center;margin-top:12px;font-size:.68rem;color:var(--text-2);background:none;border:none;text-decoration:underline;cursor:pointer;width:100%}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
+.sheet.open{display:flex}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+.sheet-head h2{font-size:.95rem;font-weight:700;color:var(--navy)}
+.sheet-body{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.sheet-in{max-width:640px;margin:0 auto}
+.sheet-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
+.sheet-foot .in{max-width:640px;margin:0 auto}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.68rem;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.inp{width:100%;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:10px 12px;font-size:.85rem;outline:none}
+.inp:focus{border-color:var(--accent)}
+textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
+.pick{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:10px 12px;font-size:.85rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.pick span.ph{color:var(--text-3)}
+.pick i{color:var(--text-3);font-size:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border-strong);background:var(--surface);border-radius:20px;padding:5px 12px;font-size:.7rem;font-weight:600;color:var(--text-2);cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.swatch.on{border-color:var(--text)}
+.hint{font-size:.62rem;color:var(--text-3);margin-top:4px}
+
+/* pickers */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.pop{background:var(--surface);width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media(min-width:520px){.ov{align-items:center}.pop{border-radius:20px}}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-title{font-size:.85rem;font-weight:700;color:var(--navy)}
+.cal-nav{display:flex;gap:4px}
+.cal-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-size:.7rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-grid .dw{font-size:.6rem;font-weight:700;color:var(--text-3);padding:4px 0}
+.cal-grid button{height:38px;border:none;background:none;border-radius:10px;font-size:.8rem;font-weight:500;cursor:pointer}
+.cal-grid button.today{color:var(--accent);font-weight:700}
+.cal-grid button.sel{background:var(--accent);color:#fff}
+.cal-grid button:disabled{opacity:.25}
+.pop-foot{display:flex;gap:8px;margin-top:12px}
+.pop-foot .btn{flex:1}
+.tp-label{font-size:.65rem;font-weight:700;color:var(--text-2);margin:8px 0 5px;text-transform:uppercase;letter-spacing:.04em}
+.tp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tp-grid button,.tp-ap button{height:38px;border:1px solid var(--border-strong);background:var(--surface);border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer}
+.tp-grid button.on,.tp-ap button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tp-ap{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tp-show{text-align:center;font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:var(--surface);padding:9px 18px;border-radius:30px;font-size:.75rem;font-weight:500;z-index:99;display:none;max-width:90%;text-align:center}
+.toast.show{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+    <div class="bar-title">66<span>Notes</span> Editor</div>
+    <div class="bar-right">
+        <span class="save-state" id="saveState">Ready</span>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="info"><i class="fas fa-circle-info"></i><div>Your changes are saved only in this browser. They go live on the website only after you send them with <strong>Request Update</strong> at the bottom.</div></div>
+
+    <div class="top-row">
+        <div class="seg" id="filter">
+            <button type="button" data-f="all" class="on">All</button>
+            <button type="button" data-f="live">Live</button>
+            <button type="button" data-f="notlive">Not Live</button>
+        </div>
+        <button class="btn" type="button" id="addBtn"><i class="fas fa-plus"></i> Add</button>
+    </div>
+
+    <div class="list" id="list"></div>
+
+    <div class="section">
+        <h3>Code</h3>
+        <p>All your events as JSON. Copy it or download it.</p>
+        <div class="code" id="codeBox"></div>
+        <div class="row2">
+            <button class="btn ghost" type="button" id="copyBtn"><i class="fas fa-copy"></i> Copy code</button>
+            <button class="btn ghost" type="button" id="dlBtn"><i class="fas fa-download"></i> Download code</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Send for update</h3>
+        <p>Tap the button. Your code is copied automatically. Paste it in our Messenger page and we will publish it.</p>
+        <button class="btn full msgr" type="button" id="reqBtn"><i class="fab fa-facebook-messenger"></i> Request Update</button>
+        <button class="link-btn" type="button" id="resetBtn">Discard my changes and reload live events</button>
+    </div>
+</main>
+
+<!-- Event sheet -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+        <h2 id="sheetTitle">Event</h2>
+        <span class="save-state" id="sheetState"></span>
+    </div>
+    <div class="sheet-body"><div class="sheet-in" id="form"></div></div>
+    <div class="sheet-foot"><div class="in"><button class="btn full" type="button" id="doneBtn">Done</button></div></div>
+</div>
+
+<!-- Picker overlay -->
+<div class="ov" id="ov"><div class="pop" id="pop"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const KEY = '66notes_pinned_editor_v2';
+const LIVE_URL = 'pinned-events.json';
+const MESSENGER = 'https://m.me/66notesio';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONF = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const CATS = { 'Exam': '#991b1b', 'Class Test': '#991b1b', 'Assignment': '#166534', 'Presentation': '#166534', 'Notice': '', 'Holiday': '#166534', 'Other': '' };
+const COLORS = [['', '#0d2b4e'], ['#991b1b', '#991b1b'], ['#166534', '#166534'], ['#1e40af', '#1e40af'], ['#b45309', '#b45309'], ['#5b21b6', '#5b21b6']];
+const MANAGED = ['title','day','month','startDay','startMonth','endDay','endMonth','startDate','expiresAt','course','tags','color','items','note'];
+
+const pad = n => String(n).padStart(2, '0');
+const stable = o => JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
+const dowOf = iso => new Date(iso + 'T00:00:00Z').getUTCDay();
+const dayOf = iso => iso.slice(8, 10);
+const monOf = iso => MON[parseInt(iso.slice(5, 7), 10) - 1];
+const nice = iso => iso ? parseInt(iso.slice(8, 10), 10) + ' ' + monOf(iso) + ' ' + iso.slice(0, 4) : '';
+function to12(t) { if (!t) return ''; const h = parseInt(t.slice(0, 2), 10); return pad(h % 12 || 12) + ':' + t.slice(3, 5) + ' ' + (h >= 12 ? 'PM' : 'AM'); }
+function todayIso() { return new Date(Date.now() + 6 * 3600000).toISOString().slice(0, 10); }
+
+let live = [];      /* events currently on the website */
+let list = [];      /* working copy */
+let liveOk = false;
+let editing = null; /* event being edited */
+let isNew = false;
+let filter = 'all';
+let saveTimer = null;
+let seq = 0;
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.className = 'toast show'; clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', 2200); }
+function setState(txt, ok) { ['saveState', 'sheetState'].forEach(id => { const e = $(id); e.textContent = txt; e.className = 'save-state' + (ok ? ' ok' : ''); }); }
+
+/* ---------- storage ---------- */
+function clean(ev) { const o = {}; Object.keys(ev).forEach(k => { if (k[0] !== '_') o[k] = ev[k]; }); return o; }
+function sortList() {
+    list.sort((a, b) => {
+        const x = a.startDate ? Date.parse(a.startDate) : Infinity, y = b.startDate ? Date.parse(b.startDate) : Infinity;
+        return x - y;
+    });
+}
+function persist() {
+    setState('Saving...', false);
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+        try { localStorage.setItem(KEY, JSON.stringify(list.map(clean))); setState('Saved in this browser', true); }
+        catch (e) { setState('Could not save', false); }
+    }, 350);
+}
+function load() {
+    try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+}
+function isLive(ev) { const c = stable(clean(ev)); return live.some(l => stable(l) === c); }
+function ended(ev) { return ev.expiresAt && Date.parse(ev.expiresAt) < Date.now(); }
+
+/* ---------- list ---------- */
+function render() {
+    const box = $('list');
+    const items = list.filter(ev => filter === 'all' || (filter === 'live') === isLive(ev));
+    if (!items.length) {
+        box.innerHTML = '<div class="empty">' + (list.length ? 'No events in this view.' : 'No events yet. Tap Add to create one.') + '</div>';
+    } else {
+        box.innerHTML = items.map(ev => {
+            const lv = isLive(ev);
+            const d = ev.startDay ? ev.startDay : ev.day, m = ev.startDay ? ev.startMonth : ev.month;
+            const dbox = d === '?' ? '<b>?</b>' : '<b>' + d + '</b><small>' + m + '</small>';
+            const sub = (ev.tags || []).join(' · ');
+            return '<div class="card" data-id="' + ev._id + '"><div class="card-row"><div class="dbox"' + (ev.color ? ' style="background:' + ev.color + '"' : '') + '>' + dbox + '</div>' +
+                '<div class="card-body"><div class="card-title">' + esc(ev.title) + '</div><div class="card-sub">' + esc(sub) + '</div>' +
+                '<span class="badge ' + (lv ? 'live' : 'notlive') + '"><i></i>' + (lv ? 'Live' : 'Not Live') + '</span>' + (ended(ev) ? '<span class="badge ended">Ended</span>' : '') + '</div></div>' +
+                '<div class="card-actions"><button class="btn ghost" type="button" data-a="edit"><i class="fas fa-pen"></i> Edit</button><button class="btn danger" type="button" data-a="del"><i class="fas fa-trash"></i> Delete</button></div></div>';
+        }).join('');
+    }
+    $('codeBox').textContent = codeText();
+}
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function codeText() { return JSON.stringify(list.map(clean), null, 2); }
+
+$('list').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const id = b.closest('.card').dataset.id;
+    const ev = list.find(x => String(x._id) === id); if (!ev) return;
+    if (b.dataset.a === 'edit') openSheet(ev, false);
+    else if (confirm('Delete "' + ev.title + '"?')) { list = list.filter(x => x !== ev); persist(); render(); }
+});
+$('filter').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.f;
+    [...$('filter').children].forEach(x => x.classList.toggle('on', x === b));
+    render();
+});
+$('addBtn').addEventListener('click', () => {
+    const ev = { _id: ++seq, title: '', tags: [] };
+    list.push(ev); openSheet(ev, true);
+});
+
+/* ---------- form model ---------- */
+function toForm(ev) {
+    const f = { title: ev.title || '', cat: (ev.tags && ev.tags[0]) || 'Notice', course: ev.course || '', mode: 'single', d1: '', d2: '', t1: '', t2: '', items: (ev.items || []).join('\n'), note: ev.note || '', color: ev.color || '' };
+    if (ev.day === '?') f.mode = 'tba';
+    else if (ev.startDay && ev.endDay) { f.mode = 'range'; f.d1 = (ev.startDate || '').slice(0, 10); f.d2 = (ev.expiresAt || ev.startDate || '').slice(0, 10); }
+    else if (ev.startDate) f.d1 = ev.startDate.slice(0, 10);
+    if (ev.startDate && ev.startDate.slice(11, 19) !== '00:00:00') f.t1 = ev.startDate.slice(11, 16);
+    if (ev.expiresAt && ev.expiresAt.slice(11, 19) !== '23:59:59') f.t2 = ev.expiresAt.slice(11, 16);
+    return f;
+}
+function applyForm(ev, f) {
+    const keep = {};
+    Object.keys(ev).forEach(k => { if (MANAGED.indexOf(k) === -1) keep[k] = ev[k]; });
+    Object.keys(ev).forEach(k => delete ev[k]);
+    const o = { title: f.title.trim() };
+    const tags = [f.cat.trim() || 'Notice'];
+    if (f.mode === 'tba' || !f.d1) {
+        o.day = '?'; o.month = ''; tags.push('Date TBA');
+    } else if (f.mode === 'range') {
+        const d2 = (f.d2 && f.d2 >= f.d1) ? f.d2 : f.d1;
+        o.startDay = dayOf(f.d1); o.startMonth = monOf(f.d1); o.endDay = dayOf(d2); o.endMonth = monOf(d2);
+        o.startDate = f.d1 + 'T' + (f.t1 || '00:00') + ':00+06:00';
+        o.expiresAt = d2 + 'T' + (f.t2 ? f.t2 + ':00' : '23:59:59') + '+06:00';
+        if (f.t1) tags.push(to12(f.t1));
+        tags.push(parseInt(dayOf(f.d1), 10) + ' ' + monOf(f.d1) + ' – ' + parseInt(dayOf(d2), 10) + ' ' + monOf(d2));
+    } else {
+        o.day = dayOf(f.d1); o.month = monOf(f.d1);
+        o.startDate = f.d1 + 'T' + (f.t1 || '00:00') + ':00+06:00';
+        o.expiresAt = f.d1 + 'T' + (f.t2 ? f.t2 + ':00' : '23:59:59') + '+06:00';
+        if (f.t1) tags.push(to12(f.t1));
+        tags.push(DOW[dowOf(f.d1)]);
+    }
+    if (f.course.trim()) o.course = f.course.trim();
+    o.tags = tags;
+    if (f.color) o.color = f.color;
+    const items = f.items.split('\n').map(s => s.trim()).filter(Boolean);
+    if (items.length) o.items = items;
+    if (f.note.trim()) o.note = f.note.trim();
+    Object.assign(ev, o, keep);
+}
+
+/* ---------- sheet ---------- */
+let F = null;
+function openSheet(ev, fresh) {
+    editing = ev; isNew = fresh; F = toForm(ev);
+    if (fresh) { F.cat = 'Notice'; }
+    $('sheetTitle').textContent = fresh ? 'New event' : 'Edit event';
+    $('sheetState').textContent = '';
+    buildForm();
+    $('sheet').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+    if (editing && !editing.title.trim()) {
+        if (isNew) list = list.filter(x => x !== editing);
+    }
+    editing = null; F = null;
+    $('sheet').classList.remove('open');
+    document.body.style.overflow = '';
+    sortList(); persist(); render();
+}
+$('doneBtn').addEventListener('click', () => {
+    if (editing && !F.title.trim()) { toast('Please enter a title'); return; }
+    closeSheet();
+});
+function sync() {
+    if (!editing) return;
+    if (!F.title.trim()) { setState('Add a title to save', false); return; }
+    applyForm(editing, F);
+    persist();
+}
+function buildForm() {
+    const catChips = Object.keys(CATS).map(c => '<button type="button" class="chip' + (F.cat === c ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>').join('');
+    const swatches = COLORS.map(c => '<button type="button" class="swatch' + (F.color === c[0] ? ' on' : '') + '" data-color="' + c[0] + '" style="background:' + c[1] + '" aria-label="Color"></button>').join('');
+    const dateBtn = (k, label) => '<div class="field"><label>' + label + '</label><button type="button" class="pick" data-date="' + k + '">' + (F[k] ? '<span>' + nice(F[k]) + '</span>' : '<span class="ph">Select date</span>') + '<i class="fas fa-calendar"></i></button></div>';
+    const timeBtn = (k, label) => '<div class="field"><label>' + label + '</label><button type="button" class="pick" data-time="' + k + '">' + (F[k] ? '<span>' + to12(F[k]) + '</span>' : '<span class="ph">Not set</span>') + '<i class="fas fa-clock"></i></button></div>';
+    let dates = '';
+    if (F.mode === 'single') dates = dateBtn('d1', 'Date') + '<div class="two">' + timeBtn('t1', 'Start time (optional)') + timeBtn('t2', 'End time (optional)') + '</div>';
+    else if (F.mode === 'range') dates = '<div class="two">' + dateBtn('d1', 'From') + dateBtn('d2', 'To') + '</div><div class="two">' + timeBtn('t1', 'Start time (optional)') + timeBtn('t2', 'End time (optional)') + '</div>';
+    else dates = '<div class="hint" style="margin-bottom:14px">The event will show a question mark until you set a date.</div>';
+    $('form').innerHTML =
+        '<div class="field"><label>Title</label><input class="inp" id="fTitle" type="text" maxlength="90" value="' + esc(F.title) + '" placeholder="Example: ECO Final Exam" /></div>' +
+        '<div class="field"><label>Category</label><div class="chips" id="fCats">' + catChips + '</div></div>' +
+        '<div class="field"><label>Course (optional)</label><input class="inp" id="fCourse" type="text" maxlength="20" value="' + esc(F.course) + '" placeholder="Example: ECO 1101" /></div>' +
+        '<div class="field"><label>When</label><div class="seg" id="fMode"><button type="button" data-m="single" class="' + (F.mode === 'single' ? 'on' : '') + '">One day</button><button type="button" data-m="range" class="' + (F.mode === 'range' ? 'on' : '') + '">Date range</button><button type="button" data-m="tba" class="' + (F.mode === 'tba' ? 'on' : '') + '">Not decided</button></div></div>' +
+        dates +
+        '<div class="field"><label>Details (one line each)</label><textarea class="inp" id="fItems" placeholder="Room: 4701&#10;Syllabus:&#10;- Chapter 4">' + esc(F.items) + '</textarea></div>' +
+        '<div class="field"><label>Note (optional)</label><input class="inp" id="fNote" type="text" maxlength="160" value="' + esc(F.note) + '" placeholder="Short reminder shown in yellow" /></div>' +
+        '<div class="field"><label>Card color</label><div class="chips" id="fColors">' + swatches + '</div></div>';
+}
+$('form').addEventListener('input', e => {
+    const m = { fTitle: 'title', fCourse: 'course', fItems: 'items', fNote: 'note' }[e.target.id];
+    if (m) { F[m] = e.target.value; sync(); }
+});
+$('form').addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.cat) { F.cat = t.dataset.cat; if (CATS[F.cat] !== undefined) F.color = CATS[F.cat]; sync(); buildForm(); }
+    else if (t.dataset.m) { F.mode = t.dataset.m; sync(); buildForm(); }
+    else if (t.dataset.color !== undefined && t.classList.contains('swatch')) { F.color = t.dataset.color; sync(); buildForm(); }
+    else if (t.dataset.date) pickDate(t.dataset.date);
+    else if (t.dataset.time) pickTime(t.dataset.time);
+});
+
+/* ---------- date picker (built in) ---------- */
+function openPop(html) { $('pop').innerHTML = html; $('ov').classList.add('open'); }
+function closePop() { $('ov').classList.remove('open'); }
+$('ov').addEventListener('click', e => { if (e.target === $('ov')) closePop(); });
+
+function pickDate(key) {
+    const base = F[key] || (key === 'd2' && F.d1) || todayIso();
+    let y = parseInt(base.slice(0, 4), 10), m = parseInt(base.slice(5, 7), 10) - 1;
+    const min = key === 'd2' ? F.d1 : '';
+    function draw() {
+        const first = new Date(Date.UTC(y, m, 1)).getUTCDay();
+        const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        let cells = ['S','M','T','W','T','F','S'].map(d => '<div class="dw">' + d + '</div>').join('');
+        for (let i = 0; i < first; i++) cells += '<div></div>';
+        const td = todayIso();
+        for (let d = 1; d <= days; d++) {
+            const iso = y + '-' + pad(m + 1) + '-' + pad(d);
+            cells += '<button type="button" data-iso="' + iso + '" class="' + (iso === F[key] ? 'sel' : iso === td ? 'today' : '') + '"' + (min && iso < min ? ' disabled' : '') + '>' + d + '</button>';
+        }
+        openPop('<div class="cal-head"><div class="cal-title">' + MONF[m] + ' ' + y + '</div><div class="cal-nav"><button type="button" data-n="-12"><i class="fas fa-angles-left"></i></button><button type="button" data-n="-1"><i class="fas fa-angle-left"></i></button><button type="button" data-n="1"><i class="fas fa-angle-right"></i></button><button type="button" data-n="12"><i class="fas fa-angles-right"></i></button></div></div><div class="cal-grid">' + cells + '</div><div class="pop-foot"><button class="btn ghost" type="button" data-x="today">Today</button><button class="btn ghost" type="button" data-x="close">Cancel</button></div>');
+    }
+    $('pop').onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.n) { const t = y * 12 + m + parseInt(b.dataset.n, 10); y = Math.floor(t / 12); m = t % 12; draw(); }
+        else if (b.dataset.iso) { setDate(b.dataset.iso); }
+        else if (b.dataset.x === 'today') setDate(todayIso());
+        else if (b.dataset.x === 'close') closePop();
+    };
+    function setDate(iso) {
+        F[key] = iso;
+        if (key === 'd1' && F.mode === 'range' && F.d2 && F.d2 < iso) F.d2 = iso;
+        closePop(); sync(); buildForm();
+    }
+    draw();
+}
+
+/* ---------- time picker (built in) ---------- */
+function pickTime(key) {
+    let h = 9, mi = 0, ap = 'AM';
+    if (F[key]) { const H = parseInt(F[key].slice(0, 2), 10); h = H % 12 || 12; mi = parseInt(F[key].slice(3, 5), 10); ap = H >= 12 ? 'PM' : 'AM'; }
+    function val() { let H = h % 12; if (ap === 'PM') H += 12; return pad(H) + ':' + pad(mi); }
+    function draw() {
+        let hs = '', ms = '';
+        for (let i = 1; i <= 12; i++) hs += '<button type="button" data-h="' + i + '" class="' + (i === h ? 'on' : '') + '">' + i + '</button>';
+        for (let i = 0; i < 60; i += 5) ms += '<button type="button" data-mi="' + i + '" class="' + (i === mi ? 'on' : '') + '">' + pad(i) + '</button>';
+        openPop('<div class="tp-show">' + pad(h) + ':' + pad(mi) + ' ' + ap + '</div><div class="tp-label">Hour</div><div class="tp-grid">' + hs + '</div><div class="tp-label">Minute</div><div class="tp-grid">' + ms + '</div><div class="tp-label">AM / PM</div><div class="tp-ap"><button type="button" data-ap="AM" class="' + (ap === 'AM' ? 'on' : '') + '">AM</button><button type="button" data-ap="PM" class="' + (ap === 'PM' ? 'on' : '') + '">PM</button></div><div class="pop-foot"><button class="btn ghost" type="button" data-x="clear">Clear</button><button class="btn" type="button" data-x="ok">Set time</button></div>');
+    }
+    $('pop').onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.h) { h = parseInt(b.dataset.h, 10); draw(); }
+        else if (b.dataset.mi) { mi = parseInt(b.dataset.mi, 10); draw(); }
+        else if (b.dataset.ap) { ap = b.dataset.ap; draw(); }
+        else if (b.dataset.x === 'ok') { F[key] = val(); closePop(); sync(); buildForm(); }
+        else if (b.dataset.x === 'clear') { F[key] = ''; closePop(); sync(); buildForm(); }
+    };
+    draw();
+}
+
+/* ---------- code actions ---------- */
+function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((res, rej) => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
+        document.body.removeChild(ta);
+    });
+}
+$('copyBtn').addEventListener('click', () => copy(codeText()).then(() => toast('Code copied'), () => toast('Could not copy')));
+$('dlBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([codeText()], { type: 'application/json' }));
+    a.download = 'pinned-events.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('reqBtn').addEventListener('click', () => {
+    copy(codeText()).then(() => toast('Code copied. Paste it in Messenger.'), () => toast('Copy the code first, then paste it in Messenger.'));
+    setTimeout(() => window.open(MESSENGER, '_blank', 'noopener'), 500);
+});
+$('resetBtn').addEventListener('click', () => {
+    if (!liveOk) { toast('Live events could not be loaded'); return; }
+    if (!confirm('Discard all your saved changes and reload the live events?')) return;
+    list = live.map(e => Object.assign({ _id: ++seq }, e)); sortList(); persist(); render();
+});
+
+/* ---------- theme ---------- */
+(function () {
+    const b = $('themeBtn');
+    function apply(d) { document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); b.innerHTML = d ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; try { localStorage.setItem('66notes_editor_theme', d ? 'd' : 'l'); } catch (e) {} }
+    let d = false; try { d = localStorage.getItem('66notes_editor_theme') === 'd'; } catch (e) {}
+    apply(d);
+    b.addEventListener('click', () => apply(document.documentElement.getAttribute('data-theme') !== 'dark'));
+})();
+
+/* ---------- init ---------- */
+(async function () {
+    try {
+        const r = await fetch(LIVE_URL, { cache: 'no-cache' });
+        if (!r.ok) throw 0;
+        live = await r.json(); liveOk = Array.isArray(live);
+        if (!liveOk) live = [];
+    } catch (e) { live = []; }
+    const saved = load();
+    const src = saved || live;
+    list = src.map(e => Object.assign({ _id: ++seq }, e));
+    sortList(); render();
+    setState(saved ? 'Saved in this browser' : (liveOk ? 'Live events loaded' : 'Offline'), !!saved);
+    if (!liveOk) toast('Could not load live events');
+})();
+})();
+</script>
+</body>
+</html>

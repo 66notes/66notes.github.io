@@ -1,0 +1,232 @@
+[
+  {
+    "title": "Viva Prep. CLASS (1:15) (201)",
+    "day": "13",
+    "month": "Dec",
+    "startDate": "2026-12-13T13:15:00+06:00",
+    "expiresAt": "2026-12-13T14:45:00+06:00",
+    "course": "VIVA",
+    "tags": [
+      "Other",
+      "01:15 PM",
+      "Sunday"
+    ],
+    "color": "#5b21b6",
+    "items": [
+      "13/12/26 (Sunday)",
+      "Viva Prep. Class",
+      "1:15 PM",
+      "Room: 201"
+    ],
+    "note": "ROOM 201"
+  },
+  {
+    "title": "MGT CT (Optional)",
+    "day": "13",
+    "month": "Dec",
+    "startDate": "2026-12-13T14:45:00+06:00",
+    "expiresAt": "2026-12-13T16:15:00+06:00",
+    "course": "MGT 1101",
+    "tags": [
+      "Class Test",
+      "02:45 PM",
+      "Sunday"
+    ],
+    "color": "#b45309",
+    "items": [
+      "13/12/2026 (Sunday)",
+      "Mgt CT (optional)",
+      "Time: 2:45 pm",
+      "Room 905",
+      "Syllabus: leading and motivation",
+      "Marks 15"
+    ],
+    "note": "Optional"
+  },
+  {
+    "title": "Victory Day Holiday",
+    "day": "16",
+    "month": "Dec",
+    "startDate": "2026-12-16T00:00:00+06:00",
+    "expiresAt": "2026-12-16T23:59:59+06:00",
+    "tags": [
+      "Holiday",
+      "Wednesday"
+    ],
+    "color": "#166534",
+    "items": [
+      "No classes - Victory Day."
+    ],
+    "note": "Enjoy the holiday."
+  },
+  {
+    "title": "MGT 1101 Final Exam",
+    "day": "18",
+    "month": "Dec",
+    "startDate": "2026-12-18T08:45:00+06:00",
+    "expiresAt": "2026-12-18T10:45:00+06:00",
+    "course": "MGT 1101",
+    "tags": [
+      "Exam",
+      "08:45 AM",
+      "Friday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "Time: 08:45 AM - 10:45 AM",
+      "Room: 4705 & 4703",
+      "Syllabus:",
+      "- Planning",
+      "- Decision Making",
+      "- Leading and Leadership",
+      "- Organizing",
+      "- Motivation",
+      "- Staffing"
+    ],
+    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
+  },
+  {
+    "title": "QUA 1101 Final Exam",
+    "day": "21",
+    "month": "Dec",
+    "startDate": "2026-12-21T15:00:00+06:00",
+    "expiresAt": "2026-12-21T17:00:00+06:00",
+    "course": "QUA 1101",
+    "tags": [
+      "Exam",
+      "03:00 PM",
+      "Monday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "Time: 03:00 PM - 05:00 PM",
+      "Room: 4701",
+      "Syllabus:",
+      "- Coordinate Geometry",
+      "- Arithmetic Series",
+      "- Geometric Series",
+      "- Permutations",
+      "- Combinations"
+    ],
+    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
+  },
+  {
+    "title": "ECO 1101 Final Exam",
+    "day": "23",
+    "month": "Dec",
+    "startDate": "2026-12-23T09:30:00+06:00",
+    "expiresAt": "2026-12-23T11:30:00+06:00",
+    "course": "ECO 1101",
+    "tags": [
+      "Exam",
+      "09:30 AM",
+      "Wednesday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "Time: 09:30 AM - 11:30 AM",
+      "Room: 4505 & 4504",
+      "Syllabus:",
+      "- Chapter 4",
+      "- Chapter 5",
+      "- Chapter 6",
+      "- Chapter 7"
+    ],
+    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
+  },
+  {
+    "title": "ECO Assignment Submit",
+    "day": "26",
+    "month": "Dec",
+    "startDate": "2026-12-26T13:00:00+06:00",
+    "expiresAt": "2026-12-26T16:00:00+06:00",
+    "course": "ECO 1101",
+    "tags": [
+      "Assignment",
+      "01:00 PM",
+      "Saturday"
+    ],
+    "color": "#0f766e",
+    "items": [
+      "26/12/2026 (Saturday)",
+      "ECO Assignment Submit",
+      "Time: 01:00 PM - 01:30 PM",
+      "Event expires: 04:00 PM",
+      "Location: BBA Cafe If cafe is not accessible, wait outside untill i appear and just give it to me.",
+      "or call me if emergency.",
+      "contact----- 01322307081"
+    ],
+    "note": "Contact: 01322307081"
+  },
+  {
+    "title": "Final Result",
+    "day": "31",
+    "month": "Dec",
+    "startDate": "2026-12-31T17:00:00+06:00",
+    "expiresAt": "2026-12-31T23:55:00+06:00",
+    "tags": [
+      "Exam",
+      "05:00 PM",
+      "Thursday"
+    ],
+    "color": "#166534",
+    "items": [
+      "Final Result CHK ANNEX AFTER 5:00"
+    ]
+  },
+  {
+    "title": "Viva",
+    "day": "04",
+    "month": "Jan",
+    "startDate": "2027-01-04T10:00:00+06:00",
+    "expiresAt": "2027-01-04T17:00:00+06:00",
+    "course": "VIVA",
+    "tags": [
+      "Viva",
+      "10:00 AM",
+      "Monday"
+    ],
+    "color": "#5b21b6",
+    "items": [
+      "04/01/2027 (Monday)",
+      "10:00 AM - 05:00 PM",
+      "Room No. 502 of the University Campus (Building 04)",
+      "Students of BBA 66th Intake Section 03 & 04"
+    ],
+    "note": "Room No. 502 of the University Campus (Building 04)"
+  },
+  {
+    "title": "Deadline of Submission of Online Application",
+    "day": "06",
+    "month": "Jan",
+    "startDate": "2027-01-06T00:00:00+06:00",
+    "expiresAt": "2027-01-06T23:59:59+06:00",
+    "tags": [
+      "Deadline",
+      "Wednesday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "06/01/2027 (Wednesday)",
+      "Deadline of Submission of Online Application"
+    ],
+    "note": "Submit online application before the deadline."
+  },
+  {
+    "title": "Supplementary Final Examination Start Date",
+    "day": "13",
+    "month": "Jan",
+    "startDate": "2027-01-13T00:00:00+06:00",
+    "expiresAt": "2027-01-13T23:59:59+06:00",
+    "tags": [
+      "Exam",
+      "Wednesday"
+    ],
+    "color": "#991b1b",
+    "items": [
+      "13/01/2027 (Wednesday)",
+      "Supplementary Final Examination Start Date"
+    ],
+    "note": "Supplementary final examinations start."
+  }
+]
