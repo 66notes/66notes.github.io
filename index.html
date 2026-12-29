@@ -132,7 +132,7 @@ body.annex-open .login-only{display:none!important}
   border-radius:20px;
   padding:20px 20px 18px;
   width:100%;
-  min-height:378px;
+  min-height:398px;
   display:flex;
   flex-direction:column;
   overflow-x:clip;
@@ -153,12 +153,12 @@ h1{text-align:center;font-size:1.46rem;color:var(--navy);line-height:1.25}
 .views.annex-open .login-view{transform:translateX(-18%);opacity:0;pointer-events:none}
 .views.annex-open .annex-view{transform:none;opacity:1;pointer-events:auto;visibility:visible}
 
-/* The <<<<GAP>>>> inside card */
-.card-gap{flex:1;min-height:24px}
+/* The <<<<GAP>>>> inside card — increased to push the whole form section down */
+.card-gap{flex:1;min-height:32px}
 
 label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 5px}
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:10px}
-.continue-btn{margin-top:42px}
+.continue-btn{margin-top:62px}
 
 /* custom select UI */
 .custom-select{position:relative}
@@ -246,22 +246,22 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
 .save-btn:active{transform:scale(.98);background:var(--bg)}
 .annex-submit{margin-top:10px}
 
-/* Promo card below: New To 66Notes? */
+/* Promo card below: New To 66Notes? — compact + moved further down */
 .promo-card{
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:20px;
-  padding:14px 18px 16px;
+  padding:10px 16px 12px;
   text-align:center;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:4px;
-  margin-top:8px;
+  gap:3px;
+  margin-top:22px;
 }
-.promo-card h3{font-size:.96rem;font-weight:700;color:var(--navy);margin-top:15px}
-.promo-text-wrap{min-height:1.35em;display:flex;align-items:center;justify-content:center;margin-bottom:6px;overflow:hidden}
-.promo-text{font-size:.76rem;color:var(--muted);display:inline-block;transition:opacity .18s ease,transform .18s ease}
+.promo-card h3{font-size:.94rem;font-weight:700;color:var(--navy);margin-top:8px}
+.promo-text-wrap{min-height:1.35em;display:flex;align-items:center;justify-content:center;margin-bottom:4px;overflow:hidden}
+.promo-text{font-size:.74rem;color:var(--muted);display:inline-block;transition:opacity .18s ease,transform .18s ease}
 .promo-text.out{opacity:0;transform:translateY(6px)}
 .know-more-btn {
   width: auto;
@@ -326,17 +326,18 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
   .nav-pill{height:32px;padding:0 12px;font-size:.74rem}
   .card{
     padding:16px 14px 14px;
-    min-height:346px;
+    min-height:366px;
   }
   h1{font-size:1.34rem}
-  .card-gap{min-height:18px}
+  .card-gap{min-height:24px}
   .field-grid{gap:8px 10px;margin-bottom:8px}
   .select-btn{height:40px;font-size:.83rem}
-  /* Push Continue down into the thumb zone where "New to 66Notes?" was */
-  .continue-btn{margin-top:52px;height:46px}
+  /* Push Continue down into the thumb zone */
+  .continue-btn{margin-top:72px;height:46px}
   .animated-button{height:46px}
-  .promo-card{padding:12px 14px 14px;margin-top:16px}
-  .promo-card h3{font-size:.92rem}
+  .promo-card{padding:10px 14px 12px;margin-top:28px}
+  .promo-card h3{font-size:.9rem;margin-top:8px}
+  .promo-text{font-size:.72rem}
   .know-more-btn{height:40px;min-width:164px}
 }
 </style>
@@ -511,7 +512,7 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
         </div>
       </section>
 
-      <!-- Promo card below, shifted down slightly -->
+      <!-- Promo card below, compact & shifted further down -->
       <section class="promo-card">
         <h3>New To 66Notes?</h3>
         <div class="promo-text-wrap">
