@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fc">
+<title>66Notes — New To 66Notes?</title>
+<meta name="description" content="66Notes for BUBT students — AI reminders, pinned deadlines, Google Drive PDFs, routine, faculty info and more. Starts from 70tk/m.">
+<link rel="canonical" href="https://66notes.github.io/landing.html">
+<script>
+try { if (localStorage.getItem('66notes_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#f4f7fc; --surface:#fff; --border:#e0e5ec; --text:#1e2a3e; --muted:#6b7280;
+  --navy:#0d2b4e; --accent:#123cf3; --button:#123cf3; --accent-light:#eef2ff;
+  --green:#22c55e;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.03);
+  --shadow:0 6px 20px rgba(0,0,0,.05);
+  --shadow-lg:0 10px 30px rgba(0,0,0,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#0f0f10; --surface:#1a1a1c; --border:#333338; --text:#eaeaea; --muted:#a0a0a3;
+  --navy:#eaeaea; --accent:#7bb0ff; --button:#2563eb; --accent-light:#1e2638;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.5);
+  --shadow:0 6px 20px rgba(0,0,0,.6);
+  --shadow-lg:0 10px 30px rgba(0,0,0,.8);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ===== Top bar ===== */
+.top-bar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;padding:0 16px;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+}
+.brand{font-size:1.2rem;font-weight:700;color:var(--navy);letter-spacing:-.3px}
+.brand span{color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--accent);cursor:pointer;transition:transform .2s ease,opacity .2s ease;
+}
+.icon-btn:active{transform:scale(.94);opacity:.85}
+.icon-btn svg{width:18px;height:18px}
+.moon{display:block}
+.sun,:root[data-theme="dark"] .moon{display:none}
+:root[data-theme="dark"] .sun{display:block}
+.pill{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:38px;padding:0 14px;border-radius:30px;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--accent);font-size:.75rem;font-weight:600;cursor:pointer;
+  transition:transform .2s ease,opacity .2s ease;
+}
+.pill:active{transform:scale(.96);opacity:.85}
+.primary{background:var(--button);border-color:var(--button);color:#fff}
+
+/* ===== Layout ===== */
+.container{max-width:940px;margin:0 auto;padding:18px 16px 48px;display:flex;flex-direction:column;gap:20px}
+
+/* ===== Hero Card ===== */
+.hero-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:28px 22px 24px;text-align:center;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;
+  overflow:hidden;position:relative;
+}
+.hero-card::before{
+  content:"";position:absolute;inset:-40% -20% auto;height:260px;
+  background:radial-gradient(circle at 50% 0%,rgba(18,60,243,.12),transparent 70%);
+  pointer-events:none;
+}
+:root[data-theme="dark"] .hero-card::before{
+  background:radial-gradient(circle at 50% 0%,rgba(59,108,255,.18),transparent 70%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 14px;border-radius:30px;
+  background:var(--accent-light);color:var(--accent);
+  font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.hero-title{font-size:1.75rem;font-weight:700;color:var(--navy);line-height:1.2}
+.hero-title span{color:var(--accent)}
+.hero-sub{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+/* Rotating promo slideshow */
+.promo-text-wrap{
+  min-height:2.2em;display:flex;align-items:center;justify-content:center;
+  margin:14px 0 4px;overflow:hidden;width:100%;
+}
+.promo-text{
+  font-size:.95rem;font-weight:600;color:var(--navy);
+  display:inline-block;transition:opacity .18s ease,transform .18s ease;
+}
+.promo-text.out{opacity:0;transform:translateY(8px)}
+
+/* ===== Pricing Deal (exact reference animation) ===== */
+.cta-deal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0.5rem 0 1rem;
+  line-height: 1.15;
+}
+.cta-deal .was {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+  color: var(--text);
+  transform-origin: center center;
+  transform: translateY(1.56em) scale(1.685);
+  transition: transform 0.35s ease 3s, color 0.35s ease 3s;
+}
+.cta-deal .was::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: #ef4444;
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(0);
+  transition: transform 0.35s ease 3s;
+}
+.cta-deal .now-group {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease 3.3s, transform 0.35s ease 3.3s;
+}
+.cta-deal .price {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+}
+.cta-deal .after {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.cta-deal.play .was { transform: none; color: var(--muted); }
+.cta-deal.play .was::after { transform: translateY(-50%) scaleX(1); }
+.cta-deal.play .now-group { opacity: 1; transform: none; }
+
+/* ===== Animated Button (Uiverse adapted to theme) ===== */
+.animated-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 280px;
+  height: 50px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background: var(--button);
+  color: #fff;
+  font-size: .98rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 0 0 0 transparent;
+}
+.animated-button svg {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: none;
+  z-index: 9;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button .arr-1 { right: 16px; }
+.animated-button .arr-2 { left: -25%; }
+.animated-button .circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: var(--surface);
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button .text {
+  position: relative;
+  z-index: 1;
+  transform: translateX(-12px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button:hover {
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 0 0 2px var(--border);
+}
+.animated-button:hover .arr-1 { right: -25%; }
+.animated-button:hover .arr-2 { left: 16px; }
+.animated-button:hover .text { transform: translateX(12px); }
+.animated-button:hover .circle {
+  width: 240px;
+  height: 240px;
+  opacity: 1;
+}
+.animated-button:active {
+  scale: 0.95;
+  box-shadow: 0 0 0 4px var(--accent);
+}
+
+/* ===== Section headings ===== */
+.section-head{text-align:center;margin-top:4px}
+.section-head h2{font-size:1.35rem;font-weight:700;color:var(--navy);line-height:1.25}
+.section-head p{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+/* ===== Features grid (6 cards) ===== */
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.feature-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+  box-shadow:var(--shadow-sm);
+}
+.feature-icon{
+  width:46px;height:46px;border-radius:14px;
+  background:var(--accent-light);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.feature-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feature-card b{font-size:.84rem;color:var(--navy);line-height:1.3}
+.feature-card small{font-size:.72rem;color:var(--muted);line-height:1.4}
+
+/* ===== Tick feature card ===== */
+.tick-section{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:20px 18px;box-shadow:var(--shadow);
+}
+.tick-section h3{
+  font-size:1.02rem;font-weight:700;color:var(--navy);
+  text-align:center;margin-bottom:6px;
+}
+.tick-note{
+  font-size:.74rem;color:var(--muted);text-align:center;
+  margin-bottom:14px;line-height:1.45;padding:0 6px;
+}
+.tick-list{
+  list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;
+}
+.tick-list li{
+  display:flex;align-items:flex-start;gap:9px;
+  font-size:.82rem;color:var(--text);line-height:1.4;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:12px;padding:9px 11px;
+}
+.tick-list li::before{
+  content:"✓";flex-shrink:0;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--accent-light);color:var(--accent);
+  font-size:.68rem;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+:root[data-theme="dark"] .tick-list li::before{
+  background:#1e2638;color:#7bb0ff;
+}
+
+/* ===== Bottom CTA ===== */
+.bottom-cta{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:24px 20px;text-align:center;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.bottom-cta h3{font-size:1.15rem;font-weight:700;color:var(--navy)}
+.bottom-cta p{font-size:.8rem;color:var(--muted);margin-bottom:4px}
+
+/* ===== Footer ===== */
+footer{
+  text-align:center;font-size:.72rem;color:var(--muted);padding:12px 0 4px;
+}
+footer a{color:var(--accent);font-weight:600}
+
+/* ===== Responsive ===== */
+@media (max-width:720px){
+  .features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tick-list{grid-template-columns:1fr}
+  .hero-title{font-size:1.5rem}
+  .container{padding:14px 12px 40px;gap:16px}
+}
+@media (max-width:400px){
+  .features-grid{grid-template-columns:1fr}
+  .hero-card{padding:22px 14px 20px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cta-deal .was{transform:none;color:var(--muted)}
+  .cta-deal .was::after{transform:translateY(-50%) scaleX(1)}
+  .cta-deal .now-group{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <a class="brand" href="https://66notes.github.io/">66<span>Notes</span></a>
+  <div class="top-actions">
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+    </button>
+    <a class="pill primary" href="https://66notes.github.io/">Open App &rarr;</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero-card">
+    <div class="hero-badge">New To 66Notes?</div>
+    <h1 class="hero-title">Your Class,<br><span>Organized.</span></h1>
+    <p class="hero-sub">No login. No group chaos. Just input and continue.</p>
+
+    <!-- Rotating promo text -->
+    <div class="promo-text-wrap">
+      <p class="promo-text" id="promoText">CR Ghumaleo Problem Nei</p>
+    </div>
+
+    <!-- Pricing Deal (exact animation) -->
+    <div class="cta-deal" aria-label="Was 95 Taka per month, now 70 Taka per month for the first 4 months, then regular price">
+      <s class="was">95tk/m</s>
+      <div class="now-group">
+        <div class="price">70tk/m</div>
+        <p class="after">for first 4 months then regular price</p>
+      </div>
+    </div>
+
+    <a class="animated-button" href="https://m.me/66Notesio/" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" class="arr-2" viewBox="0 0 24 24">
+        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+      </svg>
+      <span class="text">Inbox Now</span>
+      <span class="circle"></span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="arr-1" viewBox="0 0 24 24">
+        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+      </svg>
+    </a>
+  </section>
+
+  <!-- FEATURES HEADING -->
+  <div class="section-head">
+    <h2>Eda Use Koira Lav Ki?</h2>
+  </div>
+
+  <!-- 6 FEATURE CARDS -->
+  <section class="features-grid">
+
+    <!-- Card 1: PDF -->
+    <article class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>
+      </div>
+      <b>PDF Group e Harabe Nah!</b>
+      <small>Website e Thakbe Drive Direct link</small>
+    </article>
+
+    <!-- Card 2: Calendar -->
+    <article class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>
+      </div>
+      <b>Deadline Ar Miss Hobe Nah! Organized Dates!</b>
+      <small>Dates Thakbe Organized Bhular chance ei Nei</small>
+    </article>
+
+    <!-- Card 3: Contact -->
+    <article class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M19 8h2v8h-2"/></svg>
+      </div>
+      <b>OUTLINE Bar Bar ke check kore?</b>
+      <small>Faculty Info Thakbe Shob ekjaygay Including Phone Number (Jodi permit kore)</small>
+    </article>
+
+    <!-- Card 4: AI -->
+    <article class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+      </div>
+      <b>AI Reminder!</b>
+      <small>Regular Class Routine Ba je kono regular jinish mone korabe.</small>
+    </article>
+
+    <!-- Card 5: Routine -->
+    <article class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M14 14h2"/></svg>
+      </div>
+      <b>EXAM routine ba je kono routine thakbe ekjaygay</b>
+      <small>emn ki class room codes o</small>
+    </article>
+
+    <!-- Card 6: Theme / Customize -->
+    <article class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M12 8a4 4 0 0 0 0 8"/></svg>
+      </div>
+      <b>customize option! apnr idea o implement korte paren</b>
+      <small>Academic life easy korar jonno</small>
+    </article>
+
+  </section>
+
+  <!-- EXTRA FEATURES (ALL MERGED) -->
+  <section class="tick-section">
+    <h3>Extra Features</h3>
+    <p class="tick-note">Some of the features are available for free — u can find and figure it out or inbox us if u are stuck.</p>
+    <ul class="tick-list">
+      <li>Consult time of teachers</li>
+      <li>fast whatsapp messenger access</li>
+      <li>Classroom codes</li>
+      <li>annex login easy</li>
+      <li>actual notice website fast load</li>
+      <li>wifi password collection</li>
+      <li>PDF Slide Show (Present PDF like PPTX)</li>
+    </ul>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="bottom-cta">
+    <h3>Ready to get started?</h3>
+    <p>Starts from 70tk/m for the first 4 months.</p>
+    <a class="animated-button" href="https://m.me/66Notesio/" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" class="arr-2" viewBox="0 0 24 24">
+        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+      </svg>
+      <span class="text">Message Us</span>
+      <span class="circle"></span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="arr-1" viewBox="0 0 24 24">
+        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+      </svg>
+    </a>
+  </section>
+
+  <footer>
+    &copy; 66Notes · <a href="https://66notes.github.io/">Back to Dashboard</a>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  /* ===== Theme ===== */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme');
+  var meta = document.querySelector('meta[name="theme-color"]');
+
+  function showTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (meta) meta.content = dark ? '#0f0f10' : '#f4f7fc';
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('66notes_theme', next); } catch (e) {}
+    showTheme();
+  });
+  showTheme();
+
+  /* ===== Promo text slideshow (exact sequence & timings) ===== */
+  var promoEl = document.getElementById('promoText');
+  var promoSeq = [
+    { text: 'CR Ghumaleo Problem Nei', ms: 2600 },
+    { text: '66Notes to achei', ms: 1000 },
+    { text: 'PDFs Ar Group e Harabe Nah', ms: 1500 },
+    { text: 'Deadline o Ar Miss Hobe Nah', ms: 2000 },
+    { text: 'Mone korabe 66Notes.', ms: 1000 },
+    { text: 'Starts from 70tk/m Only', ms: 2000 }
+  ];
+  var promoIdx = 0;
+  var promoTimer = null;
+
+  function runPromo() {
+    if (!promoEl) return;
+    var item = promoSeq[promoIdx];
+    promoEl.textContent = item.text;
+    promoEl.classList.remove('out');
+    promoTimer = setTimeout(function () {
+      promoEl.classList.add('out');
+      setTimeout(function () {
+        promoIdx = (promoIdx + 1) % promoSeq.length;
+        runPromo();
+      }, 180);
+    }, Math.max(400, item.ms - 180));
+  }
+  if (promoEl) {
+    promoEl.textContent = promoSeq[0].text;
+    runPromo();
+  }
+
+  /* ===== Pricing deal animation on view ===== */
+  var deal = document.querySelector('.cta-deal');
+  if (deal) {
+    var play = function () { deal.classList.add('play'); };
+    if (!('IntersectionObserver' in window)) {
+      play();
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            play();
+            io.unobserve(deal);
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(deal);
+    }
+  }
+})();
+</script>
+</body>
+</html>
