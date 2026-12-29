@@ -30,7 +30,9 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 header{display:flex;align-items:center;justify-content:space-between;height:60px;flex-shrink:0}
 .logo{font-size:1.2rem;font-weight:700;color:var(--navy)}
 .logo span,h1 span{color:var(--accent)}
-.actions{display:flex;gap:8px}
+.actions{display:flex;align-items:center;gap:8px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--accent);cursor:pointer}
+.icon-btn svg{width:17px;height:17px}
 .pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:30px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:.75rem;font-weight:600;cursor:pointer}
 .primary{background:var(--button);border-color:var(--button);color:#fff}
 .dot{position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:2px solid var(--bg)}
@@ -40,20 +42,21 @@ header{display:flex;align-items:center;justify-content:space-between;height:60px
 .top-notices{display:inline-flex}
 
 main{flex:1;display:grid;grid-template-columns:1fr minmax(0,430px) 1fr;grid-template-areas:". center side";align-items:center;gap:24px;width:100%;max-width:1100px;margin:0 auto;padding:8px 0 16px}
-.center-col{grid-area:center;display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px 22px 18px;width:100%}
+.center-col{grid-area:center;display:flex;flex-direction:column;gap:16px;width:100%;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px 22px 20px;width:100%}
 h1{text-align:center;font-size:1.55rem;color:var(--navy);line-height:1.25}
-.card p{text-align:center;font-size:.78rem;color:var(--muted);margin:3px 0 12px}
-label{display:block;font-size:.66rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
-.field{position:relative;margin-bottom:10px}
-.field::after{content:"";position:absolute;right:18px;bottom:17px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
-select{width:100%;height:42px;padding:0 40px 0 14px;font-size:.9rem;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;appearance:none;-webkit-appearance:none;cursor:pointer}
-.submit{width:100%;height:46px;margin-top:6px;border:0;border-radius:12px;background:var(--button);color:#fff;font-size:.98rem;font-weight:600;cursor:pointer}
+.card p{text-align:center;font-size:.78rem;color:var(--muted);margin:4px 0 16px}
+label{display:block;font-size:.66rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 5px}
+
+/* two column form grid */
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:16px}
+
+.submit{width:100%;height:48px;margin-top:18px;border:0;border-radius:14px;background:var(--button);color:#fff;font-size:.98rem;font-weight:600;cursor:pointer}
 
 /* custom select UI */
-.custom-select{position:relative;margin-bottom:10px}
-.select-btn{position:relative;width:100%;height:42px;padding:0 38px 0 12px;font-size:.86rem;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;text-align:left}
-.select-btn svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted);transition:transform .2s ease}
+.custom-select{position:relative;margin-bottom:0}
+.select-btn{position:relative;width:100%;height:42px;padding:0 34px 0 12px;font-size:.86rem;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;text-align:left}
+.select-btn svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted);transition:transform .2s ease}
 .custom-select.open .select-btn svg{transform:translateY(-50%) rotate(180deg)}
 .select-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:2px}
 .custom-select.open-up .select-menu{top:auto;bottom:calc(100% + 6px)}
@@ -61,20 +64,89 @@ select{width:100%;height:42px;padding:0 40px 0 14px;font-size:.9rem;font-weight:
 .select-option:hover,.select-option[aria-selected="true"]{background:var(--bg);color:var(--accent)}
 .select-option[aria-selected="true"]::after{content:"✓";font-size:.8rem}
 
+/* ===== Animated Button (Uiverse adapted to theme) ===== */
+.animated-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--button);
+  color: #fff;
+  font-size: .98rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 0 0 0 transparent;
+}
+.animated-button svg {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: none;
+  z-index: 9;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button .arr-1 { right: 16px; }
+.animated-button .arr-2 { left: -25%; }
+.animated-button .circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button .text {
+  position: relative;
+  z-index: 1;
+  transform: translateX(-12px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button:hover {
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 0 0 2px var(--border);
+}
+.animated-button:hover .arr-1 { right: -25%; }
+.animated-button:hover .arr-2 { left: 16px; }
+.animated-button:hover .text { transform: translateX(12px); }
+.animated-button:active {
+  scale: 0.95;
+  box-shadow: 0 0 0 4px var(--accent);
+}
+.animated-button:hover .circle {
+  width: 220px;
+  height: 220px;
+  opacity: 0.12;
+}
+.continue-btn { margin-top: 18px; }
+.annex-submit { margin-top: 8px; }
+
 /* dock under Continue */
-.dock{width:100%;display:flex;flex-direction:column;gap:10px}
-.dock-row{display:flex;justify-content:center;gap:28px}
+.dock{width:100%;display:flex;flex-direction:column;gap:12px}
+.dock-row{display:flex;align-items:flex-start;justify-content:center;gap:12px}
+.dock-btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface);color:var(--navy);font-size:.82rem;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}
+.dock-btn:active{opacity:.8;transform:scale(.97)}
 .tool{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--navy);text-align:center;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
 .circle{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--accent)}
 .circle svg{width:28px;height:28px}
-.dock .tool{font-size:.72rem;gap:6px}
-.dock .circle{width:54px;height:54px}
-.dock .circle svg{width:23px;height:23px}
+.dock .tool{font-size:.7rem;gap:6px}
+.dock .circle{width:44px;height:44px}
+.dock .circle svg{width:21px;height:21px}
 .dock-new{display:flex;align-items:center;justify-content:center;height:44px;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--accent);font-size:.84rem;font-weight:600}
-.quick-panel{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 14px 14px;animation:panelIn .25s ease}
-@keyframes panelIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.quick-close{position:absolute;top:8px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--muted);font-size:1.1rem;line-height:1;cursor:pointer}
-.quick-grid{display:flex;justify-content:center;gap:22px;margin-top:4px}
 
 /* login / quick annex slide views */
 .views{display:grid;position:relative;width:100%}
@@ -221,25 +293,22 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
 @media (max-width:860px){
   .screen{padding:0 14px 14px}
   header{height:56px}
-  .theme{width:36px;padding:0}
-  .theme .text{display:none}
-  main{display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:420px}
+  main{display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:420px}
   .center-col{max-width:420px}
-  .card{width:100%;padding:20px 16px 16px}
+  .card{width:100%;padding:20px 16px 18px}
   .side{display:none!important}
   .scroll{display:none}
-  .dock-row{gap:22px}
-  .quick-grid{gap:16px}
+  .dock-row{gap:10px}
 }
 @media (max-height:700px){
-  .card{padding-top:14px;padding-bottom:12px}
+  .card{padding-top:14px;padding-bottom:14px}
   h1{font-size:1.35rem}
-  .card p{margin-bottom:8px}
-  .custom-select{margin-bottom:7px}
+  .card p{margin-bottom:10px}
+  .field-grid{gap:8px 10px;margin-bottom:10px}
   .select-btn{height:38px}
-  .submit{height:42px;margin-top:4px}
+  .submit{height:44px;margin-top:2px}
   main{gap:10px}
-  .dock .circle{width:48px;height:48px}
+  .dock .circle{width:42px;height:42px}
 }
 
 /* Phone and small tablet: short version, no previews */
@@ -322,13 +391,12 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
   <header>
     <div class="logo">66<span>Notes</span></div>
     <div class="actions">
-      <button class="pill theme" id="theme" type="button" aria-label="Toggle dark mode">
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">
         <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
-        <span class="text" id="themeText">Dark mode</span>
       </button>
       <a class="pill primary top-notices" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Notices<span class="dot"></span>
+        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Notice<span class="dot"></span>
       </a>
     </div>
   </header>
@@ -340,124 +408,130 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
 
           <div class="view login-view" id="loginView">
             <h1>Welcome<span>.</span></h1>
-            <p>No Login Just INPUT and GO!</p>
+            <p>No Login, Input and Continue</p>
             <form id="form">
-              <label>Institute</label>
-              <div class="custom-select" data-select="institute">
-                <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="select-value">Default</span>
-                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-                <div class="select-menu" role="listbox" hidden>
-                  <button type="button" class="select-option" role="option" data-value="DEFAULT" aria-selected="true">Default</button>
-                  <button type="button" class="select-option" role="option" data-value="OTHER">Other</button>
+              <div class="field-grid">
+
+                <div class="field">
+                  <label>Institute</label>
+                  <div class="custom-select" data-select="institute">
+                    <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="select-value">Default</span>
+                      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="select-menu" role="listbox" hidden>
+                      <button type="button" class="select-option" role="option" data-value="DEFAULT" aria-selected="true">Default</button>
+                      <button type="button" class="select-option" role="option" data-value="OTHER">Other</button>
+                    </div>
+                    <input type="hidden" id="institute" value="DEFAULT">
+                  </div>
                 </div>
-                <input type="hidden" id="institute" value="DEFAULT">
+
+                <div class="field">
+                  <label>Department</label>
+                  <div class="custom-select" data-select="department">
+                    <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="select-value">BBA</span>
+                      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="select-menu" role="listbox" hidden>
+                      <button type="button" class="select-option" role="option" data-value="BBA" aria-selected="true">BBA</button>
+                      <button type="button" class="select-option" role="option" data-value="OTHER">Other</button>
+                    </div>
+                    <input type="hidden" id="department" value="BBA">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Intake</label>
+                  <div class="custom-select" data-select="intake">
+                    <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="select-value">66</span>
+                      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="select-menu" role="listbox" hidden>
+                      <button type="button" class="select-option" role="option" data-value="66" aria-selected="true">66</button>
+                      <button type="button" class="select-option" role="option" data-value="64">64</button>
+                      <button type="button" class="select-option" role="option" data-value="65">65</button>
+                      <button type="button" class="select-option" role="option" data-value="67">67</button>
+                      <button type="button" class="select-option" role="option" data-value="68">68</button>
+                    </div>
+                    <input type="hidden" id="intake" value="66">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Section</label>
+                  <div class="custom-select" data-select="section">
+                    <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="select-value">4</span>
+                      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="select-menu" role="listbox" hidden>
+                      <button type="button" class="select-option" role="option" data-value="1">1</button>
+                      <button type="button" class="select-option" role="option" data-value="2">2</button>
+                      <button type="button" class="select-option" role="option" data-value="3">3</button>
+                      <button type="button" class="select-option" role="option" data-value="4" aria-selected="true">4</button>
+                      <button type="button" class="select-option" role="option" data-value="5">5</button>
+                      <button type="button" class="select-option" role="option" data-value="6">6</button>
+                      <button type="button" class="select-option" role="option" data-value="7">7</button>
+                      <button type="button" class="select-option" role="option" data-value="8">8</button>
+                      <button type="button" class="select-option" role="option" data-value="9">9</button>
+                      <button type="button" class="select-option" role="option" data-value="10">10</button>
+                    </div>
+                    <input type="hidden" id="section" value="4">
+                  </div>
+                </div>
+
               </div>
 
-              <label>Intake</label>
-              <div class="custom-select" data-select="intake">
-                <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="select-value">66</span>
-                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-                <div class="select-menu" role="listbox" hidden>
-                  <button type="button" class="select-option" role="option" data-value="66" aria-selected="true">66</button>
-                  <button type="button" class="select-option" role="option" data-value="64">64</button>
-                  <button type="button" class="select-option" role="option" data-value="65">65</button>
-                  <button type="button" class="select-option" role="option" data-value="67">67</button>
-                  <button type="button" class="select-option" role="option" data-value="68">68</button>
-                </div>
-                <input type="hidden" id="intake" value="66">
-              </div>
-
-              <label>Department</label>
-              <div class="custom-select" data-select="department">
-                <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="select-value">BBA</span>
-                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-                <div class="select-menu" role="listbox" hidden>
-                  <button type="button" class="select-option" role="option" data-value="BBA" aria-selected="true">BBA</button>
-                  <button type="button" class="select-option" role="option" data-value="OTHER">Other</button>
-                </div>
-                <input type="hidden" id="department" value="BBA">
-              </div>
-
-              <label>Section</label>
-              <div class="custom-select" data-select="section">
-                <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="select-value">4</span>
-                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-                <div class="select-menu" role="listbox" hidden>
-                  <button type="button" class="select-option" role="option" data-value="1">1</button>
-                  <button type="button" class="select-option" role="option" data-value="2">2</button>
-                  <button type="button" class="select-option" role="option" data-value="3">3</button>
-                  <button type="button" class="select-option" role="option" data-value="4" aria-selected="true">4</button>
-                  <button type="button" class="select-option" role="option" data-value="5">5</button>
-                  <button type="button" class="select-option" role="option" data-value="6">6</button>
-                  <button type="button" class="select-option" role="option" data-value="7">7</button>
-                  <button type="button" class="select-option" role="option" data-value="8">8</button>
-                  <button type="button" class="select-option" role="option" data-value="9">9</button>
-                  <button type="button" class="select-option" role="option" data-value="10">10</button>
-                </div>
-                <input type="hidden" id="section" value="4">
-              </div>
-
-              <button class="submit" type="submit">Continue &gt;</button>
+              <button class="animated-button continue-btn" type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" class="arr-2" viewBox="0 0 24 24">
+                  <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+                </svg>
+                <span class="text">Continue</span>
+                <span class="circle"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="arr-1" viewBox="0 0 24 24">
+                  <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+                </svg>
+              </button>
             </form>
           </div>
 
           <div class="view annex-view" id="annexView" aria-hidden="true">
             <h1>Quick <span>Annex</span></h1>
-            <p>Not a direct login. Save your Annex ID and password, then Continue. Only your password is copied to clipboard.</p>
+            <p>Not a direct login. Save your Annex password, then Annex. Only your password is copied to clipboard.</p>
             <form id="annexForm">
-              <label for="annexId">Annex ID</label>
-              <input class="text-input" id="annexId" type="text" autocomplete="username" placeholder="Student ID">
               <label for="annexPass">Password</label>
               <input class="text-input" id="annexPass" type="password" autocomplete="current-password" placeholder="Password">
-              <button class="save-btn" type="button" id="annexSave">Save ID &amp; Password</button>
-              <button class="submit" type="submit">Continue to Annex &gt;</button>
+              <button class="save-btn" type="button" id="annexSave">Save Password</button>
+              <button class="animated-button annex-submit" type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" class="arr-2" viewBox="0 0 24 24">
+                  <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+                </svg>
+                <span class="text">Annex</span>
+                <span class="circle"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="arr-1" viewBox="0 0 24 24">
+                  <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+                </svg>
+              </button>
             </form>
-            <p class="annex-note">Browsers cannot auto-fill another site's login. Continue copies only the password, then opens Annex.</p>
+            <p class="annex-note">Browsers cannot auto-fill another site's login. Annex copies only the password, then opens Annex.</p>
           </div>
 
         </div>
       </section>
 
-      <div class="dock" id="dock">
-        <div class="dock-default" id="dockDefault">
-          <div class="dock-row">
-            <button class="tool" id="quickAccessBtn" type="button">
-              <span class="circle"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
-              <span id="quickAccessLabel">Quick Access</span>
-            </button>
-            <a class="tool" href="wifi.html">
-              <span class="circle"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></span>
-              WiFi Pass
-            </a>
-          </div>
-          <a class="dock-new" href="#about">NEW TO 66Notes?</a>
+      <div class="dock">
+        <div class="dock-row">
+          <a class="dock-btn" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">Notice</a>
+          <button class="dock-btn" id="annexBtn" type="button">ANNEX</button>
+          <a class="tool" href="wifi.html">
+            <span class="circle"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></span>
+            <span>Wifi</span>
+          </a>
         </div>
-
-        <div class="quick-panel" id="quickPanel" hidden>
-          <button class="quick-close" id="quickClose" type="button" aria-label="Close Quick Access">&times;</button>
-          <div class="quick-grid">
-            <button class="tool" id="annexBtn" type="button">
-              <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span>
-              Annex
-            </button>
-            <a class="tool" href="https://bubt.edu.bd/routines" target="_blank" rel="noopener">
-              <span class="circle"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span>
-              Routine
-            </a>
-            <a class="tool" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">
-              <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span>
-              Notices
-            </a>
-          </div>
-        </div>
+        <a class="dock-new" href="#about">NEW TO 66Notes?</a>
       </div>
     </div>
 
@@ -466,9 +540,9 @@ h3{font-size:.95rem;color:var(--navy);text-align:center;margin-bottom:8px}
         <span class="circle"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 21h8M10 7.5l5 2.5-5 2.5z"/></svg></span>
         PDF Slide Show
       </a>
-      <a class="tool" href="https://bubt.edu.bd/notice" target="_blank" rel="noopener">
-        <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span>
-        Notices
+      <a class="tool" href="https://bubt.edu.bd/routines" target="_blank" rel="noopener">
+        <span class="circle"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span>
+        Routine
       </a>
     </nav>
   </main>
@@ -664,14 +738,13 @@ function initDemo() {
   }
 }
 
+  /* ===== theme ===== */
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme');
-  var themeText = document.getElementById('themeText');
   var meta = document.querySelector('meta[name="theme-color"]');
 
   function showTheme() {
     var dark = root.getAttribute('data-theme') === 'dark';
-    themeText.textContent = dark ? 'Light mode' : 'Dark mode';
     if (meta) meta.content = dark ? '#0f0f10' : '#f4f7fc';
   }
   themeBtn.addEventListener('click', function () {
@@ -786,97 +859,59 @@ function initDemo() {
     if (!e.target.closest('.custom-select')) closeAllSelects();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      closeAllSelects();
-      closeQuick();
-    }
+    if (e.key === 'Escape') closeAllSelects();
   });
 
-  /* ===== Quick Access + Quick Annex ===== */
+  /* ===== Quick Annex slide view ===== */
   var views = document.getElementById('views');
   var loginView = document.getElementById('loginView');
   var annexView = document.getElementById('annexView');
-  var quickAccessBtn = document.getElementById('quickAccessBtn');
-  var quickPanel = document.getElementById('quickPanel');
-  var dockDefault = document.getElementById('dockDefault');
-  var quickClose = document.getElementById('quickClose');
   var annexBtn = document.getElementById('annexBtn');
   var annexMode = false;
 
-  var ICON_THUNDER = '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>';
-  var ICON_BACK = '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>';
-
-  function renderQuickButton() {
-    quickAccessBtn.innerHTML =
-      '<span class="circle">' + (annexMode ? ICON_BACK : ICON_THUNDER) + '</span>' +
-      '<span id="quickAccessLabel">' + (annexMode ? 'Back' : 'Quick Access') + '</span>';
-  }
-
-  function openQuick() {
-    closeAllSelects();
-    quickPanel.hidden = false;
-    dockDefault.hidden = true;
-  }
-  function closeQuick() {
-    if (!quickPanel || quickPanel.hidden) return;
-    quickPanel.hidden = true;
-    dockDefault.hidden = false;
+  function setAnnexBtn() {
+    annexBtn.textContent = annexMode ? 'Back' : 'ANNEX';
   }
   function openAnnex() {
-    closeQuick();
+    closeAllSelects();
     annexMode = true;
     views.classList.add('annex-open');
     annexView.setAttribute('aria-hidden', 'false');
     loginView.setAttribute('aria-hidden', 'true');
-    renderQuickButton();
-    setTimeout(function () {
-      var idEl = document.getElementById('annexId');
-      if (idEl) idEl.focus();
-    }, 360);
+    setAnnexBtn();
+    // no auto focus — keyboard only opens when user taps the password field
   }
   function backToLogin() {
     annexMode = false;
     views.classList.remove('annex-open');
     annexView.setAttribute('aria-hidden', 'true');
     loginView.setAttribute('aria-hidden', 'false');
-    renderQuickButton();
+    setAnnexBtn();
   }
 
-  quickAccessBtn.addEventListener('click', function () {
+  annexBtn.addEventListener('click', function () {
     if (annexMode) backToLogin();
-    else if (quickPanel.hidden) openQuick();
-    else closeQuick();
-  });
-  quickClose.addEventListener('click', closeQuick);
-  annexBtn.addEventListener('click', openAnnex);
-
-  document.addEventListener('click', function (e) {
-    if (!quickPanel || quickPanel.hidden) return;
-    if (e.target.closest('#quickPanel') || e.target.closest('#quickAccessBtn')) return;
-    closeQuick();
+    else openAnnex();
   });
 
   /* ===== Quick Annex save + continue ===== */
   var annexForm = document.getElementById('annexForm');
-  var annexId = document.getElementById('annexId');
   var annexPass = document.getElementById('annexPass');
   var annexSave = document.getElementById('annexSave');
 
   try {
     var savedAnnex = JSON.parse(localStorage.getItem('66notes_annex')) || {};
-    if (savedAnnex.id) annexId.value = savedAnnex.id;
     if (savedAnnex.pass) annexPass.value = savedAnnex.pass;
   } catch (e) {}
 
   annexSave.addEventListener('click', function () {
     try {
       localStorage.setItem('66notes_annex', JSON.stringify({
-        id: annexId.value.trim(),
         pass: annexPass.value
       }));
     } catch (e) {}
     annexSave.textContent = 'Saved ✓';
-    setTimeout(function () { annexSave.textContent = 'Save ID & Password'; }, 1500);
+    setTimeout(function () { annexSave.textContent = 'Save Password'; }, 1500);
   });
 
   annexForm.addEventListener('submit', function (e) {
@@ -983,7 +1018,7 @@ function initDemo() {
     }
   });
 
-  renderQuickButton();
+  setAnnexBtn();
 })();
 </script>
 </body>
