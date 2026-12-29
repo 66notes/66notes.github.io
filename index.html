@@ -38,7 +38,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   min-height:100dvh;
   display:flex;
   flex-direction:column;
-  padding:0 20px 16px;
+  padding:0 20px 14px;
   overflow-x:clip;
 }
 header{display:flex;align-items:center;justify-content:space-between;height:60px;flex-shrink:0;width:100%;max-width:1060px;margin:0 auto}
@@ -68,7 +68,7 @@ main{
   width:100%;
   max-width:1060px;
   margin:0 auto;
-  padding:8px 0 12px;
+  padding:6px 0 10px;
 }
 .center-col{grid-area:center;width:100%;display:flex;flex-direction:column;gap:14px;min-width:0}
 
@@ -125,14 +125,14 @@ main{
 body:not(.annex-open) .annex-only{display:none!important}
 body.annex-open .login-only{display:none!important}
 
-/* Main card with internal GAP */
+/* Main card */
 .card{
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:20px;
-  padding:20px 20px 18px;
+  padding:20px 18px 14px;
   width:100%;
-  min-height:398px;
+  min-height:385px;
   display:flex;
   flex-direction:column;
   overflow-x:clip;
@@ -143,6 +143,7 @@ h1{text-align:center;font-size:1.46rem;color:var(--navy);line-height:1.25}
 /* slider views — clipped horizontally so annex slide never creates blank swipe space */
 .views{flex:1;display:grid;position:relative;width:100%;overflow-x:clip}
 .view{grid-area:1/1;min-width:0;display:flex;flex-direction:column;height:100%;transition:transform .35s ease,opacity .35s ease}
+.login-view form{display:flex;flex-direction:column;flex:1;margin-top:18px}
 .annex-view{
   transform:translateX(100%);
   opacity:0;
@@ -153,12 +154,12 @@ h1{text-align:center;font-size:1.46rem;color:var(--navy);line-height:1.25}
 .views.annex-open .login-view{transform:translateX(-18%);opacity:0;pointer-events:none}
 .views.annex-open .annex-view{transform:none;opacity:1;pointer-events:auto;visibility:visible}
 
-/* The <<<<GAP>>>> inside card — increased to push the whole form section down */
-.card-gap{flex:1;min-height:32px}
+/* Spacer for Annex view only */
+.card-gap{flex:1;min-height:24px}
 
 label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 5px}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:10px}
-.continue-btn{margin-top:62px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:72px}
+.continue-btn{margin-top:auto}
 
 /* custom select UI */
 .custom-select{position:relative}
@@ -244,31 +245,31 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
 .text-input{width:100%;height:42px;padding:0 12px;font:inherit;font-size:.88rem;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;margin-bottom:4px}
 .save-btn{width:100%;height:42px;margin:0 0 8px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--accent);font-weight:600;font-size:.84rem;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
 .save-btn:active{transform:scale(.98);background:var(--bg)}
-.annex-submit{margin-top:10px}
+.annex-submit{margin-top:4px}
 
-/* Promo card below: New To 66Notes? — compact + moved further down */
+/* Promo card below: New To 66Notes? — compact & tight below main card */
 .promo-card{
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:20px;
-  padding:10px 16px 12px;
+  padding:12px 16px 14px;
   text-align:center;
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:3px;
-  margin-top:22px;
+  margin-top:14px;
 }
-.promo-card h3{font-size:.94rem;font-weight:700;color:var(--navy);margin-top:8px}
-.promo-text-wrap{min-height:1.35em;display:flex;align-items:center;justify-content:center;margin-bottom:4px;overflow:hidden}
+.promo-card h3{font-size:.95rem;font-weight:700;color:var(--navy)}
+.promo-text-wrap{min-height:1.3em;display:flex;align-items:center;justify-content:center;margin-bottom:5px;overflow:hidden}
 .promo-text{font-size:.74rem;color:var(--muted);display:inline-block;transition:opacity .18s ease,transform .18s ease}
 .promo-text.out{opacity:0;transform:translateY(6px)}
 .know-more-btn {
   width: auto;
-  min-width: 176px;
-  height: 42px;
-  padding: 0 34px;
-  font-size: .84rem;
+  min-width: 170px;
+  height: 40px;
+  padding: 0 32px;
+  font-size: .83rem;
   background: var(--surface);
   color: var(--accent);
   border: 1.5px solid var(--border);
@@ -325,19 +326,19 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
   .card-nav{height:34px}
   .nav-pill{height:32px;padding:0 12px;font-size:.74rem}
   .card{
-    padding:16px 14px 14px;
-    min-height:366px;
+    padding:18px 14px 14px;
+    min-height:384px;
   }
   h1{font-size:1.34rem}
-  .card-gap{min-height:24px}
-  .field-grid{gap:8px 10px;margin-bottom:8px}
+  .login-view form{margin-top:16px}
+  .card-gap{min-height:20px}
+  .field-grid{gap:8px 10px;margin-bottom:76px}
   .select-btn{height:40px;font-size:.83rem}
-  /* Push Continue down into the thumb zone */
-  .continue-btn{margin-top:72px;height:46px}
+  .continue-btn{margin-top:auto;height:46px}
   .animated-button{height:46px}
-  .promo-card{padding:10px 14px 12px;margin-top:28px}
-  .promo-card h3{font-size:.9rem;margin-top:8px}
-  .promo-text{font-size:.72rem}
+  .promo-card{padding:12px 14px 14px;margin-top:14px}
+  .promo-card h3{font-size:.92rem}
+  .promo-text{font-size:.73rem}
   .know-more-btn{height:40px;min-width:164px}
 }
 </style>
@@ -389,8 +390,6 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
           <div class="view login-view" id="loginView">
             <h1>Welcome<span>.</span></h1>
             <p class="card-sub">No Login, Input and Continue</p>
-
-            <div class="card-gap"></div>
 
             <form id="form">
               <div class="field-grid">
@@ -512,7 +511,7 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
         </div>
       </section>
 
-      <!-- Promo card below, compact & shifted further down -->
+      <!-- Promo card below, compact -->
       <section class="promo-card">
         <h3>New To 66Notes?</h3>
         <div class="promo-text-wrap">
