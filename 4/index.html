@@ -208,9 +208,75 @@
 
         .cta-footer { background: var(--surface); border-radius: var(--radius-lg); padding: 1.2rem 1rem; border: 1px solid var(--border); text-align: center; box-shadow: var(--shadow); margin-top: 1rem; }
         .cta-icon { font-size: 2rem; color: var(--accent); display: block; margin-bottom: 0.2rem; }
+        .cta-icon-img { display: block; width: 56px; height: 56px; object-fit: contain; margin: 0 auto 0.35rem; }
         .cta-title { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 0.1rem; }
         .cta-desc { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.6rem; }
         .cta-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.6rem; border-radius: 40px; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.8rem; text-decoration: none; min-height: 42px; }
+
+        /* ═══════════ CTA PRICING DEAL — big 95 → 3s → shrink + strike → reveal 70 ═══════════ */
+        .cta-deal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0.45rem 0 0.9rem;
+            line-height: 1.15;
+        }
+        .cta-deal .was {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+            white-space: nowrap;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            line-height: 1.15;
+            color: var(--text);
+            transform-origin: center center;
+            transform: translateY(1.56em) scale(1.685);
+            transition: transform 0.35s ease 3s, color 0.35s ease 3s;
+        }
+        .cta-deal .was::after {
+            content: "";
+            position: absolute;
+            left: -4px;
+            right: -4px;
+            top: 50%;
+            height: 2px;
+            border-radius: 2px;
+            background: #ef4444;
+            transform-origin: left center;
+            transform: translateY(-50%) scaleX(0);
+            transition: transform 0.35s ease 3s;
+        }
+        .cta-deal .now-group {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease 3.3s, transform 0.35s ease 3.3s;
+        }
+        .cta-deal .price {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.4px;
+            line-height: 1.15;
+        }
+        .cta-deal .after {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 2px;
+            line-height: 1.35;
+        }
+        .cta-deal.play .was { transform: none; color: var(--text-muted); }
+        .cta-deal.play .was::after { transform: translateY(-50%) scaleX(1); }
+        .cta-deal.play .now-group { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cta-deal .was { transform: none; color: var(--text-muted); }
+            .cta-deal .was::after { transform: translateY(-50%) scaleX(1); }
+            .cta-deal .now-group { opacity: 1; transform: none; }
+        }
 
         .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; height: 72px; min-height: 72px; max-height: 72px; flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom, 0); background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04); transform: translate3d(0, 0, 0); -webkit-backface-visibility: hidden; backface-visibility: hidden; will-change: transform; }
         .bottom-nav__item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: none; background: transparent; cursor: pointer; padding: 6px 0 10px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; transition: color var(--transition); flex-shrink: 0; }
@@ -305,6 +371,8 @@
         :root[data-theme="dark"] .bottom-nav__item { color: #5c6a7a; }
         :root[data-theme="dark"] .bottom-nav__item.is-active { color: var(--accent); }
         :root[data-theme="dark"] .bottom-nav__item.is-active .bottom-nav__icon { background: #1e2638; }
+        :root[data-theme="dark"] .cta-deal .price,
+        :root[data-theme="dark"] .cta-deal .after { color: var(--accent); }
 
         @media (max-width: 480px) {
             .content { padding: 10px 10px 90px; }
@@ -345,6 +413,10 @@
             .small-card-title { font-size: 0.65rem; }
             .modal-footer { gap: 0.4rem; padding: 0.6rem 1rem 1rem; }
             .btn-modal { font-size: 0.62rem; padding: 0.3rem 0.8rem; min-height: 32px; }
+            .cta-deal .price { font-size: 1.4rem; }
+            .cta-deal .after { font-size: 0.68rem; }
+            .cta-deal .was { font-size: 0.85rem; }
+            .cta-icon-img { width: 48px; height: 48px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -433,10 +505,18 @@
             </div>
 
             <div class="cta-footer">
-                <span class="cta-icon material-symbols-rounded">code</span>
-                <div class="cta-title">For PeraLess CR Management You Can Make a Website for Your Section/Intake Too.</div>
-                <div class="cta-desc">You can customize it yourself.</div>
-                <a href="https://www.facebook.com/profile.php?id=61594792364808" target="_blank" class="cta-btn" rel="noopener"><i class="fas fa-arrow-right"></i> Contact Now</a>
+                <img width="100" height="100" src="https://img.icons8.com/3d-fluent/100/question-mark.png" alt="question-mark" class="cta-icon-img" />
+                <div class="cta-title">Apnr Class Er jonno Banate Chan? Just Inbox us.</div>
+
+                <div class="cta-deal" aria-label="Was 95 Taka per month, now 70 Taka per month for the first 4 months, then regular price">
+                    <s class="was">95tk/m</s>
+                    <div class="now-group">
+                        <div class="price">70tk/m</div>
+                        <p class="after">for first 4 months then regular price</p>
+                    </div>
+                </div>
+
+                <a href="https://m.me/66Notesio/" target="_blank" class="cta-btn" rel="noopener">Inbox Now &gt;</a>
             </div>
         </section>
 
@@ -686,6 +766,26 @@
             }
             apply(false);
             btn.addEventListener('click', () => apply(document.documentElement.getAttribute('data-theme') !== 'dark'));
+        })();
+
+        /* ═══════════ CTA PRICING DEAL — big 95 → 3s → shrink + strike → reveal 70 ═══════════ */
+        (function () {
+            const deal = document.querySelector('.cta-deal');
+            if (!deal) return;
+            const play = () => deal.classList.add('play');
+            if (!('IntersectionObserver' in window)) {
+                play();
+                return;
+            }
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) {
+                        play();
+                        io.unobserve(deal);
+                    }
+                });
+            }, { threshold: 0.25 });
+            io.observe(deal);
         })();
 
         /* ═══════════ ANNOUNCEMENT (single line) ═══════════ */
