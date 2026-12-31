@@ -829,14 +829,27 @@ label{display:block;font-size:.64rem;font-weight:600;color:var(--muted);text-tra
   }
 
   /* ===== saved login prefs ===== */
-  var KEY = '66notes_login_prefs';
+  // New key: old preferences are forgotten once. Section defaults to 1.
+  var KEY = '66notes_login_prefs_v2';
+  var OLD_KEY = '66notes_login_prefs';
+  var MIGRATION_KEY = '66notes_prefs_migrated_v2';
   var fields = ['institute', 'intake', 'department', 'section'];
+
+  try {
+    // One-time migration: forget old preferences, force Section 1 default.
+    if (!localStorage.getItem(MIGRATION_KEY)) {
+      localStorage.removeItem(OLD_KEY);
+      localStorage.setItem(MIGRATION_KEY, '1');
+    }
+  } catch (e) {}
+
   try {
     var saved = JSON.parse(localStorage.getItem(KEY)) || {};
     fields.forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
       var c = el.closest('.custom-select');
+      // Only apply saved values from the new key. If no saved section, HTML default 1 stays.
       if (c && saved[id]) applySelectValue(c, saved[id]);
     });
   } catch (e) {}
