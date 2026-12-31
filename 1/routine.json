@@ -1,53 +1,72 @@
 {
   "classes": [
     {
-      "day": 1,
-      "start": "08:15",
-      "end": "09:45",
+      "day": 0,
+      "start": "08:15 AM",
+      "end": "09:45 AM",
       "course": "QUA 2102",
       "room": "4505",
       "fac": "RKB"
     },
     {
-      "day": 1,
-      "start": "09:45",
-      "end": "11:15",
+      "day": 0,
+      "start": "09:45 AM",
+      "end": "11:15 AM",
       "course": "FIN 2101",
       "room": "4505",
       "fac": "MPU"
     },
     {
-      "day": 2,
-      "start": "11:15",
-      "end": "12:45",
+      "day": 1,
+      "start": "11:15 AM",
+      "end": "12:45 PM",
       "course": "FIN 2101",
       "room": "4601",
       "fac": "MPU"
     },
     {
-      "day": 2,
-      "start": "13:15",
-      "end": "14:45",
+      "day": 1,
+      "start": "01:15 PM",
+      "end": "02:45 PM",
       "course": "ACC 1101",
       "room": "4601",
       "fac": "KNBF"
     },
     {
-      "day": 4,
-      "start": "11:15",
-      "end": "12:45",
+      "day": 3,
+      "start": "11:15 AM",
+      "end": "12:45 PM",
       "course": "QUA 2102",
       "room": "4601",
       "fac": "RKB"
     },
     {
-      "day": 4,
-      "start": "13:15",
-      "end": "14:45",
+      "day": 3,
+      "start": "01:15 PM",
+      "end": "02:45 PM",
       "course": "ACC 1101",
       "room": "4601",
       "fac": "KNBF"
     }
   ],
-  "codes": []
+  "codes": [
+    {
+      "subject": "ACC 1101",
+      "code": "",
+      "url": "",
+      "dot": "eco"
+    },
+    {
+      "subject": "FIN 2101",
+      "code": "",
+      "url": "",
+      "dot": "mgt"
+    },
+    {
+      "subject": "QUA 2102",
+      "code": "",
+      "url": "",
+      "dot": "qua"
+    }
+  ]
 }
