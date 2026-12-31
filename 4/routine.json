@@ -1,4 +1,8 @@
 {
+  "program": "BBA",
+  "intake": "66 - 4",
+  "semester": "Spring, 2027",
+  "university": "Bangladesh University of Business & Technology (BUBT)",
   "examSchedule": [
     {
       "course": "MGT 1101",
@@ -79,6 +83,100 @@
       "course": "MGT 1101",
       "room": "4905",
       "fac": "JI"
+    }
+  ],
+  "imageTimetable": [
+    {
+      "day": 0,
+      "dow": "SUN",
+      "start": "08:15",
+      "end": "09:45",
+      "time": "08:15 AM – 09:45 AM",
+      "course": "QUA 2102",
+      "courseTitle": "Mathematics for Business Decisions",
+      "room": "4304",
+      "fac": "math4",
+      "facultyName": "New Faculty 2"
+    },
+    {
+      "day": 0,
+      "dow": "SUN",
+      "start": "09:45",
+      "end": "11:15",
+      "time": "09:45 AM – 11:15 AM",
+      "course": "FIN 2101",
+      "courseTitle": "Principles of Business Finance",
+      "room": "4304",
+      "fac": "MEHT",
+      "facultyName": "New Faculty 2"
+    },
+    {
+      "day": 2,
+      "dow": "TUE",
+      "start": "13:15",
+      "end": "14:45",
+      "time": "01:15 PM – 02:45 PM",
+      "course": "ACC 1101",
+      "courseTitle": "Principles of Accounting",
+      "room": "4304",
+      "fac": "MU",
+      "facultyName": "New Faculty 2"
+    },
+    {
+      "day": 2,
+      "dow": "TUE",
+      "start": "14:45",
+      "end": "16:15",
+      "time": "02:45 PM – 04:15 PM",
+      "course": "FIN 2101",
+      "courseTitle": "Principles of Business Finance",
+      "room": "4304",
+      "fac": "MEHT",
+      "facultyName": "New Faculty 2"
+    },
+    {
+      "day": 3,
+      "dow": "WED",
+      "start": "13:15",
+      "end": "14:45",
+      "time": "01:15 PM – 02:45 PM",
+      "course": "ACC 1101",
+      "courseTitle": "Principles of Accounting",
+      "room": "4405",
+      "fac": "MU",
+      "facultyName": "New Faculty 2"
+    },
+    {
+      "day": 3,
+      "dow": "WED",
+      "start": "14:45",
+      "end": "16:15",
+      "time": "02:45 PM – 04:15 PM",
+      "course": "QUA 2102",
+      "courseTitle": "Mathematics for Business Decisions",
+      "room": "4405",
+      "fac": "math4",
+      "facultyName": "New Faculty 2"
+    }
+  ],
+  "imageCourseDetails": [
+    {
+      "courseCode": "ACC 1101",
+      "courseTitle": "Principles of Accounting",
+      "facultyCode": "MU",
+      "facultyName": "New Faculty 2"
+    },
+    {
+      "courseCode": "FIN 2101",
+      "courseTitle": "Principles of Business Finance",
+      "facultyCode": "MEHT",
+      "facultyName": "New Faculty 2"
+    },
+    {
+      "courseCode": "QUA 2102",
+      "courseTitle": "Mathematics for Business Decisions",
+      "facultyCode": "math4",
+      "facultyName": "New Faculty 2"
     }
   ],
   "codes": [
