@@ -2,48 +2,48 @@
   "classes": [
     {
       "day": 0,
-      "start": "08:15 AM",
-      "end": "09:45 AM",
+      "start": "08:15",
+      "end": "09:45",
       "course": "QUA 2102",
       "room": "4304",
       "fac": "matn4"
     },
     {
       "day": 0,
-      "start": "09:45 AM",
-      "end": "11:15 AM",
+      "start": "09:45",
+      "end": "11:15",
       "course": "FIN 2101",
       "room": "4304",
       "fac": "MEHT"
     },
     {
       "day": 2,
-      "start": "11:15 AM",
-      "end": "12:45 PM",
+      "start": "11:15",
+      "end": "12:45",
       "course": "ACC 1101",
       "room": "4304",
       "fac": "MU"
     },
     {
       "day": 2,
-      "start": "01:15 PM",
-      "end": "02:45 PM",
+      "start": "13:15",
+      "end": "14:45",
       "course": "FIN 2101",
       "room": "4304",
       "fac": "MEHT"
     },
     {
       "day": 3,
-      "start": "11:15 AM",
-      "end": "12:45 PM",
+      "start": "11:15",
+      "end": "12:45",
       "course": "ACC 1101",
       "room": "4405",
       "fac": "MU"
     },
     {
       "day": 3,
-      "start": "01:15 PM",
-      "end": "02:45 PM",
+      "start": "13:15",
+      "end": "14:45",
       "course": "QUA 2102",
       "room": "4405",
       "fac": "matn4"
