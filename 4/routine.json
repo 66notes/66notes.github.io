@@ -2,48 +2,48 @@
   "classes": [
     {
       "day": 0,
-      "start": "08:15",
-      "end": "09:45",
+      "start": "08:15 AM",
+      "end": "09:45 AM",
       "course": "QUA 2102",
       "room": "4304",
       "fac": "matn4"
     },
     {
       "day": 0,
-      "start": "09:45",
-      "end": "11:15",
+      "start": "09:45 AM",
+      "end": "11:15 AM",
       "course": "FIN 2101",
       "room": "4304",
       "fac": "MEHT"
     },
     {
       "day": 2,
-      "start": "13:15",
-      "end": "14:45",
+      "start": "11:15 AM",
+      "end": "12:45 PM",
       "course": "ACC 1101",
       "room": "4304",
       "fac": "MU"
     },
     {
       "day": 2,
-      "start": "14:45",
-      "end": "16:15",
+      "start": "01:15 PM",
+      "end": "02:45 PM",
       "course": "FIN 2101",
       "room": "4304",
       "fac": "MEHT"
     },
     {
       "day": 3,
-      "start": "13:15",
-      "end": "14:45",
+      "start": "11:15 AM",
+      "end": "12:45 PM",
       "course": "ACC 1101",
       "room": "4405",
       "fac": "MU"
     },
     {
       "day": 3,
-      "start": "14:45",
-      "end": "16:15",
+      "start": "01:15 PM",
+      "end": "02:45 PM",
       "course": "QUA 2102",
       "room": "4405",
       "fac": "matn4"
@@ -51,21 +51,22 @@
   ],
   "codes": [
     {
-      "subject": "ECO 1101",
-      "dot": "eco",
-      "code": "snycxehv",
-      "url": "https://classroom.google.com/c/ODc4MDQ1OTQ2MDQw?cjc=snycxehv"
+      "subject": "ACC 1101",
+      "code": "",
+      "url": "",
+      "dot": "eco"
     },
     {
-      "subject": "MGT 1101",
-      "dot": "mgt",
-      "code": "im2z2sar"
+      "subject": "FIN 2101",
+      "code": "",
+      "url": "",
+      "dot": "mgt"
     },
     {
-      "subject": "QUA 1101",
-      "dot": "qua",
-      "code": "oz3bz3af",
-      "url": "https://classroom.google.com/c/ODcyNzk1MzM5Nzgy?cjc=oz3bz3af"
+      "subject": "QUA 2102",
+      "code": "",
+      "url": "",
+      "dot": "qua"
     }
   ]
 }
