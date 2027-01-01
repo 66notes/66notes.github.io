@@ -598,6 +598,21 @@
         'use strict';
         const $ = id => document.getElementById(id);
 
+        /* ═══════════ HARDCODED AI-REMINDER DATA ═══════════
+           No JSON dependency for the AI Reminder section.
+           Edit these values to update what the AI Reminder shows. */
+        const AI_CLASSES_RAW = [
+            { day: 0, start: "08:15", end: "09:45", course: "QUA 2102", room: "4505", fac: "RKB" },
+            { day: 0, start: "09:45", end: "11:15", course: "FIN 2101", room: "4505", fac: "MPU" },
+            { day: 1, start: "11:15", end: "12:45", course: "FIN 2101", room: "4601", fac: "MPU" },
+            { day: 1, start: "13:15", end: "14:45", course: "ACC 1101", room: "4601", fac: "KNBF" },
+            { day: 3, start: "11:15", end: "12:45", course: "QUA 2102", room: "4601", fac: "RKB" },
+            { day: 3, start: "13:15", end: "14:45", course: "ACC 1101", room: "4601", fac: "KNBF" }
+        ];
+        const AI_SEM_START = '2027-01-03T00:00:00+06:00';   /* first day of classes */
+        const AI_SEM_END   = '2027-02-18T23:59:59+06:00';   /* reminder expires */
+        const AI_VIVA_UNTIL = '2027-01-04T17:45:00+06:00';   /* viva slide expires 5:45 PM Jan 4 */
+
         /* ═══════════ DATA CONTAINER ═══════════ */
         const DATA = {
             announcements: null,
@@ -634,10 +649,6 @@
         const to12p = (h, m) => pad(h % 12 || 12) + ':' + pad(m);
         function getDhakaDateStr(offset) {
             return dhakaDate(offset).toISOString().split('T')[0];
-        }
-        function dhakaDateStrFrom(isoStr, dayOffset) {
-            const t = Date.parse(isoStr) + (dayOffset || 0) * 86400000;
-            return new Date(t + 6 * 3600000).toISOString().split('T')[0];
         }
         function dowOf(dateStr) {
             return new Date(dateStr + 'T00:00:00Z').getUTCDay();
@@ -813,10 +824,10 @@
         }
         function classesOn(dateStr) {
             const dow = dowOf(dateStr);
-            return DATA.classes.filter(c => Number(c.day) === dow && !cancelledOn(dateStr, c.course));
+            return DATA.classes.filter(c => c.day === dow && !cancelledOn(dateStr, c.course));
         }
         function classEndTs(dateStr, course) {
-            const c = DATA.classes.find(x => Number(x.day) === dowOf(dateStr) && x.course === course);
+            const c = DATA.classes.find(x => x.day === dowOf(dateStr) && x.course === course);
             if (!c) return null;
             return Date.parse(dateStr + 'T' + pad(c.eh) + ':' + pad(c.em) + ':00+06:00');
         }
@@ -852,72 +863,6 @@
             return dd.getUTCDate() + ' ' + months[dd.getUTCMonth()];
         }
 
-        function examList() {
-            const now = Date.now();
-            return (DATA.routine.examSchedule || [])
-                .filter(e => e.start && e.end)
-                .map(e => ({ e: e, s: Date.parse(e.start), n: Date.parse(e.end) }))
-                .filter(x => x.n >= now)
-                .sort((a, b) => a.s - b.s);
-        }
-        function examWhen(x) {
-            const now = Date.now();
-            if (now >= x.s && now <= x.n) return 'is running now';
-            const days = Math.round((Date.parse(x.e.start.slice(0, 10) + 'T00:00:00+06:00') - Date.parse(getDhakaDateStr(0) + 'T00:00:00+06:00')) / 86400000);
-            if (days <= 0) return 'is today';
-            if (days === 1) return 'is tomorrow';
-            return 'is in ' + days + ' days';
-        }
-        function noClassesSlides() {
-            const list = examList();
-            if (list.length) {
-                const x = list[0], e = x.e, run = Date.now() >= x.s;
-                const when = examWhen(x);
-                const d = e.course + ' · ' + e.day + ' ' + e.month + ' · ' + e.time + ' · ' + e.room;
-                return {
-                    slides: [
-                        '<i class="fas fa-file-alt" style="margin-right:7px"></i><strong>' + e.course + '</strong> exam ' + when,
-                        e.day + ' ' + e.month + ' · ' + e.time + ' · Room ' + e.room,
-                        'Check Pinned Events for the syllabus'
-                    ],
-                    label: run ? 'EXAM' : 'NEXT EXAM', running: run, detail: d
-                };
-            }
-            return {
-                slides: [
-                    '<i class="fas fa-circle-info" style="margin-right:7px"></i>No classes or exams left',
-                    'Keep an eye on the <strong>BUBT site</strong> for updates'
-                ],
-                label: 'DONE', running: false, detail: 'No exams scheduled'
-            };
-        }
-
-        function examHint() {
-            const list = examList();
-            if (!list.length) return [];
-            const x = list[0];
-            return ['<i class="fas fa-file-alt" style="margin-right:7px"></i>Exams: <strong>' + x.e.course + '</strong> ' + examWhen(x) + ' (' + x.e.day + ' ' + x.e.month + ')'];
-        }
-
-        function findStatus(t) {
-            const todayStr = getDhakaDateStr(0);
-            const noClass = DATA.ai.noClassDates || [];
-            const semesterEnd = DATA.ai.semesterEnd || '2027-02-18';
-
-            if (noClass.indexOf(todayStr) === -1) {
-                const running = classesOn(todayStr).find(c => t.min >= c.s && t.min < c.e);
-                if (running) return { kind: 'run', c: running };
-            }
-            for (let off = 0; off <= 14; off++) {
-                const ds = getDhakaDateStr(off);
-                if (ds > semesterEnd) return null;
-                if (noClass.indexOf(ds) !== -1) continue;
-                const list = classesOn(ds).filter(c => off > 0 || c.s > t.min).sort((a, b) => a.s - b.s);
-                if (list.length) return { kind: off === 0 ? 'today' : 'next', c: list[0] };
-            }
-            return null;
-        }
-
         function classDetail(c, whenLabel) {
             const time = to12(c.sh, c.sm) + '–' + to12(c.eh, c.em);
             return '<span class="nc-day">' + whenLabel + '</span> · <span class="nc-course">' + c.course + '</span> · <span class="nc-time">' + time + '</span> · <span class="nc-room">' + c.room + '</span>';
@@ -925,33 +870,18 @@
 
         function getStatus(t) {
             const now = Date.now();
-            const startIso = DATA.ai.semesterStart || '2027-01-03T00:00:00+06:00';
-            const endRaw = DATA.ai.semesterEnd || '2027-02-18';
-            const endTs = Date.parse(endRaw.length <= 10 ? endRaw + 'T23:59:59+06:00' : endRaw);
-            const startTs = Date.parse(startIso);
+            const startTs = Date.parse(AI_SEM_START);
+            const endTs = Date.parse(AI_SEM_END);
 
             if (now < startTs) {
-                /* Walk forward from semesterStart to find the first real class */
-                let first = null;
-                for (let off = 0; off < 30; off++) {
-                    const ds = dhakaDateStrFrom(startIso, off);
-                    const dow = dowOf(ds);
-                    const list = DATA.classes
-                        .filter(c => Number(c.day) === dow && !cancelledOn(ds, c.course))
-                        .sort((a, b) => a.s - b.s);
-                    if (list.length) { first = { c: list[0], ds: ds }; break; }
-                }
-                /* Safety: if walk-forward failed but we have classes, use the first one */
-                if (!first && DATA.classes.length) {
-                    const sorted = [...DATA.classes].sort((a, b) => Number(a.day) - Number(b.day) || a.s - b.s);
-                    first = { c: sorted[0], ds: startIso.slice(0, 10) };
-                }
-                if (first) {
-                    const c = first.c;
-                    const detail = classDetail(c, DAYS[Number(c.day)] || '');
+                /* Before classes start: show first class from sorted list */
+                const sorted = [...DATA.classes].sort((a, b) => a.day - b.day || a.s - b.s);
+                const c = sorted[0];
+                if (c) {
+                    const detail = classDetail(c, DAYS[c.day]);
                     return {
                         slides: [
-                            '<i class="fas fa-calendar-day" style="margin-right:7px"></i>Classes start on <strong>' + formatDatePretty(startIso) + '</strong>',
+                            '<i class="fas fa-calendar-day" style="margin-right:7px"></i>Classes start on <strong>' + formatDatePretty(AI_SEM_START) + '</strong>',
                             '<strong>' + c.course + '</strong> at ' + to12(c.sh, c.sm) + ' · Room ' + c.room
                         ],
                         label: 'UPCOMING', running: false, detail: detail
@@ -959,36 +889,69 @@
                 }
                 return {
                     slides: [
-                        '<i class="fas fa-calendar-day" style="margin-right:7px"></i>Classes start on <strong>' + formatDatePretty(startIso) + '</strong>',
-                        DATA.classes.length ? 'Check the routine below' : 'Routine not loaded'
+                        '<i class="fas fa-calendar-day" style="margin-right:7px"></i>Classes start on <strong>' + formatDatePretty(AI_SEM_START) + '</strong>',
+                        'Check the routine below'
                     ],
-                    label: 'UPCOMING', running: false, detail: 'Classes start on ' + formatDatePretty(startIso)
+                    label: 'UPCOMING', running: false, detail: 'Classes start on ' + formatDatePretty(AI_SEM_START)
                 };
             }
-            if (now > endTs) return noClassesSlides();
 
-            const st = findStatus(t);
-            if (!st) {
+            if (now > endTs) {
                 return {
-                    slides: ['<i class="fas fa-circle-info" style="margin-right:7px"></i>No classes scheduled', 'Enjoy your free time'],
-                    label: 'IDLE', running: false, detail: 'No class scheduled.'
+                    slides: [
+                        '<i class="fas fa-circle-info" style="margin-right:7px"></i>No classes or exams left',
+                        'Keep an eye on the <strong>BUBT site</strong> for updates'
+                    ],
+                    label: 'DONE', running: false, detail: 'No classes scheduled'
                 };
             }
-            const c = st.c;
-            const when = st.kind === 'next' ? DAYS[Number(c.day)] : 'Today';
-            const detail = classDetail(c, when);
-            if (st.kind === 'run') {
+
+            /* Find current or next class within the semester window */
+            const todayStr = getDhakaDateStr(0);
+            const todayClasses = classesOn(todayStr);
+            const running = todayClasses.find(c => t.min >= c.s && t.min < c.e);
+            if (running) {
                 return {
-                    slides: ['<i class="fas fa-play" style="margin-right:7px"></i><strong>' + c.course + '</strong> is running', 'Ends at ' + to12(c.eh, c.em)].concat(examHint()),
-                    label: 'RUNNING', running: true, detail: detail
+                    slides: ['<i class="fas fa-play" style="margin-right:7px"></i><strong>' + running.course + '</strong> is running', 'Ends at ' + to12(running.eh, running.em)],
+                    label: 'RUNNING', running: true, detail: classDetail(running, 'Today')
                 };
             }
+
+            /* Today, later */
+            const laterToday = todayClasses.filter(c => c.s > t.min).sort((a, b) => a.s - b.s)[0];
+            if (laterToday) {
+                return {
+                    slides: [
+                        '<i class="fas fa-calendar-day" style="margin-right:7px"></i>Next: Today',
+                        '<strong>' + laterToday.course + '</strong> at ' + to12(laterToday.sh, laterToday.sm) + ' · Room ' + laterToday.room
+                    ],
+                    label: 'TODAY', running: false, detail: classDetail(laterToday, 'Today')
+                };
+            }
+
+            /* Walk forward up to 14 days */
+            for (let off = 1; off <= 14; off++) {
+                const ds = getDhakaDateStr(off);
+                if (ds > AI_SEM_END.slice(0, 10)) break;
+                const list = classesOn(ds).sort((a, b) => a.s - b.s);
+                if (list.length) {
+                    const c = list[0];
+                    return {
+                        slides: [
+                            '<i class="fas fa-calendar-day" style="margin-right:7px"></i>Next: ' + DAYS[c.day],
+                            '<strong>' + c.course + '</strong> at ' + to12(c.sh, c.sm) + ' · Room ' + c.room
+                        ],
+                        label: 'NEXT', running: false, detail: classDetail(c, DAYS[c.day])
+                    };
+                }
+            }
+
             return {
                 slides: [
-                    '<i class="fas fa-calendar-day" style="margin-right:7px"></i>Next: ' + when,
-                    '<strong>' + c.course + '</strong> at ' + to12(c.sh, c.sm) + ' · Room ' + c.room
-                ].concat(examHint()),
-                label: st.kind === 'today' ? 'TODAY' : 'NEXT', running: false, detail: detail
+                    '<i class="fas fa-circle-info" style="margin-right:7px"></i>No classes or exams left',
+                    'Keep an eye on the <strong>BUBT site</strong> for updates'
+                ],
+                label: 'DONE', running: false, detail: 'No classes scheduled'
             };
         }
 
@@ -1003,11 +966,10 @@
             slideTimer = rotate(box.children, 4000);
         }
 
-        /* Extra AI reminder slides */
+        /* Extra AI reminder slides (hardcoded) */
         function getExtraSlides() {
             const out = [];
-            const vivaUntil = Date.parse('2027-01-04T17:45:00+06:00');
-            if (Date.now() <= vivaUntil) {
+            if (Date.now() <= Date.parse(AI_VIVA_UNTIL)) {
                 out.push('<i class="fas fa-file-alt" style="margin-right:7px"></i><strong>Viva</strong> on 04/01/2027 (Monday), 10:00 AM - 05:00 PM, Room No. 502 of the University Campus (Building 04)');
             }
             return out;
@@ -1027,11 +989,10 @@
             return {
                 title: 'Class Routine', file: '66Notes-class-routine.png',
                 cols: [14, 30, 14, 24, 18], head: ['Day', 'Time', 'Room', 'Course', 'Faculty'], merge: true,
-                rows: DATA.classes.map(c => [DAYS[Number(c.day)].slice(0, 3).toUpperCase(), to12p(c.sh, c.sm) + ' – ' + to12p(c.eh, c.em), c.room, c.course, c.fac])
+                rows: DATA.classes.map(c => [DAYS[c.day].slice(0, 3).toUpperCase(), to12p(c.sh, c.sm) + ' – ' + to12p(c.eh, c.em), c.room, c.course, c.fac])
             };
         }
 
-        /* Draws on a 1080 grid, exported at 2160 x 2160 */
         function drawRoutine(d) {
             const canvas = document.createElement('canvas');
             canvas.width = canvas.height = 2160;
@@ -1039,7 +1000,6 @@
             g.scale(2, 2);
             const font = (weight, size) => { g.font = weight + ' ' + size + 'px Poppins, sans-serif'; };
             const fill = (color, x, y, w, h) => { g.fillStyle = color; g.fillRect(x, y, w, h); };
-            /* Text centred vertically in a cell, shrunk if too wide */
             const text = (str, x, cy, w, weight, size, color) => {
                 const lines = String(str == null ? '' : str).split('\n');
                 const lh = size * 1.35;
@@ -1057,19 +1017,16 @@
             fill('#ffffff', 0, 0, 1080, 1080);
             g.textBaseline = 'middle';
 
-            /* Logo, top left */
             font(700, 46);
             g.fillStyle = '#0d2b4e'; g.fillText('66', 60, 92);
             const w66 = g.measureText('66').width;
             g.fillStyle = '#123cf3'; g.fillText('Notes', 60 + w66, 92);
 
-            /* Title */
             g.textAlign = 'center';
             font(700, 34);
             g.fillStyle = '#1e2a3e'; g.fillText(d.title.toUpperCase(), 540, 190);
             fill('#123cf3', 496, 224, 88, 6);
 
-            /* Table, sized to fit and centred in the remaining space */
             const X = 60, W = 960, TOP = 270, BOTTOM = 990, HEAD = 62;
             const n = d.rows.length;
             const rowH = Math.min(108, (BOTTOM - TOP - HEAD) / n);
@@ -1106,7 +1063,6 @@
             return canvas;
         }
 
-        /* iPhone and in-app browsers cannot save straight to the gallery */
         function showSaveImage(src) {
             const el = document.createElement('div');
             el.className = 'modal-overlay active';
@@ -1150,7 +1106,7 @@
                 : '<tr><td colspan="4" style="text-align:center;color:#9ca3af;padding:1rem">No exam schedule yet.</td></tr>';
 
             const byDay = {};
-            DATA.classes.forEach(c => { const k = Number(c.day); (byDay[k] = byDay[k] || []).push(c); });
+            DATA.classes.forEach(c => { const k = c.day; (byDay[k] = byDay[k] || []).push(c); });
             const classRows = Object.keys(byDay).length
                 ? Object.keys(byDay).map(d => byDay[d].map((c, i) =>
                     '<tr>' +
@@ -1332,14 +1288,22 @@
             DATA.routine = routine || { examSchedule: [], classes: [], codes: [] };
             DATA.faculty = faculty || [];
 
-            DATA.classes = (DATA.routine.classes || []).map(c => {
+            /* ═══ HARDCODED classes for AI Reminder ═══
+               No JSON dependency — always populated. */
+            DATA.classes = AI_CLASSES_RAW.map(c => {
                 const [sh, sm] = c.start.split(':').map(Number);
                 const [eh, em] = c.end.split(':').map(Number);
-                return { day: Number(c.day), sh, sm, eh, em, s: sh * 60 + sm, e: eh * 60 + em, course: c.course, room: c.room, fac: c.fac };
+                return { day: c.day, sh, sm, eh, em, s: sh * 60 + sm, e: eh * 60 + em, course: c.course, room: c.room, fac: c.fac };
             }).sort((a, b) => a.day - b.day || a.s - b.s);
 
-            console.log('[66Notes] routine loaded:', routine);
-            console.log('[66Notes] DATA.classes:', DATA.classes.length, DATA.classes);
+            /* Ensure routine tab also has classes if JSON failed to load */
+            if (!DATA.routine.classes || !DATA.routine.classes.length) {
+                DATA.routine.classes = AI_CLASSES_RAW;
+            }
+
+            console.log('[66Notes] AI classes loaded:', DATA.classes.length);
+            console.log('[66Notes] AI window:', AI_SEM_START, '->', AI_SEM_END);
+            console.log('[66Notes] Now (Dhaka):', new Date(Date.now() + 6 * 3600000).toISOString());
 
             dataReady = true;
 
