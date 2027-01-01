@@ -1,177 +1,38 @@
 [
   {
-    "title": "Viva Prep. CLASS (1:15) (201)",
-    "day": "13",
-    "month": "Dec",
-    "startDate": "2026-12-13T13:15:00+06:00",
-    "expiresAt": "2026-12-13T14:45:00+06:00",
-    "course": "VIVA",
-    "tags": [
-      "Other",
-      "01:15 PM",
-      "Sunday"
-    ],
-    "color": "#5b21b6",
-    "items": [
-      "13/12/26 (Sunday)",
-      "Viva Prep. Class",
-      "1:15 PM",
-      "Room: 201"
-    ],
-    "note": "ROOM 201"
-  },
-  {
-    "title": "MGT CT (Optional)",
-    "day": "13",
-    "month": "Dec",
-    "startDate": "2026-12-13T14:45:00+06:00",
-    "expiresAt": "2026-12-13T16:15:00+06:00",
-    "course": "MGT 1101",
-    "tags": [
-      "Class Test",
-      "02:45 PM",
-      "Sunday"
-    ],
+    "title": "1st Installment Fees Payment (Without Late Fee)",
+    "day": "02",
+    "month": "Jan",
+    "startDay": "02",
+    "endDay": "18",
+    "startMonth": "Jan",
+    "endMonth": "Jan",
+    "startDate": "2027-01-02T00:00:00+06:00",
+    "expiresAt": "2027-01-18T23:59:59+06:00",
+    "tags": ["Payment", "02-18 Jan"],
     "color": "#b45309",
     "items": [
-      "13/12/2026 (Sunday)",
-      "Mgt CT (optional)",
-      "Time: 2:45 pm",
-      "Room 905",
-      "Syllabus: leading and motivation",
-      "Marks 15"
+      "02/01/2027 - 18/01/2027",
+      "1st Installment Fees Payment for confirmation of registration",
+      "Deposit at least Tk. 6,000 (without late fee)"
     ],
-    "note": "Optional"
+    "note": "No notice about the payment will be further issued."
   },
   {
-    "title": "Victory Day Holiday",
-    "day": "16",
-    "month": "Dec",
-    "startDate": "2026-12-16T00:00:00+06:00",
-    "expiresAt": "2026-12-16T23:59:59+06:00",
-    "tags": [
-      "Holiday",
-      "Wednesday"
-    ],
-    "color": "#166534",
+    "title": "Submission of Application for Tuition Fees Waiver",
+    "day": "03",
+    "month": "Jan",
+    "startDay": "03",
+    "endDay": "11",
+    "startMonth": "Jan",
+    "endMonth": "Jan",
+    "startDate": "2027-01-03T00:00:00+06:00",
+    "expiresAt": "2027-01-11T23:59:59+06:00",
+    "tags": ["Academic", "03-11 Jan"],
+    "color": "#5b21b6",
     "items": [
-      "No classes - Victory Day."
-    ],
-    "note": "Enjoy the holiday."
-  },
-  {
-    "title": "MGT 1101 Final Exam",
-    "day": "18",
-    "month": "Dec",
-    "startDate": "2026-12-18T08:45:00+06:00",
-    "expiresAt": "2026-12-18T10:45:00+06:00",
-    "course": "MGT 1101",
-    "tags": [
-      "Exam",
-      "08:45 AM",
-      "Friday"
-    ],
-    "color": "#991b1b",
-    "items": [
-      "Time: 08:45 AM - 10:45 AM",
-      "Room: 4705 & 4703",
-      "Syllabus:",
-      "- Planning",
-      "- Decision Making",
-      "- Leading and Leadership",
-      "- Organizing",
-      "- Motivation",
-      "- Staffing"
-    ],
-    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
-  },
-  {
-    "title": "QUA 1101 Final Exam",
-    "day": "21",
-    "month": "Dec",
-    "startDate": "2026-12-21T15:00:00+06:00",
-    "expiresAt": "2026-12-21T17:00:00+06:00",
-    "course": "QUA 1101",
-    "tags": [
-      "Exam",
-      "03:00 PM",
-      "Monday"
-    ],
-    "color": "#991b1b",
-    "items": [
-      "Time: 03:00 PM - 05:00 PM",
-      "Room: 4701",
-      "Syllabus:",
-      "- Coordinate Geometry",
-      "- Arithmetic Series",
-      "- Geometric Series",
-      "- Permutations",
-      "- Combinations"
-    ],
-    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
-  },
-  {
-    "title": "ECO 1101 Final Exam",
-    "day": "23",
-    "month": "Dec",
-    "startDate": "2026-12-23T09:30:00+06:00",
-    "expiresAt": "2026-12-23T11:30:00+06:00",
-    "course": "ECO 1101",
-    "tags": [
-      "Exam",
-      "09:30 AM",
-      "Wednesday"
-    ],
-    "color": "#991b1b",
-    "items": [
-      "Time: 09:30 AM - 11:30 AM",
-      "Room: 4505 & 4504",
-      "Syllabus:",
-      "- Chapter 4",
-      "- Chapter 5",
-      "- Chapter 6",
-      "- Chapter 7"
-    ],
-    "note": "Warning: For suggestions and summaries, please follow the Messenger groups."
-  },
-  {
-    "title": "ECO Assignment Submit",
-    "day": "26",
-    "month": "Dec",
-    "startDate": "2026-12-26T13:00:00+06:00",
-    "expiresAt": "2026-12-26T16:00:00+06:00",
-    "course": "ECO 1101",
-    "tags": [
-      "Assignment",
-      "01:00 PM",
-      "Saturday"
-    ],
-    "color": "#0f766e",
-    "items": [
-      "26/12/2026 (Saturday)",
-      "ECO Assignment Submit",
-      "Time: 01:00 PM - 01:30 PM",
-      "Event expires: 04:00 PM",
-      "Location: BBA Cafe If cafe is not accessible, wait outside untill i appear and just give it to me.",
-      "or call me if emergency.",
-      "contact----- 01322307081"
-    ],
-    "note": "Contact: 01322307081"
-  },
-  {
-    "title": "Final Result",
-    "day": "31",
-    "month": "Dec",
-    "startDate": "2026-12-31T17:00:00+06:00",
-    "expiresAt": "2026-12-31T23:55:00+06:00",
-    "tags": [
-      "Exam",
-      "05:00 PM",
-      "Thursday"
-    ],
-    "color": "#166534",
-    "items": [
-      "Final Result CHK ANNEX AFTER 5:00"
+      "03/01/2027 - 11/01/2027 (Sunday - Monday)",
+      "Submission of application for tuition fees waiver"
     ]
   },
   {
@@ -181,11 +42,7 @@
     "startDate": "2027-01-04T10:00:00+06:00",
     "expiresAt": "2027-01-04T17:00:00+06:00",
     "course": "VIVA",
-    "tags": [
-      "Viva",
-      "10:00 AM",
-      "Monday"
-    ],
+    "tags": ["Viva", "10:00 AM", "Monday"],
     "color": "#5b21b6",
     "items": [
       "04/01/2027 (Monday)",
@@ -201,10 +58,7 @@
     "month": "Jan",
     "startDate": "2027-01-06T00:00:00+06:00",
     "expiresAt": "2027-01-06T23:59:59+06:00",
-    "tags": [
-      "Deadline",
-      "Wednesday"
-    ],
+    "tags": ["Deadline", "Wednesday"],
     "color": "#991b1b",
     "items": [
       "06/01/2027 (Wednesday)",
@@ -218,15 +72,285 @@
     "month": "Jan",
     "startDate": "2027-01-13T00:00:00+06:00",
     "expiresAt": "2027-01-13T23:59:59+06:00",
-    "tags": [
-      "Exam",
-      "Wednesday"
-    ],
+    "tags": ["Exam", "Wednesday"],
     "color": "#991b1b",
     "items": [
       "13/01/2027 (Wednesday)",
       "Supplementary Final Examination Start Date"
     ],
     "note": "Supplementary final examinations start."
+  },
+  {
+    "title": "Deadline of Course(s) Add/Drop and Semester Withdrawal",
+    "day": "17",
+    "month": "Jan",
+    "startDate": "2027-01-17T00:00:00+06:00",
+    "expiresAt": "2027-01-17T23:59:59+06:00",
+    "tags": ["Deadline", "Sunday"],
+    "color": "#991b1b",
+    "items": [
+      "17/01/2027 (Sunday)",
+      "Deadline of course(s) add/drop and semester withdrawal"
+    ]
+  },
+  {
+    "title": "Club Member Collection Week",
+    "day": "17",
+    "month": "Jan",
+    "startDay": "17",
+    "endDay": "21",
+    "startMonth": "Jan",
+    "endMonth": "Jan",
+    "startDate": "2027-01-17T00:00:00+06:00",
+    "expiresAt": "2027-01-21T23:59:59+06:00",
+    "tags": ["Event", "17-21 Jan"],
+    "color": "#0f766e",
+    "items": [
+      "17/01/2027 - 21/01/2027 (Sunday - Thursday)",
+      "Club Member Collection Week"
+    ]
+  },
+  {
+    "title": "Last Day of Grade Submission of Incomplete Grades / Grade Correction - Fall 2026",
+    "day": "19",
+    "month": "Jan",
+    "startDate": "2027-01-19T00:00:00+06:00",
+    "expiresAt": "2027-01-19T23:59:59+06:00",
+    "tags": ["Deadline", "Tuesday"],
+    "color": "#991b1b",
+    "items": [
+      "19/01/2027 (Tuesday)",
+      "Last day of Grade Submission of Incomplete Grades / Grade Correction of Fall Semester 2026 by concerned Faculty / Department / Program Office"
+    ]
+  },
+  {
+    "title": "Payment for Confirmation of Registration (With Late Fee)",
+    "day": "19",
+    "month": "Jan",
+    "startDay": "19",
+    "endDay": "25",
+    "startMonth": "Jan",
+    "endMonth": "Jan",
+    "startDate": "2027-01-19T00:00:00+06:00",
+    "expiresAt": "2027-01-25T23:59:59+06:00",
+    "tags": ["Payment", "19-25 Jan"],
+    "color": "#b45309",
+    "items": [
+      "19/01/2027 - 25/01/2027 (Tuesday - Monday)",
+      "Payment for confirmation of registration with late fee of Tk. 1,000"
+    ],
+    "note": "No notice about the payment will be further issued."
+  },
+  {
+    "title": "Shab-e-Barat Holiday",
+    "day": "24",
+    "month": "Jan",
+    "startDate": "2027-01-24T00:00:00+06:00",
+    "expiresAt": "2027-01-24T23:59:59+06:00",
+    "tags": ["Holiday", "Sunday"],
+    "color": "#166534",
+    "items": [
+      "24/01/2027 (Sunday)",
+      "Shab-e-Barat Holiday"
+    ],
+    "note": "Subject to the appearance of the moon."
+  },
+  {
+    "title": "Publication of Final List of Registered Students - Spring 2027",
+    "day": "26",
+    "month": "Jan",
+    "startDate": "2027-01-26T00:00:00+06:00",
+    "expiresAt": "2027-01-26T23:59:59+06:00",
+    "tags": ["Academic", "Tuesday"],
+    "color": "#5b21b6",
+    "items": [
+      "26/01/2027 (Tuesday)",
+      "Publication of final list of registered students Spring Semester 2027"
+    ]
+  },
+  {
+    "title": "Census Day of BUBT",
+    "day": "28",
+    "month": "Jan",
+    "startDate": "2027-01-28T00:00:00+06:00",
+    "expiresAt": "2027-01-28T23:59:59+06:00",
+    "tags": ["Academic", "Thursday"],
+    "color": "#5b21b6",
+    "items": [
+      "28/01/2027 (Thursday)",
+      "Census Day of BUBT"
+    ]
+  },
+  {
+    "title": "Declaration of Tuition Fee Waiver List",
+    "day": "31",
+    "month": "Jan",
+    "startDate": "2027-01-31T00:00:00+06:00",
+    "expiresAt": "2027-01-31T23:59:59+06:00",
+    "tags": ["Academic", "Sunday"],
+    "color": "#5b21b6",
+    "items": [
+      "31/01/2027 (Sunday)",
+      "Declaration of tuition fee waiver list"
+    ]
+  },
+  {
+    "title": "Deans Award for Students",
+    "day": "02",
+    "month": "Feb",
+    "startDate": "2027-02-02T00:00:00+06:00",
+    "expiresAt": "2027-02-02T23:59:59+06:00",
+    "tags": ["Event", "Tuesday"],
+    "color": "#0f766e",
+    "items": [
+      "02/02/2027 (Tuesday)",
+      "Deans Award for Students"
+    ]
+  },
+  {
+    "title": "Payment of Tuition Fees: 2nd Installment (At Least 50% of Total Dues)",
+    "day": "04",
+    "month": "Feb",
+    "startDay": "04",
+    "endDay": "18",
+    "startMonth": "Feb",
+    "endMonth": "Feb",
+    "startDate": "2027-02-04T00:00:00+06:00",
+    "expiresAt": "2027-02-18T23:59:59+06:00",
+    "tags": ["Payment", "04-18 Feb"],
+    "color": "#b45309",
+    "items": [
+      "04/02/2027 - 18/02/2027 (Thursday - Thursday)",
+      "Payment of tuition fees: 2nd Installment",
+      "At least 50% of total dues"
+    ],
+    "note": "No notice about the payment will be further issued."
+  },
+  {
+    "title": "Saraswati Puja Holiday",
+    "day": "11",
+    "month": "Feb",
+    "startDate": "2027-02-11T00:00:00+06:00",
+    "expiresAt": "2027-02-11T23:59:59+06:00",
+    "tags": ["Holiday", "Thursday"],
+    "color": "#166534",
+    "items": [
+      "11/02/2027 (Thursday)",
+      "Saraswati Puja Holiday"
+    ]
+  },
+  {
+    "title": "Deadline of Submission of Student Attendance Report Before Midterm Examination",
+    "day": "17",
+    "month": "Feb",
+    "startDate": "2027-02-17T00:00:00+06:00",
+    "expiresAt": "2027-02-17T23:59:59+06:00",
+    "tags": ["Deadline", "Wednesday"],
+    "color": "#991b1b",
+    "items": [
+      "17/02/2027 (Wednesday)",
+      "Deadline of submission of student attendance report before Midterm Examination"
+    ]
+  },
+  {
+    "title": "Last Day of Classes Before Midterm Examination",
+    "day": "19",
+    "month": "Feb",
+    "startDate": "2027-02-19T00:00:00+06:00",
+    "expiresAt": "2027-02-19T23:59:59+06:00",
+    "tags": ["Academic", "Friday"],
+    "color": "#5b21b6",
+    "items": [
+      "19/02/2027 (Friday)",
+      "Last day of classes before Midterm Examination"
+    ]
+  },
+  {
+    "title": "Preparatory Leave for Midterm Examination",
+    "day": "20",
+    "month": "Feb",
+    "startDate": "2027-02-20T00:00:00+06:00",
+    "expiresAt": "2027-02-20T23:59:59+06:00",
+    "tags": ["Academic", "Saturday"],
+    "color": "#5b21b6",
+    "items": [
+      "20/02/2027 (Saturday)",
+      "Preparatory Leave for Midterm Examination"
+    ]
+  },
+  {
+    "title": "Shaheed Dibosh and International Mother Language Day - Holiday",
+    "day": "21",
+    "month": "Feb",
+    "startDate": "2027-02-21T00:00:00+06:00",
+    "expiresAt": "2027-02-21T23:59:59+06:00",
+    "tags": ["Holiday", "Sunday"],
+    "color": "#166534",
+    "items": [
+      "21/02/2027 (Sunday)",
+      "Shaheed Dibosh and International Mother Language Day - Holiday"
+    ]
+  },
+  {
+    "title": "Midterm Examination",
+    "day": "22",
+    "month": "Feb",
+    "startDay": "22",
+    "endDay": "01",
+    "startMonth": "Feb",
+    "endMonth": "Mar",
+    "startDate": "2027-02-22T00:00:00+06:00",
+    "expiresAt": "2027-03-01T23:59:59+06:00",
+    "tags": ["Exam", "22 Feb-01 Mar"],
+    "color": "#991b1b",
+    "items": [
+      "22/02/2027 - 01/03/2027 (Monday - Monday)",
+      "Midterm Examination"
+    ]
+  },
+  {
+    "title": "Classes Resume After Midterm Examination",
+    "day": "02",
+    "month": "Mar",
+    "startDate": "2027-03-02T00:00:00+06:00",
+    "expiresAt": "2027-03-02T23:59:59+06:00",
+    "tags": ["Academic", "Tuesday"],
+    "color": "#5b21b6",
+    "items": [
+      "02/03/2027 (Tuesday)",
+      "Classes resume after Midterm Examination"
+    ]
+  },
+  {
+    "title": "Deadline of Submission of Application for Supplementary Midterm Examination",
+    "day": "04",
+    "month": "Mar",
+    "startDate": "2027-03-04T00:00:00+06:00",
+    "expiresAt": "2027-03-04T23:59:59+06:00",
+    "tags": ["Deadline", "Thursday"],
+    "color": "#991b1b",
+    "items": [
+      "04/03/2027 (Thursday)",
+      "Deadline of submission of application for Supplementary Midterm Examination",
+      "Fee: Tk. 1000/- per course"
+    ]
+  },
+  {
+    "title": "Eid-ul-Fitr Holidays",
+    "day": "05",
+    "month": "Mar",
+    "startDay": "05",
+    "endDay": "13",
+    "startMonth": "Mar",
+    "endMonth": "Mar",
+    "startDate": "2027-03-05T00:00:00+06:00",
+    "expiresAt": "2027-03-13T23:59:59+06:00",
+    "tags": ["Holiday", "05-13 Mar"],
+    "color": "#166534",
+    "items": [
+      "05/03/2027 - 13/03/2027 (Friday - Saturday)",
+      "Eid-ul-Fitr Holidays"
+    ],
+    "note": "Subject to the appearance of the moon."
   }
 ]
