@@ -179,7 +179,7 @@
         .faculty-actions { margin-top: 0.5rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
         .faculty-contact { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.3rem; }
         .contact-line { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.75rem; }
-        .contact-line .label { width: 40px; flex-shrink: 0; font-weight: 600; color: var(--text-secondary); }
+        .contact-line .label { width: 66px; flex-shrink: 0; font-weight: 600; color: var(--text-secondary); }
         .copyable { min-width: 0; font-weight: 600; color: var(--text); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
 
         .sk { display: block; border-radius: 8px; background: var(--border-strong); margin: 0 auto; animation: sk 1.2s ease-in-out infinite alternate; }
@@ -193,6 +193,17 @@
         .btn-whatsapp { background: #25D366; color: #fff; }
         .btn-email { background: var(--accent); color: #fff; }
         .btn-fac i { font-size: 0.78rem; }
+        .btn-profile { background: var(--accent-light); color: var(--accent); }
+        .fac-search-btn { width: 100%; margin-top: 0.7rem; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--navy); font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+        .new-tag { font-size: 0.56rem; font-weight: 700; text-transform: uppercase; color: #fff; background: var(--accent); padding: 0.05rem 0.35rem; border-radius: 4px; }
+        #modal-fac-search { align-items: flex-start; padding-top: 14vh; }
+        #modal-fac-search .modal-box { max-width: 420px; animation: none; }
+        .fac-search-form { display: flex; flex-direction: column; gap: 0.6rem; }
+        .fac-search-input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0.5rem 0.8rem; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: 'Poppins', sans-serif; font-size: 16px; }
+        .fac-search-form .btn-modal { min-height: 40px; background: var(--accent); color: #fff; }
+        :root[data-theme="dark"] .btn-profile { background: #1e2638; color: #93c5fd; }
+        :root[data-theme="dark"] .fac-search-btn { color: var(--text); }
+        :root[data-theme="dark"] .fac-search-form .btn-modal { background: var(--accent); color: #fff; }
         .faculty-details { font-size: 0.65rem; color: #4b5563; border-top: 1px dashed #e9edf2; padding-top: 0.35rem; margin-top: 0.4rem; display: flex; flex-direction: column; gap: 0.2rem; }
         .detail-line { display: flex; flex-wrap: wrap; gap: 0.1rem 0.5rem; align-items: baseline; }
         .faculty-details .label { font-weight: 600; color: var(--text-secondary); }
@@ -570,6 +581,7 @@
             <h2>Faculty</h2>
             <p class="subtitle">Contact your instructors</p>
             <div class="faculty-list" id="facultyList"><div class="sk-card"><span class="sk" style="height:14px;width:55%"></span><span class="sk" style="height:10px;width:80%"></span><span class="sk" style="height:10px;width:40%"></span></div><div class="sk-card"><span class="sk" style="height:14px;width:55%"></span><span class="sk" style="height:10px;width:80%"></span><span class="sk" style="height:10px;width:40%"></span></div><div class="sk-card"><span class="sk" style="height:14px;width:55%"></span><span class="sk" style="height:10px;width:80%"></span><span class="sk" style="height:10px;width:40%"></span></div></div>
+            <button class="fac-search-btn" type="button" id="btn-fac-search"><i class="fas fa-search"></i> Search Faculty <span class="new-tag">New</span></button>
             <div class="faculty-general-note">
                 <i class="fas fa-info-circle"></i>
                 <div>Even if it's counseling hour please call or inform your faculties before visiting, and if you want any other timing outside the routine you can, but for that also you have to call your faculties to know the times, <strong>please do not call at odd timings like midnight.</strong></div>
@@ -577,6 +589,22 @@
         </section>
 
     </main>
+
+    <div class="modal-overlay" id="modal-fac-search" role="dialog" aria-modal="true" aria-labelledby="fac-search-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="fac-search-title">Search Faculty</h2>
+                <button class="modal-close-btn" type="button" aria-label="Close" data-close>✕</button>
+            </div>
+            <div class="modal-body">
+                <form class="fac-search-form" id="fac-search-form">
+                    <label for="fac-search-input">Faculty code (e.g. KNBF)</label>
+                    <input class="fac-search-input" id="fac-search-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" required>
+                    <button class="btn-modal" type="submit">Open Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <div class="modal-overlay" id="modal-event-details" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
         <div class="modal-box">
@@ -687,6 +715,23 @@
         const openModal = () => { modal.classList.add('active'); document.body.style.overflow = 'hidden'; };
         const closeModal = () => { modal.classList.remove('active'); document.body.style.overflow = ''; };
         modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
+
+        const facModal = $('modal-fac-search');
+        const closeFacSearch = () => { facModal.classList.remove('active'); document.body.style.overflow = ''; };
+        $('btn-fac-search').addEventListener('click', () => {
+            $('fac-search-input').value = '';
+            facModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            $('fac-search-input').focus();
+        });
+        facModal.addEventListener('click', e => { if (e.target === facModal || e.target.closest('[data-close]')) closeFacSearch(); });
+        $('fac-search-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const code = $('fac-search-input').value.trim();
+            if (!code) return;
+            closeFacSearch();
+            location.href = 'https://bubt.edu.bd/department/department-of-accounting/faculty/profile/' + encodeURIComponent(code);
+        });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
         let currentOpenEvent = null;
 
@@ -755,7 +800,7 @@
         document.addEventListener('touchstart', e => {
             const p = e.touches[0];
             const edge = p.clientX < 24 || p.clientX > window.innerWidth - 24;
-            st = (e.touches.length > 1 || edge || modal.classList.contains('active') || e.target.closest('.copyable')) ? 0 : Date.now();
+            st = (e.touches.length > 1 || edge || modal.classList.contains('active') || facModal.classList.contains('active') || e.target.closest('.copyable')) ? 0 : Date.now();
             sx = p.clientX; sy = p.clientY;
         }, { passive: true });
         document.addEventListener('touchend', e => {
@@ -1173,15 +1218,18 @@
                 if (f.department) details += '<div class="detail-line"><span class="label">Department:</span> <span class="value">' + f.department + '</span></div>';
                 details += counsel;
                 const line = (label, v) => v ? '<div class="contact-line"><span class="label">' + label + '</span><span class="copyable">' + v + '</span></div>' : '';
+                const missing = "Haven't provided yet";
+                const actions =
+                    (f.phone ? '<a href="https://wa.me/88' + f.phone + '" target="_blank" class="btn-fac btn-whatsapp" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>' +
+                        '<a href="tel:' + f.phone + '" class="btn-fac btn-call"><i class="fas fa-phone"></i> Call</a>' : '') +
+                    (f.profile ? '<a href="' + f.profile + '" target="_blank" class="btn-fac btn-profile" rel="noopener">Profile <i class="fas fa-chevron-right"></i></a>' : '');
                 return '<div class="faculty-item">' +
                     '<div class="faculty-row"><span class="faculty-name">' + f.name + ' <span class="course-code">' + f.course + '</span></span></div>' +
-                    '<div class="faculty-subject">' + f.subject + '</div>' +
-                    '<div class="faculty-details">' + details + '</div>' +
-                    '<div class="faculty-contact">' + line('Phone', f.phone) + line('Email', f.email) + '</div>' +
-                    '<div class="faculty-actions">' +
-                    '<a href="https://wa.me/88' + f.phone + '" target="_blank" class="btn-fac btn-whatsapp" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>' +
-                    '<a href="tel:' + f.phone + '" class="btn-fac btn-call"><i class="fas fa-phone"></i> Call</a>' +
-                    '</div>' +
+                    (f.designation ? '<div class="faculty-subject">' + f.designation + '</div>' : '') +
+                    (f.subject ? '<div class="faculty-subject">' + f.subject + '</div>' : '') +
+                    (details ? '<div class="faculty-details">' + details + '</div>' : '') +
+                    '<div class="faculty-contact">' + line('Phone', f.phone || missing) + line('WhatsApp', f.phone || missing) + line('Email', f.email) + '</div>' +
+                    (actions ? '<div class="faculty-actions">' + actions + '</div>' : '') +
                     '</div>';
             }).join('');
         }
